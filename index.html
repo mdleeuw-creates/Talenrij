@@ -125,6 +125,12 @@ input[type=search]{width:100%;font:1rem var(--f-body);padding:12px 14px;border:1
 .saybar .note{flex-basis:100%;margin:0}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(92vw,520px);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-size:.88rem;line-height:1.4;box-shadow:0 6px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
 #toast.on{opacity:1}
+#nudge{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(92vw,520px);background:var(--ink);color:var(--bg);padding:12px 14px 12px 16px;border-radius:12px;font-size:.88rem;line-height:1.4;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;align-items:center;gap:10px;flex-wrap:wrap;z-index:60}
+#nudge[hidden]{display:none}
+#nudge p{margin:0;flex:1 1 220px}
+#nudge .nb{display:flex;gap:8px;margin-left:auto}
+#nudge button{font:inherit;font-weight:700;border-radius:999px;padding:7px 14px;border:1.5px solid var(--bg);background:transparent;color:var(--bg);cursor:pointer}
+#nudge button.go{background:var(--bg);color:var(--ink)}
 .tip{grid-column:2 / -1;font-size:.85rem;color:var(--muted);margin-top:-4px;display:flex;flex-direction:column;gap:2px}
 .root{display:inline-block;font-family:var(--f-zh);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:4px;color:var(--ink)}
 @media (max-width:640px){
@@ -226,7 +232,7 @@ body{margin:0;-webkit-tap-highlight-color:transparent}
   .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;color:var(--muted);font:700 .7rem var(--f-body);padding:6px 2px;border-radius:12px;cursor:pointer;min-height:52px}
   .tabbar svg{width:24px;height:24px}
   .tabbar button[aria-pressed="true"]{color:var(--ink);background:var(--bg)}
-  #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  #toast,#nudge{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   .stage{padding:20px 16px;border-radius:16px}
   .btn{padding:14px 18px}
   .actions .btn{flex:1 1 auto}
@@ -1684,6 +1690,7 @@ document.getElementById("exportBtn").onclick=()=>{
   const blob=new Blob([JSON.stringify({app:"talenrij",version:1,saved:new Date().toISOString(),data:KEYS()},null,1)],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`talenrij-progress-${new Date().toISOString().slice(0,10)}.json`;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  store.set("talenrij-lastbackup",Date.now());hideNudge("backup");
   toast("Progress saved as a file. Open it with Restore on another device to carry on there.")};
 const importFile=document.getElementById("importFile");
 document.getElementById("importBtn").onclick=()=>importFile.click();
@@ -1708,10 +1715,46 @@ const net=document.getElementById("netstate");
 const updNet=()=>{const on=navigator.onLine;net.classList.toggle("off",!on);net.lastElementChild.textContent=on?"Works offline":"Offline, your progress is still saved"};
 addEventListener("online",updNet);addEventListener("offline",updNet);updNet();
 
+// One small banner with buttons, shared by the update prompt and the backup reminder (update wins).
+let nudgeKind="";
+function showNudge(kind,text,goLabel,onGo,laterLabel,onLater){
+  if(nudgeKind==="update"&&kind!=="update")return;
+  let el=document.getElementById("nudge");
+  if(!el){el=document.createElement("div");el.id="nudge";el.setAttribute("role","status");document.body.appendChild(el)}
+  nudgeKind=kind;el.hidden=false;
+  el.innerHTML=`<p></p><div class="nb"><button class="later"></button><button class="go"></button></div>`;
+  el.querySelector("p").textContent=text;el.querySelector(".go").textContent=goLabel;el.querySelector(".later").textContent=laterLabel;
+  el.querySelector(".go").onclick=onGo;el.querySelector(".later").onclick=()=>{hideNudge(kind);onLater&&onLater()}}
+function hideNudge(kind){const el=document.getElementById("nudge");if(el&&(!kind||nudgeKind===kind)){el.hidden=true;nudgeKind=""}}
+
+// Progress lives only in this browser. Ask for persistent storage, and remind people to back up now and then:
+// every 14 days, or every 30 when the browser promised to keep the data.
+const DAYMS=864e5;
+async function backupReminder(){
+  let kept=false;try{kept=!!(navigator.storage&&navigator.storage.persist&&await navigator.storage.persist())}catch(e){}
+  let learned=0;try{for(const g in srs)learned+=Object.keys(srs[g]).length}catch(e){}
+  if(learned<20)return;
+  const now=Date.now(),last=store.get("talenrij-lastbackup",0),snooze=store.get("talenrij-backupsnooze",0);
+  if(now<snooze)return;
+  const every=(kept&&standalone()?30:14)*DAYMS;
+  const since=store.get("talenrij-progressfrom",0)||(store.set("talenrij-progressfrom",now),now);
+  if(last?now-last<every:now-since<3*DAYMS)return;
+  showNudge("backup",`Your progress (${learned} words) is stored only in this browser. Save a backup file so you can't lose it.`,"Back up",
+    ()=>document.getElementById("exportBtn").click(),"Later",()=>store.set("talenrij-backupsnooze",now+7*DAYMS))}
+
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
-  addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
-  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  // A page that was already controlled when it opened gets a reload prompt once a newer version takes over.
+  const hadSW=!!navigator.serviceWorker.controller;let reloading=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    if(!hadSW||reloading)return;
+    showNudge("update","A new version of Talenrij is ready.","Reload",()=>{reloading=true;location.reload()},"Later")});
+  addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(reg=>{
+    // check for a new version whenever the app comes back to the front, at most once an hour
+    let lastCheck=Date.now();
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-lastCheck>36e5){lastCheck=Date.now();reg.update().catch(()=>{})}})
+  }).catch(()=>{}));
 }
+setTimeout(backupReminder,4000);
 
 function onboarding(){
   let returning=false;try{returning=localStorage.getItem("talenrij-onboarded")||localStorage.getItem("talenrij-prefs")||Object.values(store.get("talenrij-srs",{})).some(g=>Object.keys(g).length)}catch(e){returning=true}

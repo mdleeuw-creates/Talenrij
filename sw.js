@@ -1,11 +1,16 @@
-// Talenrij service worker: app shell precached, everything served cache-first and refreshed in the background.
-// Bump VERSION whenever index.html changes so phones pick up the new version.
-const VERSION = "talenrij-v5";
+// Talenrij service worker.
+// The app page itself is fetched network-first (short timeout, cache as fallback), so a change to index.html
+// shows up on the next launch without touching this file. Icons, manifest and fonts are cache-first and refreshed
+// in the background. Bump VERSION only when SHELL changes or when you want every phone to re-download everything.
+const VERSION = "talenrij-v6";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
 const FONTS = "talenrij-fonts";
+const PAGE_TIMEOUT = 3000;
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION)
+    .then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {
@@ -15,15 +20,28 @@ self.addEventListener("activate", e => {
 });
 
 // stale-while-revalidate: answer from cache at once, fetch a fresh copy for next time
-function swr(req, cacheName, key) {
+function swr(req, cacheName) {
   return caches.open(cacheName).then(async cache => {
-    const hit = await cache.match(key || req);
+    const hit = await cache.match(req);
     const fresh = fetch(req).then(res => {
-      if (res && (res.ok || res.type === "opaque")) cache.put(key || req, res.clone());
+      if (res && (res.ok || res.type === "opaque")) cache.put(req, res.clone());
       return res;
     }).catch(() => hit);
     return hit || fresh;
   });
+}
+
+// network-first for the app page: the newest version when online, the cached one when offline or slow
+function page(req) {
+  return caches.open(VERSION).then(cache => new Promise(resolve => {
+    let done = false;
+    const fallback = () => cache.match("index.html").then(hit => hit || fetch(req));
+    const timer = setTimeout(() => { if (!done) { done = true; resolve(fallback()); } }, PAGE_TIMEOUT);
+    fetch(req, { cache: "no-cache" }).then(res => {
+      if (res && res.ok) cache.put("index.html", res.clone());
+      if (!done) { done = true; clearTimeout(timer); resolve(res && res.ok ? res : fallback()); }
+    }).catch(() => { if (!done) { done = true; clearTimeout(timer); resolve(fallback()); } });
+  }));
 }
 
 self.addEventListener("fetch", e => {
@@ -33,7 +51,7 @@ self.addEventListener("fetch", e => {
   if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
     e.respondWith(swr(req, FONTS));
   } else if (url.origin === location.origin) {
-    // every page navigation gets the one app page
-    e.respondWith(swr(req, VERSION, req.mode === "navigate" ? "index.html" : undefined));
+    const isPage = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html");
+    e.respondWith(isPage ? page(req) : swr(req, VERSION));
   }
 });
