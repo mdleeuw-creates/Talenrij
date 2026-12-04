@@ -1,0 +1,13 @@
+The fonts in this folder are used under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org). They were downloaded from Google Fonts and subset
+there by script (latin, latin-ext, plus cyrillic for Onest and vietnamese for
+Be Vietnam Pro).
+
+- Bricolage Grotesque: Copyright 2022 The Bricolage Grotesque Project Authors
+  (https://github.com/ateliertriay/bricolage)
+- Atkinson Hyperlegible: Copyright 2020 Braille Institute of America, Inc.
+- Be Vietnam Pro: Copyright 2021 The Be Vietnam Pro Project Authors
+  (https://github.com/bettergui/BeVietnamPro)
+- Onest: Copyright 2021 The Onest Project Authors (https://github.com/simpletype-foundry/Onest)
+
+The full license text: https://openfontlicense.org/open-font-license-official-text/

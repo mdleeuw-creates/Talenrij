@@ -14,9 +14,215 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Talenrij">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Be+Vietnam+Pro:wght@500;700&family=Onest:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+KR:wght@500;700&display=swap">
+<link rel="preload" href="fonts/atkinson-hyperlegible-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Fonts are self-hosted in fonts/ (SIL Open Font License, see fonts/LICENSE.txt). Chinese, Japanese and Korean use the system fonts. */
+/* Atkinson Hyperlegible latin-ext */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/atkinson-hyperlegible-latin-ext-400.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Atkinson Hyperlegible latin */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/atkinson-hyperlegible-latin-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Atkinson Hyperlegible latin-ext */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/atkinson-hyperlegible-latin-ext-700.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Atkinson Hyperlegible latin */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/atkinson-hyperlegible-latin-700.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Be Vietnam Pro vietnamese */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/be-vietnam-pro-vietnamese-500.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* Be Vietnam Pro latin-ext */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/be-vietnam-pro-latin-ext-500.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Be Vietnam Pro latin */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/be-vietnam-pro-latin-500.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Be Vietnam Pro vietnamese */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/be-vietnam-pro-vietnamese-700.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* Be Vietnam Pro latin-ext */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/be-vietnam-pro-latin-ext-700.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Be Vietnam Pro latin */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/be-vietnam-pro-latin-700.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Bricolage Grotesque latin-ext */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/bricolage-grotesque-latin-ext-500.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Bricolage Grotesque latin */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/bricolage-grotesque-latin-500.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Bricolage Grotesque latin-ext */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/bricolage-grotesque-latin-ext-500.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Bricolage Grotesque latin */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/bricolage-grotesque-latin-500.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Bricolage Grotesque latin-ext */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/bricolage-grotesque-latin-ext-500.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Bricolage Grotesque latin */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/bricolage-grotesque-latin-500.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Onest cyrillic */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/onest-cyrillic-500.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* Onest latin-ext */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/onest-latin-ext-500.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Onest latin */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/onest-latin-500.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Onest cyrillic */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/onest-cyrillic-500.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* Onest latin-ext */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/onest-latin-ext-500.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Onest latin */
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/onest-latin-500.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* Layout: one column workbench — closeness spectrum + language chips, mode tabs, then a row of 3–4 language lanes per word */
 :root{
   --bg:#EEF1EC; --surface:#FBFCFA; --ink:#17211C; --muted:#5E6B64; --line:#D3DAD4;
@@ -269,6 +475,88 @@ body{margin:0;-webkit-tap-highlight-color:transparent}
 .lp-word{font:800 clamp(2rem,8vw,3.4rem)/1.1 var(--f-display);letter-spacing:-.01em;overflow-wrap:anywhere}
 .lp-now:not(.on) .lp-word{opacity:.35}.lp-rest{opacity:.35}
 .lp-set{display:flex;flex-direction:column;gap:14px}.lp-set .eyebrow{display:block;margin-bottom:6px}
+/* active recall: typing lanes + per-language judging */
+.tin{width:100%;margin-top:6px;font:600 1.2rem var(--fw,var(--f-display));padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
+.tin:focus{border-color:var(--c);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.tin::placeholder{color:var(--muted);font-weight:400;font-size:.95rem}
+.tlane.bad,.lane.jno{background:color-mix(in srgb,var(--bad) 8%,transparent);border-radius:0 0 10px 10px;padding-inline:10px;padding-bottom:8px}
+.tjudge{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;margin:4px 0 2px;border-radius:8px}
+.tjudge:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tres{font:700 .8rem var(--f-body)}.tres.ok{color:var(--good)}.tres.bad{color:var(--bad)}
+.tyou{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.type-help{margin:0}
+.judge{margin-top:8px;font:700 .8rem var(--f-body);padding:6px 12px;border-radius:999px;border:1.5px solid var(--good);color:var(--good);background:transparent;cursor:pointer}
+.judge.no{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.lane.jno .w{opacity:.55}
+.ansmode{display:flex;flex-direction:column;gap:8px}
+.meta-r{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+
+/* HUD: daily goal + streak, always dark and neon whatever the theme */
+.hud{--cy:#2af6ff;--mg:#ff3df2;--vi:#7a5cff;position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:20px;color:#e8f3ff;
+  background:radial-gradient(120% 140% at 0% 0%,#14234a 0%,#0a1024 50%,#04060d 100%);
+  border:1px solid rgba(42,246,255,.28);box-shadow:inset 0 0 0 1px rgba(255,61,242,.06),0 14px 44px rgba(42,140,255,.18);
+  display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.hud::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;
+  background:linear-gradient(rgba(42,246,255,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(42,246,255,.07) 1px,transparent 1px) 0 0/24px 24px;
+  -webkit-mask:radial-gradient(90% 90% at 20% 30%,#000 30%,transparent 100%);mask:radial-gradient(90% 90% at 20% 30%,#000 30%,transparent 100%)}
+.hud::after{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;z-index:-1;background:linear-gradient(180deg,transparent,rgba(42,246,255,.09),transparent);animation:hudscan 6s linear infinite}
+@keyframes hudscan{to{top:120%}}
+.hud-ring{position:relative;width:132px;height:132px;filter:drop-shadow(0 0 14px rgba(122,92,255,.55))}
+.rtrk{fill:none;stroke:rgba(255,255,255,.09);stroke-width:9}
+.rbar{fill:none;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.hud-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.hud-c b{font:800 2.4rem var(--f-display);font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(42,246,255,.7)}
+.hud-c span{font:600 .85rem ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#9fb6d9;margin-top:2px}
+.hud-c small,.hud-k,.hud-best,.hud-set,.hc em,.hl span,.hl em,.burst-k,.burst-u{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.14em}
+.hud-c small{font-size:.6rem;color:var(--cy);margin-top:6px}
+.hud-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+.hud-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.hud-streak{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.hud-k{font-size:.66rem;color:var(--cy);align-self:center}
+.hud-streak b{font:800 2.6rem/1 var(--f-display);font-variant-numeric:tabular-nums;background:linear-gradient(90deg,var(--cy),var(--vi) 55%,var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(255,61,242,.45))}
+.hud-u{color:#9fb6d9;font-weight:700}
+.hud-best{font-size:.62rem;color:#ffb3f6;border:1px solid rgba(255,61,242,.45);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.hud-week{display:flex;gap:6px}
+.hc{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;max-width:38px}
+.hc i{width:100%;height:10px;border-radius:3px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);transform:skewX(-18deg)}
+.hc.on i{background:linear-gradient(90deg,var(--cy),var(--mg));border-color:transparent;box-shadow:0 0 10px rgba(42,246,255,.6)}
+.hc.now i{outline:1px solid rgba(42,246,255,.7);outline-offset:2px}
+.hc em{font-style:normal;font-size:.6rem;color:#7d93b8}
+.hud-msg{margin:0;font-size:.92rem;color:#cfe0f7}
+.hud-langs{display:flex;flex-direction:column;gap:6px}
+.hl{display:grid;grid-template-columns:minmax(70px,auto) 1fr auto;align-items:center;gap:10px}
+.hl span{font-size:.62rem;color:#9fb6d9}
+.hl i{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.hl i b{display:block;height:100%;border-radius:99px;background:var(--c);box-shadow:0 0 10px var(--c)}
+.hl em{font-style:normal;font-size:.7rem;color:#e8f3ff;font-variant-numeric:tabular-nums}
+.hud-set{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:.62rem;color:#7d93b8}
+.hud-set select{font:700 .8rem ui-monospace,Menlo,monospace;background:#0b1430;color:var(--cy);border:1px solid rgba(42,246,255,.4);border-radius:8px;padding:3px 6px;margin:0 4px}
+.hud-tg{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.hud-tg input{accent-color:var(--mg)}
+.done-langs{background:#070b18;border-radius:14px;padding:12px 14px;border:1px solid rgba(42,246,255,.2)}
+.hud-mini{display:inline-flex;align-items:center;gap:6px;font:700 .75rem ui-monospace,Menlo,monospace;color:var(--ink);font-variant-numeric:tabular-nums}
+.hud-mini .rtrk,.hud-mini .rbar{stroke-width:4}.hud-mini.hit{color:var(--good)}
+@media (max-width:560px){.hud{grid-template-columns:1fr;justify-items:center;text-align:center}.hud-main{width:100%}.hud-top{justify-content:center;flex-direction:column;align-items:center}.hud-streak{justify-content:center}.hud-week{justify-content:center}.hud-set{justify-content:center}.hl{text-align:left}}
+
+/* halfway ping + goal/streak celebration */
+#ping{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-30px);opacity:0;z-index:80;pointer-events:none;
+  font:700 .8rem ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#e8f3ff;background:#0a1024;border:1px solid rgba(42,246,255,.6);border-radius:999px;padding:8px 16px;box-shadow:0 0 22px rgba(42,246,255,.45);transition:opacity .25s,transform .25s}
+#ping.on{opacity:1;transform:translate(-50%,0)}
+.burst{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(20,35,74,.88),rgba(2,4,10,.94));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:bin .3s ease-out}
+.burst.out{opacity:0;transition:opacity .25s}
+@keyframes bin{from{opacity:0}}
+.burst-core{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:#e8f3ff;padding:24px;max-width:340px}
+.rings{position:absolute;left:50%;top:44%;width:0;height:0;pointer-events:none;z-index:-1}
+.rings i{position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;border:2px solid #2af6ff;box-shadow:0 0 24px #2af6ff,inset 0 0 24px rgba(255,61,242,.6);opacity:0;animation:ring 1.8s cubic-bezier(.2,.8,.2,1) infinite}
+.rings i:nth-child(2){animation-delay:.3s;border-color:#7a5cff}.rings i:nth-child(3){animation-delay:.6s;border-color:#ff3df2}
+@keyframes ring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+.burst-k{font-size:.7rem;color:#2af6ff}
+.burst-num{font:800 6rem/1 var(--f-display);font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#2af6ff,#7a5cff 55%,#ff3df2);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,61,242,.6));animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.4)}}
+.burst.big .burst-num{font-size:7.5rem}
+.burst-u{font-size:.8rem;color:#9fb6d9}
+.burst-core p{margin:8px 0 12px;color:#cfe0f7}
+.burst-btn{font:700 .9rem ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#04060d;background:linear-gradient(90deg,#2af6ff,#ff3df2);border:0;border-radius:999px;padding:12px 26px;cursor:pointer;box-shadow:0 0 24px rgba(42,246,255,.5)}
+@media (prefers-reduced-motion:reduce){.hud::after,.rings i,.burst-num{animation:none}.rings{display:none}}
 </style>
 </head>
 <body>
@@ -362,706 +650,13 @@ const LANGS={
   tl:{name:"Tagalog",tts:"fil-PH",hint:"ng, -um- and Spanish loanwords point to Tagalog"}
 };
 /* Tips: segments split by ¦. "xx,yy:tekst" shows only when one of those languages is in the row. */
-function parse(src,cols,extra){return src.trim().split("\n").map(l=>{const p=l.split("|");const o={key:p[0],en:p[1],tip:""};cols.forEach((c,i)=>o[c]={w:p[i+2]});o.tip=p[cols.length+2]||"";if(extra)extra(o,p);return o})}
-
-// nl (sleutel) | en | es | it | pt | fr | ca | ro | tip
-const ROM=parse(`huis|house|casa|casa|casa|maison|casa|casă|fr:French maison comes from Latin mansio, 'dwelling' (English mansion).
-water|water|agua|acqua|água|eau|aigua|apă|fr:French eau is all that is left of Latin aqua after centuries of sound loss.¦ro:Romanian often turns Latin -qu- into p: aqua → apă, quattuor → patru.
-brood|bread|pan|pane|pão|pain|pa|pâine|pt:Portuguese often drops a final n and puts a ~ on the vowel: pan → pão, mano → mão.¦ca:Catalan drops the final n: pa, mà.
-melk|milk|leche|latte|leite|lait|llet|lapte|ro:Romanian turns Latin -ct- into -pt-: lacte → lapte, nocte → noapte.
-nacht|night|noche|notte|noite|nuit|nit|noapte|es,it,pt:Latin -ct- becomes ch (ES), tt (IT), it (PT): nocte → noche / notte / noite.¦fr,ca:French and Catalan turn it into -it: nuit / nit, lait / llet.¦ro:Romanian turns it into -pt-: noapte.
-dag|day|día|giorno|dia|jour|dia|zi|it:Italian giorno comes from Latin diurnum, not from dies (English journal, journey).¦fr:French jour also comes from diurnum.¦ro:Romanian zi comes from Latin dies.
-kat|cat|gato|gatto|gato|chat|gat|pisică|fr:French ch often comes from Latin ca-: cattus → chat, caballus → cheval.¦ro:Romanian pisică is a word of its own.
-hond|dog|perro|cane|cão|chien|gos|câine|es,ca:Spanish perro and Catalan gos go their own way; the others come from Latin canis (English canine).
-boek|book|libro|libro|livro|livre|llibre|carte|ca:Catalan often turns an initial l into ll: llibre, lluna, llet.¦ro:Romanian carte comes from Latin charta, 'paper' (English chart, card).
-school|school|escuela|scuola|escola|école|escola|școală|es,pt,ca:Spanish, Portuguese and Catalan put an e before sc-: scuola → escuela / escola.¦fr:French did the same but later dropped the s: école.
-zee|sea|mar|mare|mar|mer|mar|mare|ro:Romanian mare means both sea and big.
-zon|sun|sol|sole|sol|soleil|sol|soare|Latin sol, as in English solar.
-maan|moon|luna|luna|lua|lune|lluna|lună|Latin luna, as in English lunar.
-ster|star|estrella|stella|estrela|étoile|estel|stea|fr:A French é at the start often marks a lost s: étoile = estrella, école = escola.
-boom|tree|árbol|albero|árvore|arbre|arbre|copac|ro:Romanian copac is a word of its own, probably older than Latin.
-bloem|flower|flor|fiore|flor|fleur|flor|floare|it:Latin fl- becomes fi- in Italian: florem → fiore.
-vriend|friend|amigo|amico|amigo|ami|amic|prieten|ro:Romanian prieten is a Slavic loanword.
-familie|family|familia|famiglia|família|famille|família|familie|
-vader|father|padre|padre|pai|père|pare|tată|Latin pater, as in English paternal.
-moeder|mother|madre|madre|mãe|mère|mare|mamă|ca:Watch out: Catalan mare means mother, Romanian mare means sea or big.
-broer|brother|hermano|fratello|irmão|frère|germà|frate|Spanish, Portuguese and Catalan use Latin germanus; Italian, French and Romanian use frater (English fraternal).
-hand|hand|mano|mano|mão|main|mà|mână|Latin manus, as in English manual.
-oog|eye|ojo|occhio|olho|œil|ull|ochi|es,it,pt,ca:Spanish j, Italian cchi, Portuguese lh and Catalan ll all come from Latin -cul-: oculus (English ocular).
-hoofd|head|cabeza|testa|cabeça|tête|cap|cap|it:Italian testa comes from Latin testa, 'pot shard'.¦fr:French tête comes from the same testa; the ^ marks a lost s.¦ca,ro:Catalan and Romanian cap come straight from Latin caput (English capital).
-hart|heart|corazón|cuore|coração|cœur|cor|inimă|ro:Romanian inimă comes from Latin anima, 'soul'.¦es,it,pt,fr,ca:Latin cor, as in English cordial and courage.
-rood|red|rojo|rosso|vermelho|rouge|vermell|roșu|
-wit|white|blanco|bianco|branco|blanc|blanc|alb|es,it,pt,fr,ca:Blanco, bianco, branco and blanc were borrowed from Germanic, like English blank.¦ro:Romanian alb comes from Latin albus (English album).
-zwart|black|negro|nero|preto|noir|negre|negru|
-groen|green|verde|verde|verde|vert|verd|verde|Latin viridis, as in English verdant.
-groot|big|grande|grande|grande|grand|gran|mare|ro:Romanian mare also means sea.
-klein|small|pequeño|piccolo|pequeno|petit|petit|mic|
-nieuw|new|nuevo|nuovo|novo|nouveau|nou|nou|es:Spanish often turns a stressed o into ue: novus → nuevo.
-goed|good|bueno|buono|bom|bon|bo|bun|Latin bonus, as in English bonus.
-sleutel|key|llave|chiave|chave|clé|clau|cheie|es,it,pt:Latin cl-, pl-, fl- → ll (ES), chi/pi/fi (IT), ch (PT): clavis → llave / chiave / chave.¦fr,ca:French and Catalan keep cl- and pl-: clé / clau, pluie / pluja.¦ro:Romanian turns cl- into ch- (pronounced k): cheie.
-regen|rain|lluvia|pioggia|chuva|pluie|pluja|ploaie|es,it,pt:Same pattern as key: pluvia → lluvia / pioggia / chuva.
-vol|full|lleno|pieno|cheio|plein|ple|plin|es,it,pt:Pl- again: plenus → lleno / pieno / cheio (English plenty).
-plein|square|plaza|piazza|praça|place|plaça|piață|Latin platea, as in English plaza and place.
-stad|city|ciudad|città|cidade|ville|ciutat|oraș|fr:French ville comes from villa; cité exists too.¦ro:Romanian oraș comes from Hungarian.¦es,it,pt,ca:Latin civitas, as in English city.
-vrijheid|freedom|libertad|libertà|liberdade|liberté|llibertat|libertate|Latin -tas gives -dad (ES), -tà (IT), -dade (PT), -té (FR), -tat (CA) and -tate (RO), like English -ty: liberty. Works for hundreds of words.
-venster|window|ventana|finestra|janela|fenêtre|finestra|fereastră|fr:Another ^ for a lost s: fenêtre = finestra.
-kerk|church|iglesia|chiesa|igreja|église|església|biserică|ro:Romanian biserică comes from Latin basilica.
-eten|eat|comer|mangiare|comer|manger|menjar|a mânca|it,fr,ca,ro:Mangiare, manger, menjar and mânca are all the same word.¦ro:Romanian verbs take a in front, like English to.
-drinken|drink|beber|bere|beber|boire|beure|a bea|Latin bibere, as in English beverage.
-spreken|speak|hablar|parlare|falar|parler|parlar|a vorbi|es:Latin f- becomes h- in Spanish: fabulare → hablar.¦pt:Portuguese falar keeps the f.¦it,fr,ca:Parlare, parler and parlar, as in English parliament.
-werken|work|trabajar|lavorare|trabalhar|travailler|treballar|a lucra|ro:Romanian a lucra is related to Italian lavorare.
-slapen|sleep|dormir|dormire|dormir|dormir|dormir|a dormi|Latin dormire, as in English dormitory.
-kopen|buy|comprar|comprare|comprar|acheter|comprar|a cumpăra|fr:French acheter comes from a different Latin word.
-vandaag|today|hoy|oggi|hoje|aujourd'hui|avui|azi|fr:Aujourd'hui contains old French hui, related to hoy and oggi.
-morgen|tomorrow|mañana|domani|amanhã|demain|demà|mâine|
-altijd|always|siempre|sempre|sempre|toujours|sempre|mereu|
-nu|now|ahora|adesso|agora|maintenant|ara|acum|
-kind|child|niño|bambino|criança|enfant|nen|copil|
-man|man|hombre|uomo|homem|homme|home|bărbat|es,it,pt,fr,ca:Hombre, uomo, homem, homme and home come from Latin hominem (English human).¦ro:Romanian bărbat comes from Latin barbatus, 'bearded'; om means person.
-vrouw|woman|mujer|donna|mulher|femme|dona|femeie|es,pt:Mujer and mulher come from Latin mulier.¦it,ca:Donna and dona come from domina, 'mistress' (English madonna).¦fr,ro:Femme and femeie come from femina (English feminine).
-deur|door|puerta|porta|porta|porte|porta|ușă|es:O → ue again: porta → puerta (English portal).¦ro:Romanian ușă comes from another Latin word; poartă means gate.
-tafel|table|mesa|tavolo|mesa|table|taula|masă|es,pt,ro:Mesa and masă come from Latin mensa.¦it,fr,ca:Tavolo, table and taula come from tabula, like English table.
-stoel|chair|silla|sedia|cadeira|chaise|cadira|scaun|pt,fr,ca:Cadeira, chaise and cadira come from Latin cathedra, like English chair.
-bed|bed|cama|letto|cama|lit|llit|pat|it,fr,ca:Letto, lit and llit come from Latin lectus.
-vis|fish|pez|pesce|peixe|poisson|peix|pește|es:Spanish pez is a live fish; on your plate it is pescado.
-vlees|meat|carne|carne|carne|viande|carn|carne|fr:French viande is a word of its own.¦es,it,pt,ca,ro:Latin caro, carnis, as in English carnivore.
-ei|egg|huevo|uovo|ovo|œuf|ou|ou|es:O → ue again: ovum → huevo (English oval).
-wijn|wine|vino|vino|vinho|vin|vi|vin|All from Latin vinum, like English wine.
-zout|salt|sal|sale|sal|sel|sal|sare|All from Latin sal; English salary comes from it too.
-kaas|cheese|queso|formaggio|queijo|fromage|formatge|brânză|es,pt:Queso and queijo come from Latin caseus, like English cheese.¦it,fr,ca:Formaggio, fromage and formatge come from forma, the mould cheese was made in.
-fruit|fruit|fruta|frutta|fruta|fruit|fruita|fructe|
-suiker|sugar|azúcar|zucchero|açúcar|sucre|sucre|zahăr|es,pt:Azúcar and açúcar still carry the Arabic article al-.
-groente|vegetables|verdura|verdura|legume|légume|verdura|legume|
-trein|train|tren|treno|comboio|train|tren|tren|pt:In Portugal you say comboio; in Brazil trem.
-station|station|estación|stazione|estação|gare|estació|gară|fr,ro:French gare and Romanian gară are the same word.
-straat|street|calle|strada|rua|rue|carrer|stradă|it,ro:Strada and stradă come from Latin strata, like English street.¦pt,fr:Rua and rue come from ruga, 'wrinkle'.¦es:Spanish calle comes from callis, 'path'.
-brug|bridge|puente|ponte|ponte|pont|pont|pod|es:O → ue again: ponte → puente.¦ro:Romanian pod is a Slavic loanword.
-haven|port|puerto|porto|porto|port|port|port|
-noord|north|norte|nord|norte|nord|nord|nord|
-zuid|south|sur|sud|sul|sud|sud|sud|
-oost|east|este|est|leste|est|est|est|
-west|west|oeste|ovest|oeste|ouest|oest|vest|
-auto|car|coche|macchina|carro|voiture|cotxe|mașină|it,ro:Macchina and mașină actually mean 'machine'.
-reis|trip|viaje|viaggio|viagem|voyage|viatge|călătorie|es,it,pt,fr,ca:Viaje, viaggio, viagem, voyage and viatge come from Latin viaticum, 'travel money' (English voyage).
-geld|money|dinero|soldi|dinheiro|argent|diners|bani|fr:French argent also means silver.¦it:Italian soldi comes from the Roman coin solidus.¦ro:Romanian bani is the plural of ban, a small coin.
-brief|letter|carta|lettera|carta|lettre|carta|scrisoare|ro:Watch out: Romanian carte means book.
-schrijven|write|escribir|scrivere|escrever|écrire|escriure|a scrie|All from Latin scribere, as in English scribe.
-lezen|read|leer|leggere|ler|lire|llegir|a citi|ro:Romanian a citi is a Slavic loanword.
-leren|learn|aprender|imparare|aprender|apprendre|aprendre|a învăța|
-papier|paper|papel|carta|papel|papier|paper|hârtie|it:Italian carta means paper; a letter is lettera.
-winkel|shop|tienda|negozio|loja|magasin|botiga|magazin|fr,ro:Magasin and magazin are the same word, originally Arabic, like English magazine.¦ca:Catalan botiga is related to English boutique.
-kantoor|office|oficina|ufficio|escritório|bureau|oficina|birou|fr,ro:Romanian birou comes from French bureau.
-berg|mountain|montaña|montagna|montanha|montagne|muntanya|munte|
-rivier|river|río|fiume|rio|rivière|riu|râu|it:Italian fiume comes from Latin flumen.
-hemel|sky|cielo|cielo|céu|ciel|cel|cer|All from Latin caelum, as in English celestial.
-wind|wind|viento|vento|vento|vent|vent|vânt|es:E → ie again: ventus → viento (English vent).
-sneeuw|snow|nieve|neve|neve|neige|neu|zăpadă|ro:Romanian zăpadă is a Slavic loanword.
-vuur|fire|fuego|fuoco|fogo|feu|foc|foc|All from Latin focus, 'hearth'.
-vogel|bird|pájaro|uccello|pássaro|oiseau|ocell|pasăre|it,fr,ca:Uccello, oiseau and ocell come from Latin aucellus.¦es,pt,ro:Pájaro, pássaro and pasăre come from passer, 'sparrow'.
-steen|stone|piedra|pietra|pedra|pierre|pedra|piatră|All from Latin petra, as in English petrify.
-mond|mouth|boca|bocca|boca|bouche|boca|gură|ro:Romanian gură comes from Latin gula, 'throat'.
-oor|ear|oreja|orecchio|orelha|oreille|orella|ureche|Same -cul- as in eye: auricula → oreja / orecchio / orelha / ureche.
-neus|nose|nariz|naso|nariz|nez|nas|nas|
-voet|foot|pie|piede|pé|pied|peu|picior|es:E → ie again: pede → pie (English pedal).
-arm|arm|brazo|braccio|braço|bras|braç|braț|
-tand|tooth|diente|dente|dente|dent|dent|dinte|es:E → ie again: dente → diente (English dentist).
-bloed|blood|sangre|sangue|sangue|sang|sang|sânge|
-ziek|sick|enfermo|malato|doente|malade|malalt|bolnav|it,fr,ca:Malato, malade and malalt come from Latin male habitus, 'in bad shape' (English malady).¦ro:Romanian bolnav is a Slavic loanword.
-arts|doctor|médico|medico|médico|médecin|metge|medic|
-ziekenhuis|hospital|hospital|ospedale|hospital|hôpital|hospital|spital|fr:Another ^ for a lost s: hôpital = hospital.
-jaar|year|año|anno|ano|an|any|an|es:Spanish ñ comes from nn: annus → año (English annual).
-maand|month|mes|mese|mês|mois|mes|lună|ro:Romanian lună also means moon.
-uur|hour|hora|ora|hora|heure|hora|oră|
-ochtend|morning|mañana|mattina|manhã|matin|matí|dimineață|es:Spanish mañana means both morning and tomorrow.
-gisteren|yesterday|ayer|ieri|ontem|hier|ahir|ieri|
-week|week|semana|settimana|semana|semaine|setmana|săptămână|All from Latin septimana, 'seven days'.
-een|one|uno|uno|um|un|un|unu|
-twee|two|dos|due|dois|deux|dos|doi|
-drie|three|tres|tre|três|trois|tres|trei|
-tien|ten|diez|dieci|dez|dix|deu|zece|
-honderd|hundred|cien|cento|cem|cent|cent|o sută|ro:Romanian sută is a Slavic loanword.¦es,it,pt,fr,ca:Latin centum, as in English century.
-blauw|blue|azul|blu|azul|bleu|blau|albastru|it,fr,ca:Blu, bleu and blau are Germanic, like English blue.
-geel|yellow|amarillo|giallo|amarelo|jaune|groc|galben|it,fr,ro:Giallo, jaune and galben come from Latin galbinus.
-mooi|beautiful|bonito|bello|bonito|beau|bonic|frumos|ro:Romanian frumos comes from Latin formosus, 'well-shaped'.
-warm|warm|caliente|caldo|quente|chaud|calent|cald|
-koud|cold|frío|freddo|frio|froid|fred|rece|
-oud|old|viejo|vecchio|velho|vieux|vell|vechi|All from Latin vetulus, as in English veteran.
-slecht|bad|malo|cattivo|mau|mauvais|dolent|rău|
-ja|yes|sí|sì|sim|oui|sí|da|ro:Romanian da is a Slavic loanword.
-nee|no|no|no|não|non|no|nu|
-naam|name|nombre|nome|nome|nom|nom|nume|
-woord|word|palabra|parola|palavra|mot|paraula|cuvânt|fr:French mot means word; parole is a spoken word.
-zeggen|say|decir|dire|dizer|dire|dir|a spune|
-horen|hear|oír|sentire|ouvir|entendre|sentir|a auzi|
-weten|know|saber|sapere|saber|savoir|saber|a ști|ro:Romanian a ști comes from Latin scire (English science).
-wie|who|quién|chi|quem|qui|qui|cine|
-waar|where|dónde|dove|onde|où|on|unde|
-wat|what|qué|che|que|que|què|ce|
-dank je|thank you|gracias|grazie|obrigado|merci|gràcies|mulțumesc|pt:Portuguese obrigado means 'obliged'; a woman says obrigada.
-taal|language|lengua|lingua|língua|langue|llengua|limbă|In every one of these languages it also means tongue, like Latin lingua (English linguist).
-lied|song|canción|canzone|canção|chanson|cançó|cântec|
-kunst|art|arte|arte|arte|art|art|artă|
-feest|party|fiesta|festa|festa|fête|festa|petrecere|fr:Another ^ for a lost s: fête = festa (English feast, festival).
-koning|king|rey|re|rei|roi|rei|rege|All from Latin rex, regis, as in English regal.
-oorlog|war|guerra|guerra|guerra|guerre|guerra|război|es,it,pt,fr,ca:Guerra and guerre are Germanic, related to English war.¦ro:Romanian război is a Slavic loanword.
-vrede|peace|paz|pace|paz|paix|pau|pace|
-land|country|país|paese|país|pays|país|țară|ro:Romanian țară comes from Latin terra.
-wereld|world|mundo|mondo|mundo|monde|món|lume|ro:Romanian lume comes from Latin lumen, 'light'.
-geschiedenis|history|historia|storia|história|histoire|història|istorie|
-muziek|music|música|musica|música|musique|música|muzică|`,["es","it","pt","fr","ca","ro"]);
-
-// nl (sleutel, ook de Nederlandse vorm) | en | de | sv | da | no | tip
-const GER=parse(`huis|house|Haus|hus|hus|hus|sv,da,no:Scandinavian kept the old u sound that became ou in English: hus = house.
-water|water|Wasser|vatten|vand|vann|de:German shifts t after a vowel to ss/s: water → Wasser, eat → essen.
-brood|bread|Brot|bröd|brød|brød|
-melk|milk|Milch|mjölk|mælk|melk|
-nacht|night|Nacht|natt|nat|natt|sv,da,no:Scandinavian turns -ght/-cht into a double t: night → natt / nat.
-dag|day|Tag|dag|dag|dag|de:German shifts d → t: day → Tag, daughter → Tochter, drink → trinken.
-kat|cat|Katze|katt|kat|katt|
-hond|dog|Hund|hund|hund|hund|English dog is a word of its own; the others match English hound.
-boek|book|Buch|bok|bog|bok|da:Danish often softens p/t/k after a vowel to b/d/g: bok → bog, köpa → købe.
-school|school|Schule|skola|skole|skole|sv,da,no:Scandinavian keeps the sk sound, like English school and sky.
-zon|sun|Sonne|sol|sol|sol|
-maan|moon|Mond|måne|måne|måne|sv,da,no:The å sounds like the o in English more.
-ster|star|Stern|stjärna|stjerne|stjerne|
-boom|tree|Baum|träd|træ|tre|sv,da,no:Träd, træ and tre are related to English tree.¦nl:Dutch boom is related to English beam.
-bloem|flower|Blume|blomma|blomst|blomst|English flower comes from French; the others match English bloom.
-vriend|friend|Freund|vän|ven|venn|
-vader|father|Vater|far|far|far|
-moeder|mother|Mutter|mor|mor|mor|
-broer|brother|Bruder|bror|bror|bror|
-zus|sister|Schwester|syster|søster|søster|nl:Dutch zus is short for zuster.
-hand|hand|Hand|hand|hånd|hånd|
-oog|eye|Auge|öga|øje|øye|
-hoofd|head|Kopf|huvud|hoved|hode|de:German Kopf is related to English cup.¦sv,da,no,nl:Huvud, hoved, hode and hoofd are related to English head.
-hart|heart|Herz|hjärta|hjerte|hjerte|de:German t → z: heart → Herz, ten → zehn, tide → Zeit.
-rood|red|rot|röd|rød|rød|
-wit|white|weiß|vit|hvid|hvit|da,no:Danish and Norwegian keep the old hv- spelling, like English wh-: hvid / hvit = white.
-zwart|black|schwarz|svart|sort|svart|English black is a word of its own; the others match English swarthy.
-groen|green|grün|grön|grøn|grønn|
-groot|big|groß|stor|stor|stor|English great is related to groß and groot.
-klein|small|klein|liten|lille|liten|
-nieuw|new|neu|ny|ny|ny|
-oud|old|alt|gammal|gammel|gammel|sv,da,no:Gammal / gammel just means old.
-eten|eat|essen|äta|spise|spise|da,no:Danish and Norwegian spise is related to Dutch spijs, 'food'.
-drinken|drink|trinken|dricka|drikke|drikke|sv,da,no:Scandinavian swallows the n before k: drink → dricka / drikke.
-spreken|speak|sprechen|tala|tale|snakke|sv,da:Swedish tala and Danish tale are related to English tell and tale.¦no:Norwegian snakke is everyday speech; tale also exists.
-werken|work|arbeiten|arbeta|arbejde|arbeide|de,sv,da,no:Arbeiten and arbeta are related to Dutch arbeid, 'labour'.
-slapen|sleep|schlafen|sova|sove|sove|de:German p → f: sleep → schlafen, ship → Schiff.
-kopen|buy|kaufen|köpa|købe|kjøpe|English cheap comes from the same root as kaufen and köpa.
-appel|apple|Apfel|äpple|æble|eple|de:German p → pf: apple → Apfel, pepper → Pfeffer.
-twee|two|zwei|två|to|to|
-tijd|time|Zeit|tid|tid|tid|English tide is the same word as tijd and Zeit.
-weg|way|Weg|väg|vej|vei|da,no:Danish and Norwegian often turn a g after a vowel into a y sound: vej / vei, øje / øye.
-week|week|Woche|vecka|uge|uke|
-venster|window|Fenster|fönster|vindue|vindu|da,no:Vindue and vindu come from Old Norse vindauga, 'wind eye', just like English window.
-kerk|church|Kirche|kyrka|kirke|kirke|
-sleutel|key|Schlüssel|nyckel|nøgle|nøkkel|
-stad|city|Stadt|stad|by|by|da,no:You know by from English place names like Whitby and Derby.
-vandaag|today|heute|idag|i dag|i dag|
-morgen|tomorrow|morgen|imorgon|i morgen|i morgen|English morning comes from the same root.
-altijd|always|immer|alltid|altid|alltid|
-nu|now|jetzt|nu|nu|nå|
-dank je|thank you|danke|tack|tak|takk|
-wat|what|was|vad|hvad|hva|da,no:Danish and Norwegian write a silent h, like English wh-: hvad / hva = what.
-kind|child|Kind|barn|barn|barn|sv,da,no:You may know barn from Scottish bairn.
-man|man|Mann|man|mand|mann|
-vrouw|woman|Frau|kvinna|kvinde|kvinne|sv,da,no:Kvinna and kvinde are related to English queen.
-deur|door|Tür|dörr|dør|dør|
-tafel|table|Tisch|bord|bord|bord|sv,da,no:Bord is related to English board: a plank.
-stoel|chair|Stuhl|stol|stol|stol|English stool is the same word as Stuhl and stol.
-bed|bed|Bett|säng|seng|seng|
-familie|family|Familie|familj|familie|familie|
-mens|human|Mensch|människa|menneske|menneske|
-vis|fish|Fisch|fisk|fisk|fisk|
-vlees|meat|Fleisch|kött|kød|kjøtt|English flesh is the same word as Fleisch and vlees.
-ei|egg|Ei|ägg|æg|egg|
-wijn|wine|Wein|vin|vin|vin|
-zout|salt|Salz|salt|salt|salt|de:T → z again: salt → Salz.
-kaas|cheese|Käse|ost|ost|ost|sv,da,no:Scandinavian ost is a word of its own.
-suiker|sugar|Zucker|socker|sukker|sukker|
-koffie|coffee|Kaffee|kaffe|kaffe|kaffe|
-markt|market|Markt|marknad|marked|marked|
-trein|train|Zug|tåg|tog|tog|de,sv,da:Zug, tåg and tog are related to English tug and tow.
-station|station|Bahnhof|station|station|stasjon|
-straat|street|Straße|gata|gade|gate|sv,da,no:Gata shows up in English street names like Kirkgate.
-brug|bridge|Brücke|bro|bro|bru|
-haven|harbour|Hafen|hamn|havn|havn|English haven is the same word as Hafen and havn.
-noord|north|Nord|norr|nord|nord|
-zuid|south|Süd|söder|syd|sør|
-oost|east|Ost|öster|øst|øst|
-west|west|West|väster|vest|vest|
-auto|car|Auto|bil|bil|bil|sv,da,no:Bil is short for automobil.
-reis|journey|Reise|resa|rejse|reise|
-geld|money|Geld|pengar|penge|penger|sv,da,no:Pengar is related to English penny.
-brief|letter|Brief|brev|brev|brev|
-schrijven|write|schreiben|skriva|skrive|skrive|
-lezen|read|lesen|läsa|læse|lese|
-leren|learn|lernen|lära sig|lære|lære|
-leraar|teacher|Lehrer|lärare|lærer|lærer|
-papier|paper|Papier|papper|papir|papir|
-winkel|shop|Geschäft|affär|butik|butikk|da,no:Butik is the same word as boutique.
-kantoor|office|Büro|kontor|kontor|kontor|sv,da,no:Kontor comes from Dutch kantoor.
-zee|sea|Meer|hav|hav|hav|de:German das Meer is the sea; der See is a lake.
-berg|mountain|Berg|berg|bjerg|fjell|no:Norwegian says fjell (English fell); berg mostly means rock.
-rivier|river|Fluss|flod|flod|elv|de,sv,da:Fluss and flod are related to English flow and flood.
-hemel|sky|Himmel|himmel|himmel|himmel|English sky comes from Old Norse, where it meant 'cloud'; heaven matches Himmel.
-wind|wind|Wind|vind|vind|vind|
-sneeuw|snow|Schnee|snö|sne|snø|
-vuur|fire|Feuer|eld|ild|ild|
-regen|rain|Regen|regn|regn|regn|
-vogel|bird|Vogel|fågel|fugl|fugl|English fowl is the same word as Vogel and fugl.
-steen|stone|Stein|sten|sten|stein|
-mond|mouth|Mund|mun|mund|munn|
-oor|ear|Ohr|öra|øre|øre|
-neus|nose|Nase|näsa|næse|nese|
-voet|foot|Fuß|fot|fod|fot|
-arm|arm|Arm|arm|arm|arm|
-tand|tooth|Zahn|tand|tand|tann|de:T → z again: tooth → Zahn.
-bloed|blood|Blut|blod|blod|blod|
-ziek|sick|krank|sjuk|syg|syk|de:German krank once meant weak, like English cranky.
-arts|doctor|Arzt|läkare|læge|lege|sv,da,no:Läkare and læge are related to English leech, the old word for healer.
-jaar|year|Jahr|år|år|år|
-maand|month|Monat|månad|måned|måned|
-uur|hour|Stunde|timme|time|time|da,no:Watch out: Danish and Norwegian time means hour.
-ochtend|morning|Morgen|morgon|morgen|morgen|de:German der Morgen is the morning; morgen is tomorrow.
-gisteren|yesterday|gestern|igår|i går|i går|
-een|one|eins|en|en|en|
-drie|three|drei|tre|tre|tre|
-tien|ten|zehn|tio|ti|ti|
-blauw|blue|blau|blå|blå|blå|
-geel|yellow|gelb|gul|gul|gul|
-mooi|beautiful|schön|vacker|smuk|vakker|de:German schön is related to English sheen.
-warm|warm|warm|varm|varm|varm|
-koud|cold|kalt|kall|kold|kald|
-goed|good|gut|bra|god|god|sv:Swedish bra is the everyday word; god also exists.
-slecht|bad|schlecht|dålig|dårlig|dårlig|
-vol|full|voll|full|fuld|full|
-ja|yes|ja|ja|ja|ja|
-nee|no|nein|nej|nej|nei|
-naam|name|Name|namn|navn|navn|
-woord|word|Wort|ord|ord|ord|
-zeggen|say|sagen|säga|sige|si|
-horen|hear|hören|höra|høre|høre|
-weten|know|wissen|veta|vide|vite|English wit and wise come from the same root.
-wie|who|wer|vem|hvem|hvem|
-waar|where|wo|var|hvor|hvor|
-taal|language|Sprache|språk|sprog|språk|sv,da,no:Språk and sprog are related to English speak.
-lied|song|Lied|sång|sang|sang|
-kunst|art|Kunst|konst|kunst|kunst|
-feest|party|Fest|fest|fest|fest|
-koning|king|König|kung|konge|konge|
-oorlog|war|Krieg|krig|krig|krig|
-vrede|peace|Frieden|fred|fred|fred|
-land|country|Land|land|land|land|English land is the same word.
-wereld|world|Welt|värld|verden|verden|
-geschiedenis|history|Geschichte|historia|historie|historie|
-muziek|music|Musik|musik|musik|musikk|`,["de","sv","da","no"]);
-
-// nl (sleutel) | en | zh | pinyin | ja | kana | romaji | ko | rom | vi | root | tip
-const CJK=parse(`school|school|学校|xuéxiào|学校|がっこう|gakkō|학교|hakgyo|trường học|學校|vi:Vietnamese trường học = 場學; 學 sounds like học.
-student|student|学生|xuésheng|学生|がくせい|gakusei|학생|haksaeng|học sinh|學生|
-universiteit|university|大学|dàxué|大学|だいがく|daigaku|대학|daehak|đại học|大學|
-bibliotheek|library|图书馆|túshūguǎn|図書館|としょかん|toshokan|도서관|doseogwan|thư viện|圖書館 (ZH·JA·KO)|vi:Vietnamese thư viện = 書院, a different combination.
-leraar|teacher|老师|lǎoshī|先生|せんせい|sensei|선생님|seonsaengnim|giáo viên|先生 (JA·KO)|ja,ko:Japanese and Korean share 先生; Chinese uses 老师.¦vi:Vietnamese giáo viên = 教員.
-ziekenhuis|hospital|医院|yīyuàn|病院|びょういん|byōin|병원|byeongwon|bệnh viện|病院 (JA·KO·VI)|
-arts|doctor|医生|yīshēng|医者|いしゃ|isha|의사|uisa|bác sĩ|醫 (ZH·JA·KO)|vi:Vietnamese bác sĩ = 博士.
-bank|bank|银行|yínháng|銀行|ぎんこう|ginkō|은행|eunhaeng|ngân hàng|銀行|The character 行 sounds like háng, kō, haeng and hàng.
-telefoon|telephone|电话|diànhuà|電話|でんわ|denwa|전화|jeonhwa|điện thoại|電話|
-krant|newspaper|报纸|bàozhǐ|新聞|しんぶん|shinbun|신문|sinmun|báo|新聞 (JA·KO)|zh:In Chinese 新闻 means 'news', not newspaper.
-auto|car|汽车|qìchē|自動車|じどうしゃ|jidōsha|자동차|jadongcha|ô tô|自動車 (JA·KO)|vi:Vietnamese ô tô comes from French auto.
-luchthaven|airport|机场|jīchǎng|空港|くうこう|kūkō|공항|gonghang|sân bay|空港 (JA·KO)|vi:Vietnamese sân bay is a word of its own: 'flying field'.
-familie|family|家人|jiārén|家族|かぞく|kazoku|가족|gajok|gia đình|家族 (JA·KO)|vi:Vietnamese gia đình = 家庭.
-tijd|time|时间|shíjiān|時間|じかん|jikan|시간|sigan|thời gian|時間|
-wereld|world|世界|shìjiè|世界|せかい|sekai|세계|segye|thế giới|世界|
-land / staat|country / state|国家|guójiā|国家|こっか|kokka|국가|gukga|quốc gia|國家|
-cultuur|culture|文化|wénhuà|文化|ぶんか|bunka|문화|munhwa|văn hóa|文化|
-economie|economy|经济|jīngjì|経済|けいざい|keizai|경제|gyeongje|kinh tế|經濟|
-geschiedenis|history|历史|lìshǐ|歴史|れきし|rekishi|역사|yeoksa|lịch sử|歷史|
-vraag / probleem|question / problem|问题|wèntí|問題|もんだい|mondai|문제|munje|vấn đề|問題|
-taal|language|语言|yǔyán|言語|げんご|gengo|언어|eoneo|ngôn ngữ|言語|zh:Chinese swaps the characters: 语言 versus 言語.
-bedrijf|company|公司|gōngsī|会社|かいしゃ|kaisha|회사|hoesa|công ty|會社 (JA·KO)|vi:Vietnamese công ty = 公司, just like Chinese.
-markt|market|市场|shìchǎng|市場|いちば|ichiba|시장|sijang|chợ|市場 (ZH·JA·KO)|vi:Vietnamese chợ is a word of its own.
-wetenschap|science|科学|kēxué|科学|かがく|kagaku|과학|gwahak|khoa học|科學|
-film|film|电影|diànyǐng|映画|えいが|eiga|영화|yeonghwa|phim|映畫 (JA·KO)|vi:Vietnamese phim comes from French film.
-muziek|music|音乐|yīnyuè|音楽|おんがく|ongaku|음악|eumak|âm nhạc|音樂|
-sport / beweging|sport / exercise|运动|yùndòng|運動|うんどう|undō|운동|undong|vận động|運動|vi:For sport, Vietnamese usually says thể thao.
-woordenboek|dictionary|词典|cídiǎn|辞書|じしょ|jisho|사전|sajeon|từ điển|辭 (all)|
-restaurant|restaurant|餐厅|cāntīng|レストラン|レストラン|resutoran|식당|sikdang|nhà hàng|—|ja:Japanese borrows from English here.
-maandag|Monday|星期一|xīngqīyī|月曜日|げつようび|getsuyōbi|월요일|woryoil|thứ hai|月曜日 (JA·KO)|ja,ko:Japanese and Korean name the days after the moon, fire, water…¦vi:Vietnamese thứ hai means 'the second'.
-oost|east|东|dōng|東|ひがし|higashi|동|dong|đông|東|ja:Japanese reads it alone as higashi, in compounds as tō (東京 = Tōkyō).
-zuid|south|南|nán|南|みなみ|minami|남|nam|nam|南|vi:Nam is also in Việt Nam.
-berg|mountain|山|shān|山|やま|yama|산|san|núi|山 (ZH·JA·KO)|vi:Vietnamese núi is a word of its own; sơn (山) shows up in names.
-drie|three|三|sān|三|さん|san|삼|sam|ba|三 (ZH·JA·KO)|Sino numbers sound almost the same: sān / san / sam.¦vi:Vietnamese counts with native words; tam (三) also exists.
-tien|ten|十|shí|十|じゅう|jū|십|sip|mười|十 (ZH·JA·KO)|vi:Thập (十) also exists in Vietnamese.
-water|water|水|shuǐ|水|みず|mizu|물|mul|nước|水 (ZH·JA)|ko:Korean uses the native word 물; 水 (su) only appears in compounds.
-mens|person|人|rén|人|ひと|hito|사람|saram|người|人 (ZH·JA)|
-vriend|friend|朋友|péngyou|友達|ともだち|tomodachi|친구|chingu|bạn|—|Different words.¦ko:Korean 친구 comes from 親舊.
-weer|weather|天气|tiānqì|天気|てんき|tenki|날씨|nalssi|thời tiết|天氣 (ZH·JA)|vi:Vietnamese thời tiết = 時節.
-koffie|coffee|咖啡|kāfēi|コーヒー|コーヒー|kōhī|커피|keopi|cà phê|—|All of them imitate the sound of coffee or café.
-dank je|thank you|谢谢|xièxie|ありがとう|ありがとう|arigatō|감사합니다|gamsahamnida|cảm ơn|—|ko:Korean 감사 is 感謝.¦vi:Vietnamese cảm ơn = 感恩.
-vader|father|父亲|fùqīn|父|ちち|chichi|아버지|abeoji|cha|父 (ZH·JA)|ko:Sino-Korean 부친 (父親) is the formal form.
-moeder|mother|母亲|mǔqīn|母|はは|haha|어머니|eomeoni|mẹ|母 (ZH·JA)|ko:Sino-Korean 모친 (母親) is the formal form.
-kind|child|孩子|háizi|子供|こども|kodomo|아이|ai|trẻ em|子 (ZH·JA)|
-huis|house|家|jiā|家|いえ|ie|집|jip|nhà|家 (ZH·JA)|vi:Gia (家) shows up in gia đình, family.
-poort / deur|gate / door|门|mén|門|もん|mon|문|mun|cửa|門 (ZH·JA·KO)|ja:Japanese 門 is a gate; an ordinary door is ドア.
-man|man|男人|nánrén|男性|だんせい|dansei|남자|namja|đàn ông|男 (ZH·JA·KO)|
-vrouw|woman|女人|nǚrén|女性|じょせい|josei|여자|yeoja|phụ nữ|女 (all)|vi:Vietnamese phụ nữ = 婦女.
-vis|fish|鱼|yú|魚|さかな|sakana|생선|saengseon|cá|魚 (ZH·JA)|ko:Korean 생선 = 生鮮, fish as food.
-vlees|meat|肉|ròu|肉|にく|niku|고기|gogi|thịt|肉 (ZH·JA)|
-rijst|rice|米饭|mǐfàn|ご飯|ごはん|gohan|밥|bap|cơm|飯 (ZH·JA)|ja:Japanese ご飯 also means meal.
-thee|tea|茶|chá|お茶|おちゃ|ocha|차|cha|trà|茶 (all)|Almost the same everywhere: chá, cha, trà.
-melk|milk|牛奶|niúnǎi|牛乳|ぎゅうにゅう|gyūnyū|우유|uyu|sữa|乳 (ZH·JA·KO)|ko:Korean 우유 = 牛乳.
-groente|vegetables|蔬菜|shūcài|野菜|やさい|yasai|채소|chaeso|rau|菜 (ZH·JA·KO)|ko:Korean 채소 = 菜蔬.
-eten|eat|吃|chī|食べる|たべる|taberu|먹다|meokda|ăn|—|ja,ko:The shared 食事 / 식사 (shokuji / siksa) means meal.
-station|station|车站|chēzhàn|駅|えき|eki|역|yeok|ga|驛 (JA·KO)|ko:Korean 역 = 驛, the old form of 駅.¦vi:Vietnamese ga comes from French gare.
-trein|train|火车|huǒchē|電車|でんしゃ|densha|기차|gicha|tàu hỏa|車 (ZH·JA·KO)|ko:Korean 기차 = 汽車.¦vi:Hỏa (火) is fire: a 'fire vehicle'.
-reis|trip|旅行|lǚxíng|旅行|りょこう|ryokō|여행|yeohaeng|du lịch|旅行 (ZH·JA·KO)|vi:Vietnamese du lịch = 遊歷.
-hotel|hotel|酒店|jiǔdiàn|ホテル|ホテル|hoteru|호텔|hotel|khách sạn|—|vi:Vietnamese khách sạn = 客棧, 'guest inn'.
-noord|north|北|běi|北|きた|kita|북|buk|bắc|北|
-west|west|西|xī|西|にし|nishi|서|seo|tây|西|
-weg|road|道路|dàolù|道路|どうろ|dōro|도로|doro|đường|道路 (ZH·JA·KO)|
-stad|city|城市|chéngshì|都市|とし|toshi|도시|dosi|thành phố|市 (ZH·JA·KO)|
-werk|work|工作|gōngzuò|仕事|しごと|shigoto|일|il|công việc|工 (ZH·VI)|vi:Vietnamese công (工) and việc together: 'work matter'.
-geld|money|钱|qián|お金|おかね|okane|돈|don|tiền|錢 (ZH·VI)|vi:Vietnamese tiền = 錢.
-zee|sea|海|hǎi|海|うみ|umi|바다|bada|biển|海 (ZH·JA)|vi:Hải (海) shows up in the city name Hải Phòng.
-rivier|river|江|jiāng|川|かわ|kawa|강|gang|sông|江 (ZH·KO)|vi:Vietnamese sông is related to 江.
-zon|sun|太阳|tàiyáng|太陽|たいよう|taiyō|태양|taeyang|mặt trời|太陽 (ZH·JA·KO)|vi:Mặt trời literally means 'face of the sky'.
-maan|moon|月亮|yuèliang|月|つき|tsuki|달|dal|mặt trăng|月 (ZH·JA)|
-bloem|flower|花|huā|花|はな|hana|꽃|kkot|hoa|花 (ZH·JA·VI)|vi:Vietnamese hoa = 花.
-boom|tree|树|shù|木|き|ki|나무|namu|cây|—|
-regen|rain|雨|yǔ|雨|あめ|ame|비|bi|mưa|雨 (ZH·JA)|
-sneeuw|snow|雪|xuě|雪|ゆき|yuki|눈|nun|tuyết|雪 (ZH·JA·VI)|vi:Vietnamese tuyết = 雪.¦ko:Korean 눈 also means eye.
-vuur|fire|火|huǒ|火|ひ|hi|불|bul|lửa|火 (ZH·JA)|
-hoofd|head|头|tóu|頭|あたま|atama|머리|meori|đầu|頭 (ZH·JA·VI)|vi:Vietnamese đầu = 頭.
-hand|hand|手|shǒu|手|て|te|손|son|tay|手 (ZH·JA)|
-oog|eye|眼睛|yǎnjing|目|め|me|눈|nun|mắt|—|
-mond|mouth|嘴|zuǐ|口|くち|kuchi|입|ip|miệng|—|zh:The character 口 (kǒu) also means mouth in Chinese, but zuǐ is more common.
-hart|heart|心脏|xīnzàng|心臓|しんぞう|shinzō|심장|simjang|tim|心臟 (ZH·JA·KO)|
-medicijn|medicine|药|yào|薬|くすり|kusuri|약|yak|thuốc|藥 (ZH·JA·KO)|
-ziekte|illness|病|bìng|病気|びょうき|byōki|병|byeong|bệnh|病 (all)|The same 病 is in 病院 / 병원 / bệnh viện (hospital).
-jaar|year|年|nián|年|とし|toshi|해|hae|năm|年 (ZH·JA·VI)|vi:Vietnamese năm belongs with 年.
-maand|month|月|yuè|月|つき|tsuki|달|dal|tháng|月 (ZH·JA)|Same character and word as moon.
-dag|day|天|tiān|日|ひ|hi|날|nal|ngày|—|
-vandaag|today|今天|jīntiān|今日|きょう|kyō|오늘|oneul|hôm nay|今 (ZH·JA)|
-morgen|tomorrow|明天|míngtiān|明日|あした|ashita|내일|naeil|ngày mai|明 (ZH·JA)|ko:Korean 내일 = 來日, 'the coming day'.
-een|one|一|yī|一|いち|ichi|일|il|một|一 (ZH·JA·KO)|Sino numbers: yī / ichi / il.
-twee|two|二|èr|二|に|ni|이|i|hai|二 (ZH·JA·KO)|
-honderd|hundred|百|bǎi|百|ひゃく|hyaku|백|baek|trăm|百 (all)|
-uur|hour|小时|xiǎoshí|時間|じかん|jikan|시간|sigan|giờ|時 (ZH·JA·KO)|Japanese and Korean use the same word as for time.
-rood|red|红|hóng|赤|あか|aka|빨간색|ppalgansaek|đỏ|—|
-wit|white|白|bái|白|しろ|shiro|흰색|huinsaek|trắng|白 (ZH·JA)|
-zwart|black|黑|hēi|黒|くろ|kuro|검은색|geomeunsaek|đen|黑 (ZH·JA)|
-blauw|blue|蓝|lán|青|あお|ao|파란색|paransaek|xanh|—|vi:Vietnamese xanh is both blue and green.
-groot|big|大|dà|大きい|おおきい|ōkii|크다|keuda|lớn|大 (ZH·JA)|The character 大 is also in 大学 / 대학 / đại học.
-klein|small|小|xiǎo|小さい|ちいさい|chiisai|작다|jakda|nhỏ|小 (ZH·JA)|
-nieuw|new|新|xīn|新しい|あたらしい|atarashii|새롭다|saeropda|mới|新 (ZH·JA)|ja,ko:The same 新 is in 新聞 / 신문 (newspaper).
-goed|good|好|hǎo|良い|よい|yoi|좋다|jota|tốt|—|
-mooi|beautiful|漂亮|piàoliang|きれい|きれい|kirei|예쁘다|yeppeuda|đẹp|—|
-kleur|colour|颜色|yánsè|色|いろ|iro|색|saek|màu|色 (ZH·JA·KO)|
-ja|yes|是|shì|はい|はい|hai|네|ne|vâng|—|
-nee|no|不|bù|いいえ|いいえ|iie|아니요|aniyo|không|—|vi:Vietnamese không = 空, 'empty'.
-naam|name|名字|míngzi|名前|なまえ|namae|이름|ireum|tên|名 (ZH·JA)|
-woord|word|单词|dāncí|単語|たんご|tango|단어|daneo|từ|單 (ZH·JA·KO)|vi:Vietnamese từ = 詞, like the second character of dāncí.
-spreken|speak|说|shuō|話す|はなす|hanasu|말하다|malhada|nói|—|ja:The 話 in 話す is also in 電話 (telephone).
-weten|know|知道|zhīdào|知る|しる|shiru|알다|alda|biết|知 (ZH·JA)|
-wat|what|什么|shénme|何|なに|nani|무엇|mueot|gì|—|
-kunst|art|艺术|yìshù|芸術|げいじゅつ|geijutsu|예술|yesul|nghệ thuật|藝術|
-koning|king|王|wáng|王|おう|ō|왕|wang|vua|王 (ZH·JA·KO)|vi:Vương (王) shows up in names and titles.
-oorlog|war|战争|zhànzhēng|戦争|せんそう|sensō|전쟁|jeonjaeng|chiến tranh|戰爭|
-vrede|peace|和平|hépíng|平和|へいわ|heiwa|평화|pyeonghwa|hòa bình|和平|ja,ko:Japanese and Korean swap the characters: 平和 / 평화.
-vrijheid|freedom|自由|zìyóu|自由|じゆう|jiyū|자유|jayu|tự do|自由|
-politiek|politics|政治|zhèngzhì|政治|せいじ|seiji|정치|jeongchi|chính trị|政治|`,[],(o,p)=>{
-  o.zh={w:p[2],r:p[3]};o.ja={w:p[4],r:(p[5]!==p[4]?p[5]+" · ":"")+p[6]};o.ko={w:p[7],r:p[8]};o.vi={w:p[9]};o.root=p[10];o.tip=p[11]||""});
-
-// nl (sleutel) | en | ru | transcriptie | pl | cs | sk | tip
-const SLA=parse(`water|water|вода|voda|woda|voda|voda|ru:Russian writes вода; the unstressed o sounds like a: vadá.¦pl:Polish w sounds like v: woda = voda.
-huis|house|дом|dom|dom|dům|dom|cs:Czech ů sounds like a long oo: dům. Latin domus, as in English domestic.
-brood|bread|хлеб|khleb|chleb|chléb|chlieb|Russian х and Polish/Czech ch are the same sound as in Scottish loch.
-melk|milk|молоко|moloko|mleko|mléko|mlieko|ru:Russian often turns ml- into molo-: moloko versus mleko. See also head.
-nacht|night|ночь|noch'|noc|noc|noc|
-dag|day|день|den'|dzień|den|deň|
-kat|cat|кошка|koshka|kot|kočka|mačka|sk:Slovak mačka is a word of its own.
-hond|dog|собака|sobaka|pies|pes|pes|ru:Russian sobaka is a loanword; the others come from Slavic pьsъ.
-boek|book|книга|kniga|książka|kniha|kniha|cs,sk:Czech and Slovak turn g into h: kniga → kniha.
-school|school|школа|shkola|szkoła|škola|škola|All from Latin schola. Polish sz = Czech š = Russian ш, like English sh.
-zee|sea|море|more|morze|moře|more|cs:Czech ř is an r and a zh at the same time, as in Dvořák.¦Related to English marine.
-zon|sun|солнце|solntse|słońce|slunce|slnko|
-maan|moon|луна|luna|księżyc|měsíc|mesiac|ru:Russian luna comes from Latin.¦cs,sk:Czech měsíc and Slovak mesiac also mean 'month'.
-ster|star|звезда|zvezda|gwiazda|hvězda|hviezda|cs,sk:G → h again: gwiazda → hvězda / hviezda.
-boom|tree|дерево|derevo|drzewo|strom|strom|cs,sk:Czech and Slovak strom is a word of its own.
-bloem|flower|цветок|tsvetok|kwiat|květina|kvet|All from the same root kvet-; Russian ц sounds like ts.
-vriend|friend|друг|drug|przyjaciel|přítel|priateľ|ru:Russian drug means friend, not drugs.
-familie|family|семья|sem'ya|rodzina|rodina|rodina|pl,cs,sk:Rodina belongs with rod, 'kin', as in rodić (to be born).
-vader|father|отец|otets|ojciec|otec|otec|
-moeder|mother|мать|mat'|matka|matka|matka|Related to English mother.
-broer|brother|брат|brat|brat|bratr|brat|Related to English brother.
-zus|sister|сестра|sestra|siostra|sestra|sestra|Related to English sister.
-hand|hand|рука|ruka|ręka|ruka|ruka|pl:Polish ę is a nasal e: ręka.
-oog|eye|глаз|glaz|oko|oko|oko|ru:Russian glaz is a word of its own; oko is in okno (window).
-hoofd|head|голова|golova|głowa|hlava|hlava|ru:Same pattern as milk: golova versus głowa.¦cs,sk:G → h again: głowa → hlava.
-hart|heart|сердце|serdtse|serce|srdce|srdce|cs,sk:Czech and Slovak can build words without a vowel: srdce.
-rood|red|красный|krasnyy|czerwony|červený|červený|ru:Russian krasnyy used to mean 'beautiful': Red Square is also Beautiful Square.
-wit|white|белый|belyy|biały|bílý|biely|
-zwart|black|чёрный|chyornyy|czarny|černý|čierny|Polish cz = Czech and Slovak č = Russian ч, like English ch.
-groen|green|зелёный|zelyonyy|zielony|zelený|zelený|
-groot|big|большой|bol'shoy|duży|velký|veľký|cs,sk:Velký is related to Russian velikiy, 'great'.
-klein|small|маленький|malen'kiy|mały|malý|malý|pl:Polish ł sounds like an English w: mały.
-nieuw|new|новый|novyy|nowy|nový|nový|Related to English new and Latin novus.
-oud|old|старый|staryy|stary|starý|starý|
-goed|good|хороший|khoroshiy|dobry|dobrý|dobrý|ru:Russian khoroshiy is a word of its own; dobryy means 'kind-hearted'.
-eten|eat|есть|yest'|jeść|jíst|jesť|
-drinken|drink|пить|pit'|pić|pít|piť|
-spreken|speak|говорить|govorit'|mówić|mluvit|hovoriť|ru,sk:Russian govorit' and Slovak hovoriť are the same word, with g → h.
-werken|work|работать|rabotat'|pracować|pracovat|pracovať|ru,cs:Rabota and práce gave us the word robot (via Czech robota, 'forced labour').
-slapen|sleep|спать|spat'|spać|spát|spať|
-vandaag|today|сегодня|segodnya|dzisiaj|dnes|dnes|
-morgen|tomorrow|завтра|zavtra|jutro|zítra|zajtra|
-nu|now|сейчас|seychas|teraz|teď|teraz|pl,sk:Polish and Slovak teraz are the same word.
-stad|city|город|gorod|miasto|město|mesto|ru:Russian gorod is in Novgorod; miasto and město actually mean 'place'.
-weg|road|дорога|doroga|droga|cesta|cesta|
-tijd|time|время|vremya|czas|čas|čas|
-taal|language|язык|yazyk|język|jazyk|jazyk|In all four it also means 'tongue'.
-venster|window|окно|okno|okno|okno|okno|The same word in all four, derived from oko (eye).
-appel|apple|яблоко|yabloko|jabłko|jablko|jablko|Related to English apple.
-twee|two|два|dva|dwa|dva|dva|Related to English two and Latin duo.
-drie|three|три|tri|trzy|tři|tri|Related to English three.
-ja|yes|да|da|tak|ano|áno|pl:Polish tak means yes; Czech tak means 'so'.
-dank je|thank you|спасибо|spasibo|dziękuję|děkuji|ďakujem|ru:Spasibo comes from 'God save'.¦pl,cs,sk:Dziękuję and děkuji are related to German danke and English thank.
-kind|child|ребёнок|rebyonok|dziecko|dítě|dieťa|
-man|man|мужчина|muzhchina|mężczyzna|muž|muž|
-vrouw|woman|женщина|zhenshchina|kobieta|žena|žena|pl:Polish kobieta is a word of its own; żona means wife.
-deur|door|дверь|dver'|drzwi|dveře|dvere|Related to English door.
-tafel|table|стол|stol|stół|stůl|stôl|Watch out: stol means table, not stool.
-stoel|chair|стул|stul|krzesło|židle|stolička|ru:Russian stul comes from German Stuhl, like English stool.
-bed|bed|кровать|krovat'|łóżko|postel|posteľ|
-sleutel|key|ключ|klyuch|klucz|klíč|kľúč|
-mens|person|человек|chelovek|człowiek|člověk|človek|
-vis|fish|рыба|ryba|ryba|ryba|ryba|The same word in all four.
-vlees|meat|мясо|myaso|mięso|maso|mäso|
-ei|egg|яйцо|yaytso|jajko|vejce|vajce|
-wijn|wine|вино|vino|wino|víno|víno|
-zout|salt|соль|sol'|sól|sůl|soľ|Related to English salt.
-kaas|cheese|сыр|syr|ser|sýr|syr|
-suiker|sugar|сахар|sakhar|cukier|cukr|cukor|
-koffie|coffee|кофе|kofe|kawa|káva|káva|
-kopen|buy|купить|kupit'|kupić|koupit|kúpiť|Related to English cheap and German kaufen.
-markt|market|рынок|rynok|rynek|trh|trh|ru,pl:Rynok and rynek come from German Ring.
-trein|train|поезд|poyezd|pociąg|vlak|vlak|
-station|station|вокзал|vokzal|dworzec|nádraží|stanica|ru:Russian vokzal probably comes from Vauxhall, a place near London.
-straat|street|улица|ulitsa|ulica|ulice|ulica|
-brug|bridge|мост|most|most|most|most|The same word in all four.
-haven|harbour|порт|port|port|přístav|prístav|
-noord|north|север|sever|północ|sever|sever|pl:Polish północ also means midnight.
-zuid|south|юг|yug|południe|jih|juh|pl:Polish południe also means midday.
-oost|east|восток|vostok|wschód|východ|východ|Vladivostok means 'ruler of the east'.
-west|west|запад|zapad|zachód|západ|západ|
-auto|car|машина|mashina|samochód|auto|auto|
-kerk|church|церковь|tserkov'|kościół|kostel|kostol|
-geld|money|деньги|den'gi|pieniądze|peníze|peniaze|pl,cs,sk:Pieniądze and peníze are related to English penny.
-brief|letter|письмо|pis'mo|list|dopis|list|
-schrijven|write|писать|pisat'|pisać|psát|písať|
-lezen|read|читать|chitat'|czytać|číst|čítať|
-leren|learn|учить|uchit'|uczyć się|učit se|učiť sa|
-leraar|teacher|учитель|uchitel'|nauczyciel|učitel|učiteľ|
-papier|paper|бумага|bumaga|papier|papír|papier|
-winkel|shop|магазин|magazin|sklep|obchod|obchod|
-kantoor|office|офис|ofis|biuro|kancelář|kancelária|
-berg|mountain|гора|gora|góra|hora|hora|cs,sk:G → h again: gora → hora.
-rivier|river|река|reka|rzeka|řeka|rieka|
-hemel|sky|небо|nebo|niebo|nebe|nebo|
-wind|wind|ветер|veter|wiatr|vítr|vietor|
-sneeuw|snow|снег|sneg|śnieg|sníh|sneh|Related to English snow.
-vuur|fire|огонь|ogon'|ogień|oheň|oheň|
-regen|rain|дождь|dozhd'|deszcz|déšť|dážď|
-vogel|bird|птица|ptitsa|ptak|pták|vták|
-steen|stone|камень|kamen'|kamień|kámen|kameň|
-mond|mouth|рот|rot|usta|ústa|ústa|
-oor|ear|ухо|ukho|ucho|ucho|ucho|
-neus|nose|нос|nos|nos|nos|nos|The same word in all four, related to English nose.
-been|leg|нога|noga|noga|noha|noha|cs,sk:G → h again: noga → noha.
-tand|tooth|зуб|zub|ząb|zub|zub|
-bloed|blood|кровь|krov'|krew|krev|krv|sk:Slovak krv has no vowel, just like srdce.
-ziek|sick|больной|bol'noy|chory|nemocný|chorý|
-arts|doctor|врач|vrach|lekarz|lékař|lekár|
-ziekenhuis|hospital|больница|bol'nitsa|szpital|nemocnice|nemocnica|
-jaar|year|год|god|rok|rok|rok|
-maand|month|месяц|mesyats|miesiąc|měsíc|mesiac|
-uur|hour|час|chas|godzina|hodina|hodina|ru:Russian chas means hour; czas and čas mean time in the other languages.
-week|week|неделя|nedelya|tydzień|týden|týždeň|ru:Russian nedelya means week; Polish niedziela is Sunday.
-ochtend|morning|утро|utro|rano|ráno|ráno|
-gisteren|yesterday|вчера|vchera|wczoraj|včera|včera|
-een|one|один|odin|jeden|jeden|jeden|
-tien|ten|десять|desyat'|dziesięć|deset|desať|
-blauw|blue|синий|siniy|niebieski|modrý|modrý|
-geel|yellow|жёлтый|zhyoltyy|żółty|žlutý|žltý|
-mooi|beautiful|красивый|krasivyy|piękny|krásný|pekný|
-warm|warm|тёплый|tyoplyy|ciepły|teplý|teplý|
-koud|cold|холодный|kholodnyy|zimny|studený|studený|
-slecht|bad|плохой|plokhoy|zły|špatný|zlý|
-nee|no|нет|net|nie|ne|nie|
-naam|name|имя|imya|imię|jméno|meno|Related to English name.
-woord|word|слово|slovo|słowo|slovo|slovo|
-zeggen|say|сказать|skazat'|powiedzieć|říct|povedať|
-horen|hear|слышать|slyshat'|słyszeć|slyšet|počuť|
-weten|know|знать|znat'|wiedzieć|vědět|vedieť|
-wie|who|кто|kto|kto|kdo|kto|
-waar|where|где|gde|gdzie|kde|kde|
-wat|what|что|chto|co|co|čo|
-lied|song|песня|pesnya|piosenka|píseň|pieseň|
-kunst|art|искусство|iskusstvo|sztuka|umění|umenie|
-feest|holiday|праздник|prazdnik|święto|svátek|sviatok|
-koning|king|король|korol'|król|král|kráľ|Derived from the name Charles (Karl), after Charlemagne.
-oorlog|war|война|voyna|wojna|válka|vojna|
-vrede|peace|мир|mir|pokój|mír|mier|ru:Russian mir means both peace and world.¦pl:Polish pokój also means room.
-land|country|страна|strana|kraj|země|krajina|
-wereld|world|мир|mir|świat|svět|svet|
-geschiedenis|history|история|istoriya|historia|dějiny|dejiny|
-muziek|music|музыка|muzyka|muzyka|hudba|hudba|`,[],(o,p)=>{
-  o.ru={w:p[2],r:p[3]};o.pl={w:p[4]};o.cs={w:p[5]};o.sk={w:p[6]};o.tip=p[7]||""});
-
-// nl (sleutel) | en | id | ms | tl | tip
-const AUS=parse(`huis|house|rumah|rumah|bahay|
-water|water|air|air|tubig|
-brood|bread|roti|roti|tinapay|id,ms:Roti comes from Hindi/Tamil.
-melk|milk|susu|susu|gatas|
-nacht|night|malam|malam|gabi|
-dag|day|hari|hari|araw|tl:Tagalog araw means both day and sun.
-kat|cat|kucing|kucing|pusa|
-hond|dog|anjing|anjing|aso|
-boek|book|buku|buku|aklat|id,ms:Buku comes from Dutch boek, 'book'.
-school|school|sekolah|sekolah|paaralan|id,ms:Sekolah comes from Portuguese escola.¦tl:Tagalog paaralan comes from aral, 'to learn'.
-zee|sea|laut|laut|dagat|
-zon|sun|matahari|matahari|araw|id,ms:Matahari literally means 'eye of the day'.
-maan|moon|bulan|bulan|buwan|Bulan and buwan: same Austronesian root, and also the word for 'month'.
-ster|star|bintang|bintang|bituin|Same root: bintang and bituin.
-boom|tree|pohon|pokok|puno|
-bloem|flower|bunga|bunga|bulaklak|
-vriend|friend|teman|kawan|kaibigan|ms,tl:Malay kawan and Tagalog kaibigan are related.
-familie|family|keluarga|keluarga|pamilya|id,ms:Keluarga comes from Sanskrit.¦tl:Tagalog pamilya comes from Spanish familia.
-vader|father|ayah|bapa|ama|id:To an older man you politely say bapak.
-moeder|mother|ibu|ibu|ina|
-hand|hand|tangan|tangan|kamay|
-oog|eye|mata|mata|mata|The same word in all three, for thousands of years.
-hoofd|head|kepala|kepala|ulo|
-hart|heart|jantung|jantung|puso|
-rood|red|merah|merah|pula|
-wit|white|putih|putih|puti|Putih and puti: same root.
-zwart|black|hitam|hitam|itim|Hitam and itim: same root.
-groen|green|hijau|hijau|berde|tl:Tagalog berde comes from Spanish verde.
-groot|big|besar|besar|malaki|
-klein|small|kecil|kecil|maliit|
-nieuw|new|baru|baru|bago|
-goed|good|baik|baik|mabuti|
-eten|eat|makan|makan|kumain|tl:Tagalog kain + the infix -um- = kumain. Compare makan.
-drinken|drink|minum|minum|uminom|Minum and inom: same root.
-slapen|sleep|tidur|tidur|matulog|
-kopen|buy|membeli|membeli|bumili|All share the root beli/bili: mem-beli in Indonesian and Malay, b-um-ili in Tagalog.
-vandaag|today|hari ini|hari ini|ngayong araw|
-morgen|tomorrow|besok|esok|bukas|id,ms:Indonesian besok, Malay esok.
-nu|now|sekarang|sekarang|ngayon|
-een|one|satu|satu|isa|
-twee|two|dua|dua|dalawa|
-drie|three|tiga|tiga|tatlo|
-vijf|five|lima|lima|lima|Lima also means 'hand' in many related languages: five fingers.
-tien|ten|sepuluh|sepuluh|sampu|
-weg|road|jalan|jalan|daan|
-tijd|time|waktu|masa|oras|id:Waktu comes from Arabic.¦tl:Tagalog oras comes from Spanish horas.
-auto|car|mobil|kereta|kotse|ms:Malay kereta means car; in Indonesian kereta is a train.¦tl:Tagalog kotse comes from Spanish coche.
-kantoor|office|kantor|pejabat|opisina|id:Indonesian kantor comes from Dutch kantoor.¦tl:Tagalog opisina comes from Spanish oficina.
-ja|yes|ya|ya|oo|
-dank je|thank you|terima kasih|terima kasih|salamat|id,ms:Terima kasih literally means 'receive love'.¦tl:Salamat comes from Arabic.
-kind|child|anak|anak|anak|The same word in all three.
-man|man|laki-laki|lelaki|lalaki|
-vrouw|woman|perempuan|perempuan|babae|
-deur|door|pintu|pintu|pinto|Pintu and pinto: same root.
-tafel|table|meja|meja|mesa|id,ms:Meja comes from Portuguese mesa.¦tl:Tagalog mesa comes from Spanish mesa.
-stoel|chair|kursi|kerusi|silya|id,ms:Kursi comes from Arabic.¦tl:Tagalog silya comes from Spanish silla.
-bed|bed|tempat tidur|katil|kama|id:Tempat tidur literally means 'sleeping place'.¦tl:Tagalog kama comes from Spanish cama.
-sleutel|key|kunci|kunci|susi|
-mens|person|orang|orang|tao|id,ms:Orang is in orangutan: 'person of the forest'.
-vis|fish|ikan|ikan|isda|
-vlees|meat|daging|daging|karne|tl:Tagalog karne comes from Spanish carne.
-ei|egg|telur|telur|itlog|Telur and itlog: same root.
-rijst|rice|nasi|nasi|kanin|id,ms:Nasi is cooked rice; uncooked it is beras.
-zout|salt|garam|garam|asin|
-suiker|sugar|gula|gula|asukal|tl:Tagalog asukal comes from Spanish azúcar.
-koffie|coffee|kopi|kopi|kape|
-fruit|fruit|buah|buah|prutas|tl:Tagalog prutas comes from Spanish frutas.
-markt|market|pasar|pasar|palengke|id,ms:Pasar comes from Persian, like bazaar.
-trein|train|kereta api|kereta api|tren|id,ms:Kereta api literally means 'fire carriage'.
-station|station|stasiun|stesen|estasyon|
-straat|street|jalan|jalan|kalye|id,ms:Jalan means both street and road.¦tl:Tagalog kalye comes from Spanish calle.
-brug|bridge|jembatan|jambatan|tulay|
-haven|harbour|pelabuhan|pelabuhan|daungan|
-noord|north|utara|utara|hilaga|
-zuid|south|selatan|selatan|timog|
-oost|east|timur|timur|silangan|id,ms:Timur shows up in East Timor.
-west|west|barat|barat|kanluran|
-stad|city|kota|bandar|lungsod|
-geld|money|uang|wang|pera|tl:Tagalog pera comes from Spanish perra, an old coin.
-brief|letter|surat|surat|liham|
-schrijven|write|menulis|menulis|sumulat|
-lezen|read|membaca|membaca|bumasa|Root baca/basa; Tagalog inserts -um- again.
-leren|learn|belajar|belajar|mag-aral|tl:The same aral as in paaralan (school).
-leraar|teacher|guru|guru|guro|From Sanskrit, like English guru.
-werken|work|bekerja|bekerja|magtrabaho|tl:Tagalog trabaho comes from Spanish trabajo.
-papier|paper|kertas|kertas|papel|
-winkel|shop|toko|kedai|tindahan|
-berg|mountain|gunung|gunung|bundok|tl:Tagalog bundok gave English the word boondocks.
-rivier|river|sungai|sungai|ilog|
-hemel|sky|langit|langit|langit|The same word in all three.
-wind|wind|angin|angin|hangin|Angin and hangin: same root.
-regen|rain|hujan|hujan|ulan|Hujan and ulan: same root.
-vuur|fire|api|api|apoy|Api and apoy: same root.
-vogel|bird|burung|burung|ibon|
-steen|stone|batu|batu|bato|Batu and bato: same root.
-mond|mouth|mulut|mulut|bibig|
-oor|ear|telinga|telinga|tainga|Telinga and tainga: same root.
-neus|nose|hidung|hidung|ilong|Hidung and ilong: same root.
-voet|foot|kaki|kaki|paa|
-tand|tooth|gigi|gigi|ngipin|
-bloed|blood|darah|darah|dugo|
-ziek|sick|sakit|sakit|may sakit|
-arts|doctor|dokter|doktor|doktor|id:Indonesian dokter comes from Dutch.
-ziekenhuis|hospital|rumah sakit|hospital|ospital|id:Rumah sakit literally means 'sick house'.
-jaar|year|tahun|tahun|taon|Tahun and taon: same root.
-maand|month|bulan|bulan|buwan|The same word as for moon.
-uur|hour|jam|jam|oras|id,ms:Jam also means clock.
-week|week|minggu|minggu|linggo|Minggu and linggo come from Portuguese and Spanish domingo and also mean Sunday.
-ochtend|morning|pagi|pagi|umaga|
-gisteren|yesterday|kemarin|semalam|kahapon|
-blauw|blue|biru|biru|asul|tl:Tagalog asul comes from Spanish azul.
-geel|yellow|kuning|kuning|dilaw|
-mooi|beautiful|cantik|cantik|maganda|
-oud|old|tua|tua|matanda|
-warm|hot|panas|panas|mainit|
-koud|cold|dingin|sejuk|malamig|
-slecht|bad|buruk|buruk|masama|
-nee|no|tidak|tidak|hindi|
-naam|name|nama|nama|pangalan|id,ms:Nama comes from Sanskrit and is related to English name.
-woord|word|kata|kata|salita|
-zeggen|say|berkata|berkata|sabihin|
-horen|hear|mendengar|mendengar|marinig|
-weten|know|tahu|tahu|alam|
-wie|who|siapa|siapa|sino|
-waar|where|di mana|di mana|saan|
-wat|what|apa|apa|ano|
-taal|language|bahasa|bahasa|wika|
-spreken|speak|berbicara|bercakap|magsalita|
-lied|song|lagu|lagu|awit|
-kunst|art|seni|seni|sining|
-feest|party|pesta|pesta|pista|From Portuguese and Spanish: festa and fiesta.
-koning|king|raja|raja|hari|id,ms:Raja comes from Sanskrit.
-oorlog|war|perang|perang|digmaan|
-vrede|peace|damai|damai|kapayapaan|
-land|country|negara|negara|bansa|
-wereld|world|dunia|dunia|mundo|id,ms:Dunia comes from Arabic.¦tl:Tagalog mundo comes from Spanish.
-geschiedenis|history|sejarah|sejarah|kasaysayan|
-muziek|music|musik|muzik|musika|`,["id","ms","tl"]);
-
-GER.forEach(w=>w.nl={w:w.key});
-const DATA={rom:ROM,ger:GER,cjk:CJK,sla:SLA,aus:AUS};
+// Word lists live in data/<family>.json (one file per language family; later one per word pack) and load when a group needs them.
+// Fields per word: key (Dutch, never rename), en, tip, one {w, r?} per language, root (CJK). The theme comes from THEMES below.
+const DATA={},dataWait={};
+function loadData(k){if(DATA[k])return Promise.resolve(DATA[k]);
+  return dataWait[k]||(dataWait[k]=fetch(`data/${k}.json`).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+    .then(ws=>{ws.forEach(w=>w.theme=THEME_OF[w.key]||"praten");DATA[k]=ws;return ws})
+    .catch(e=>{delete dataWait[k];throw e}))}
 /* Thema's: elk begrip hoort bij precies één thema. Een groep toont alleen de thema's waar hij begrippen voor heeft. */
 const THEMES=[
   {key:"thuis",name:"Home & family",w:"huis|familie|vader|moeder|broer|zus|vriend|mens|sleutel|venster|hond|kat|slapen|kind|man|vrouw|deur|poort / deur|tafel|stoel|bed"},
@@ -1075,7 +670,6 @@ const THEMES=[
   {key:"praten",name:"Talking & basics",w:"spreken|taal|dank je|ja|wat|vraag / probleem|nee|naam|woord|zeggen|horen|weten|wie|waar"},
   {key:"cultuur",name:"Culture & society",w:"cultuur|geschiedenis|muziek|film|sport / beweging|wereld|land / staat|vrijheid|lied|kunst|feest|koning|oorlog|vrede|land|politiek"}];
 const THEME_OF={};THEMES.forEach(t=>t.w.split("|").forEach(nl=>THEME_OF[nl]=t.key));
-for(const k in DATA)DATA[k].forEach(w=>w.theme=THEME_OF[w.key]||"praten");
 const themeName=k=>(THEMES.find(t=>t.key===k)||{name:"All themes"}).name;
 /* Afstand tussen twee talen: 1 bijna gelijk · 2 dichtbij · 3 familie op afstand · 4 alleen leenwoorden */
 const LEVELS=[null,
@@ -1126,10 +720,16 @@ let daylog=store.get("talenrij-day",{});   // daylog[groep] = {day, newDone, rev
 (function migrate(){const old=store.get("talenrij-known2",null);if(!old||store.get("talenrij-migrated",false))return;
   for(const g in old){srs[g]=srs[g]||{};for(const nl of old[g])if(!srs[g][nl])srs[g][nl]={b:2,due:DAY()+3}}
   store.set("talenrij-srs",srs);store.set("talenrij-migrated",true)})();
+// v2: progress per language, srs[groep][begrip] = {l:{es:{b,due},…}}. Old entries {b,due} were graded for the whole row,
+// so they move to the languages that were in that group's row. Runs on every load, so restored old backups convert too.
+(function migrateLangs(){let ch=false;
+  for(const g in srs){const gr=GROUPS.find(x=>x.key===g),row=(prefs.sel&&prefs.sel[g])||(gr&&gr.def)||[];
+    for(const k in srs[g]){const c=srs[g][k];if(c&&!c.l){const l={};row.forEach(x=>l[x]={b:c.b||1,due:c.due||DAY()});srs[g][k]={l};ch=true}}}
+  if(ch)store.set("talenrij-srs",srs)})();
 let group=GROUPS.find(g=>g.key===prefs.group)||GROUPS[1];
 let N=prefs.n===4?4:3, mode="today";
 const savePrefs=()=>{prefs.group=group.key;prefs.n=N;store.set("talenrij-prefs",prefs)};
-const allWords=()=>DATA[group.data];
+const allWords=()=>DATA[group.data]||[];
 const themeKey=()=>{const t=prefs.theme[group.key];return t&&allWords().some(w=>w.theme===t)?t:"all"};
 // words() = begrippen in het gekozen thema; voortgang, herhalingen en de vierde taal tellen over de hele groep
 const words=()=>{const t=themeKey();return t==="all"?allWords():allWords().filter(w=>w.theme===t)};
@@ -1138,19 +738,94 @@ const words=()=>{const t=themeKey();return t==="all"?allWords():allWords().filte
 const INT=[0,1,3,7,14,30,60], STEVIG=3;
 const S=()=>srs[group.key]||(srs[group.key]={});
 const saveSrs=()=>{store.set("talenrij-srs",srs);store.set("talenrij-day",daylog)};
-const isStevig=w=>{const c=S()[w.key];return !!c&&c.b>=STEVIG};
-const stevigCount=()=>allWords().filter(isStevig).length;
+// every language of a word has its own box; a word is "solid" only when it is solid in every language of the row
+const st=(w,l)=>{const c=S()[w.key];return c&&c.l?c.l[l]||null:null};
+const seenRow=w=>L.some(l=>st(w,l));
+const cardDue=w=>Math.min(...L.map(l=>{const x=st(w,l);return x?x.due:DAY()}));
+const solidIn=(w,l)=>{const x=st(w,l);return !!x&&x.b>=STEVIG};
+const solidAll=(w,ls)=>ls.length>0&&ls.every(l=>solidIn(w,l));
+const isStevig=w=>solidAll(w,L);
+const stevigCount=ls=>allWords().filter(w=>solidAll(w,ls||L)).length;
+const langSolid=l=>allWords().filter(w=>solidIn(w,l)).length;
 const threshold=()=>Math.min(100,Math.ceil(allWords().length*0.8));
-const unlocked4=()=>stevigCount()>=threshold();
-const dueList=()=>allWords().filter(w=>{const c=S()[w.key];return c&&c.due<=DAY()});
-const unseen=()=>words().filter(w=>!S()[w.key]);
+// once unlocked, the fourth language stays unlocked (adding it lowers the per-row solid count)
+const unlocked4=()=>{prefs.u4=prefs.u4||{};if(prefs.u4[group.key])return true;
+  const base=(prefs.sel[group.key]||group.def).filter(l=>group.pool.includes(l)).slice(0,3);
+  if(stevigCount(base)>=threshold()){prefs.u4[group.key]=true;store.set("talenrij-prefs",prefs);return true}return false};
+const dueList=()=>allWords().filter(w=>seenRow(w)&&cardDue(w)<=DAY());
+const unseen=()=>words().filter(w=>!seenRow(w));
+// grade each language on its own: right moves it up a box (only when it was due), wrong sends it back to box 1
+function gradeLangs(w,per,lapsed){const c=S()[w.key]||(S()[w.key]={l:{}}),d=DAY();c.l=c.l||{};
+  for(const l of L){const r=per[l];if(r==null)continue;const x=c.l[l],lk=w.key+"|"+l;
+    if(r){if(lapsed.has(lk))c.l[l]={b:1,due:d+1};else if(x&&x.due>d)continue;else{const b=Math.min((x?x.b:0)+1,6);c.l[l]={b,due:d+INT[b]}}}
+    else{c.l[l]={b:1,due:d+1};lapsed.add(lk)}}}
+
+// ---------- daily goal + streak (counted over all groups), with vibration on progress
+let goal=Object.assign({target:20,days:{},best:0,vib:true},store.get("talenrij-goal",{}));
+const saveGoal=()=>store.set("talenrij-goal",goal);
+const gDay=d=>goal.days[d]||{n:0,hit:false};
+function streakNow(){const d=DAY();let s=0,x=gDay(d).hit?d:d-1;while(gDay(x).hit){s++;x--}return s}
+const canVib=()=>typeof navigator.vibrate==="function";
+function buzz(p){if(goal.vib&&canVib())try{navigator.vibrate(p)}catch(e){}}
+const MILESTONES=[3,7,14,21,30,50,75,100,150,200,250,300,365];
+function goalTick(){const d=DAY(),t=goal.days[d]||(goal.days[d]={n:0,hit:false}),before=t.n,half=Math.ceil(goal.target/2);t.n++;
+  let ev=null;
+  if(!t.hit&&t.n>=goal.target){t.hit=true;const s=streakNow();if(s>goal.best)goal.best=s;ev={milestone:MILESTONES.includes(s),streak:s,n:t.n}}
+  else if(!t.hit&&before<half&&t.n>=half){buzz([22]);hudPing(`Halfway · ${t.n} / ${goal.target}`)}
+  for(const k in goal.days)if(+k<d-400)delete goal.days[k];
+  saveGoal();if(ev)celebrate(ev)}
+function hudPing(t){let el=document.getElementById("ping");if(!el){el=document.createElement("div");el.id="ping";el.setAttribute("role","status");document.body.appendChild(el)}
+  el.textContent=t;el.classList.remove("on");void el.offsetWidth;el.classList.add("on");clearTimeout(hudPing.t);hudPing.t=setTimeout(()=>el.classList.remove("on"),2400)}
+function celebrate(ev){
+  buzz(ev.milestone?[70,50,70,50,70,50,320]:[40,60,40,60,180]);
+  document.getElementById("burst")?.remove();
+  const el=document.createElement("div");el.id="burst";el.className="burst"+(ev.milestone?" big":"");el.setAttribute("role","dialog");el.setAttribute("aria-label","Daily goal reached");
+  const first=ev.streak===1;
+  el.innerHTML=`<div class="burst-core"><div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="burst-k">${ev.milestone?"Streak milestone":"Daily goal reached"}</div>
+    <div class="burst-num">${ev.streak}</div><div class="burst-u">${ev.streak===1?"day streak":"day streak"}</div>
+    <p>${first?`Goal of ${goal.target} cards done. Come back tomorrow to grow your streak.`:ev.milestone?`${ev.streak} days in a row. That is how words stick.`:`Goal of ${goal.target} cards done. Your streak is safe until midnight.`}</p>
+    <button class="burst-btn">Continue</button></div>`;
+  document.body.appendChild(el);
+  const close=()=>{el.classList.add("out");setTimeout(()=>el.remove(),250)};
+  el.querySelector(".burst-btn").onclick=close;el.onclick=e=>{if(e.target===el)close()};
+  el.querySelector(".burst-btn").focus({preventScroll:true});setTimeout(()=>el.isConnected&&close(),ev.milestone?6000:4200)}
+function ringSVG(pct,size,id){const R=size/2-6,C=2*Math.PI*R,c=size/2;
+  return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2af6ff"/><stop offset=".55" stop-color="#7a5cff"/><stop offset="1" stop-color="#ff3df2"/></linearGradient></defs>
+    <circle cx="${c}" cy="${c}" r="${R}" class="rtrk"/><circle cx="${c}" cy="${c}" r="${R}" class="rbar" stroke="url(#${id})" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pct)).toFixed(1)}" transform="rotate(-90 ${c} ${c})"/></svg>`}
+function hudHTML(){const d=DAY(),t=gDay(d),pct=Math.min(1,t.n/goal.target),s=streakNow(),left=Math.max(0,goal.target-t.n);
+  const cells=[6,5,4,3,2,1,0].map(i=>{const x=d-i,h=gDay(x).hit,dt=new Date((x)*864e5);
+    return `<span class="hc${h?" on":""}${i===0?" now":""}" title="${dt.toLocaleDateString("en",{weekday:"long",timeZone:"UTC"})}${h?": goal reached":""}"><i></i><em>${dt.toLocaleDateString("en",{weekday:"narrow",timeZone:"UTC"})}</em></span>`}).join("");
+  const msg=t.hit?`Goal reached. Streak secured until midnight.`:s?`${left} more ${left===1?"card":"cards"} to keep your ${s}-day streak alive.`:`${left} ${left===1?"card":"cards"} to start a streak.`;
+  const tot=allWords().length;
+  return `<section class="hud" aria-label="Daily goal and streak">
+    <div class="hud-ring">${ringSVG(pct,132,"hudg")}<div class="hud-c"><b>${t.n}</b><span>/ ${goal.target}</span><small>today</small></div></div>
+    <div class="hud-main">
+      <div class="hud-top"><div class="hud-streak"><span class="hud-k">Streak</span><b>${s}</b><span class="hud-u">${s===1?"day":"days"}</span></div>${goal.best?`<span class="hud-best">Best ${goal.best}</span>`:""}</div>
+      <div class="hud-week" aria-label="Last 7 days">${cells}</div>
+      <p class="hud-msg">${msg}</p>
+      <div class="hud-langs" aria-label="Solid words per language">${L.map(l=>{const n=langSolid(l);return `<div class="hl" style="--c:var(--${l})"><span>${LANGS[l].name}</span><i><b style="width:${tot?n/tot*100:0}%"></b></i><em>${n}</em></div>`}).join("")}</div>
+      <div class="hud-set"><label>Goal <select id="goalSel">${[10,20,30,50,80].map(n=>`<option value="${n}"${n===goal.target?" selected":""}>${n}</option>`).join("")}</select> cards a day</label>
+        ${canVib()?`<label class="hud-tg"><input type="checkbox" id="vibChk"${goal.vib?" checked":""}> Vibrate on progress</label>`:""}</div>
+    </div></section>`}
+function hudBind(){const g=document.getElementById("goalSel");if(g)g.onchange=()=>{goal.target=+g.value;const t=goal.days[DAY()];if(t&&!t.hit&&t.n>=goal.target){t.hit=true}saveGoal();renderToday()};
+  const v=document.getElementById("vibChk");if(v)v.onchange=()=>{goal.vib=v.checked;saveGoal();if(v.checked)buzz([30])}}
+const hudMini=()=>{const t=gDay(DAY());return `<span class="hud-mini${t.hit?" hit":""}" title="Daily goal">${ringSVG(Math.min(1,t.n/goal.target),22,"hmg")}${t.n}/${goal.target}${streakNow()?` · ${streakNow()}d`:""}</span>`};
+
 function dayLog(){const l=daylog[group.key];if(!l||l.day!==DAY())daylog[group.key]={day:DAY(),newDone:0,revDone:0};return daylog[group.key]}
 
 function langs(){const n=Math.min(N===4&&unlocked4()?4:3,group.pool.length);
   let s=(prefs.sel[group.key]||group.def).filter(l=>group.pool.includes(l));
   for(const l of [...group.def,...group.pool]){if(s.length>=n)break;if(!s.includes(l))s.push(l)}
   s=s.slice(0,n);prefs.sel[group.key]=s;return s}
-let L=langs();
+// provisional row until the group's words are loaded; useGroup() works out the real one (langs() needs the words for the 4th-language check)
+let L=(prefs.sel[group.key]||group.def).filter(l=>group.pool.includes(l)).slice(0,N);
+// switch to a group: load its words first, then rebuild the row and the screen
+// (at startup nothing is saved, so a first visit still counts as new for the onboarding)
+function useGroup(g,startup){group=g;if(!startup)savePrefs();
+  const go=()=>{if(group!==g)return;L=langs();if(!startup)savePrefs();reset()};
+  if(DATA[g.data])return go();
+  render();loadData(g.data).then(go).catch(()=>{if(group===g)render()})}
 function updStats(){document.getElementById("knownCount").textContent=`${stevigCount()} / ${allWords().length}`}
 
 // speech: best installed voice per language, whole row in turn, slow mode, auto-play
@@ -1191,7 +866,7 @@ function speakRow(w){if(!w)return;stopSay();const tok=sayTok,q=L.filter(hasVoice
   const next=()=>{if(tok!==sayTok)return;const l=q.shift();if(!l)return;utter(w[l].w,l,tok,next)};next()}
 const spk=(w,l)=>`<button class="speak${hasVoice(l)?"":" novoice"}" aria-label="Say in ${LANGS[l].name}" title="${hasVoice(l)?"Pronounce":`No ${LANGS[l].name} voice on this device`}" data-say="${encodeURIComponent(w)}" data-lang="${l}">▶</button>`;
 const spkAll=(w,key)=>`<button class="speak-all" data-all="${encodeURIComponent(w.key)}" title="Hear all ${L.length} languages in turn">▶ Hear all${key?"<kbd>P</kbd>":""}</button>`;
-const sayBar=w=>`<div class="saybar">${spkAll(w,true)}<label class="chk"><input type="checkbox" data-say-opt="slow" ${say.slow?"checked":""}> Slow</label><label class="chk"><input type="checkbox" data-say-opt="auto" ${say.auto?"checked":""}> Play the row when a card turns</label>${SR?`<label class="chk"><input type="checkbox" data-mic-opt ${say.mic?"checked":""}> Check my pronunciation with the microphone</label>`:""}<p class="note" data-missing>${missingText()}</p>${micNote()}</div>`;
+const sayBar=w=>`<div class="saybar">${spkAll(w,true)}<label class="chk"><input type="checkbox" data-say-opt="slow" ${say.slow?"checked":""}> Slow</label><label class="chk"><input type="checkbox" data-say-opt="auto" ${say.auto?"checked":""}> Play the row when a card turns</label>${SR?`<label class="chk"><input type="checkbox" data-mic-opt ${say.ans==="say"?"checked":""}> Check my pronunciation with the microphone</label>`:""}<p class="note" data-missing>${missingText()}</p>${micNote()}</div>`;
 const wordByKey=k=>allWords().find(w=>w.key===k);
 document.addEventListener("change",e=>{const o=e.target.dataset&&e.target.dataset.sayOpt;if(o){say[o]=e.target.checked;store.set("talenrij-say",say)}});
 document.addEventListener("click",e=>{const a=e.target.closest(".speak-all");if(a){e.stopPropagation();speakRow(wordByKey(decodeURIComponent(a.dataset.all)));return}
@@ -1199,9 +874,9 @@ document.addEventListener("click",e=>{const a=e.target.closest(".speak-all");if(
 
 // pronunciation check: the microphone listens per language in row order and the browser's speech recognition decides right or wrong
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(say.mic===undefined)say.mic=true;
+if(!["type","say","check"].includes(say.ans))say.ans="type";   // how you answer in Today: type, say (microphone) or tap
 let mic=null,rec=null,micOff="";   // micOff: reason the check is unavailable this visit (blocked, offline)
-const micActive=()=>!!SR&&say.mic&&!micOff;
+const micActive=()=>!!SR&&say.ans==="say"&&!micOff;
 const micNote=()=>!SR?`<p class="note">The pronunciation check with the microphone works in Chrome, Edge and Safari.</p>`:micOff?`<p class="note">${micOff}</p>`:say.mic?`<p class="note">The check uses your browser's speech recognition, which needs internet in Chrome and Edge. It hears whether the word comes across, not every detail of your accent.</p>`:"";
 const clean=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
 const CJ=new Set(["zh","ja","ko"]);
@@ -1244,7 +919,8 @@ function listen(auto){
   rec=r;st.st="listen";st.heard="";m.msg="";drawMic();
   try{r.start()}catch(e){rec=null;st.st="wait";m.msg="Tap the button to start recording.";drawMic()}}
 function micDone(){if(!mic||micCur())return;const ok=!mic.miss&&!L.some(l=>mic.res[l].st==="skip"&&!mic.res[l].na);
-  const next=mic.next;stopRec();mic=null;next(ok)}
+  const per=Object.fromEntries(L.map(l=>{const r=mic.res[l];return [l,r.na?null:r.st==="ok"&&!r.tries]}));
+  const next=mic.next;stopRec();mic=null;next(ok,per)}
 function micSkip(){const l=micCur();if(!l)return;stopRec();mic.res[l].st="skip";mic.miss=true;mic.msg="";drawMic();if(micCur())setTimeout(()=>mic&&!rec&&listen(true),300)}
 function drawMic(){if(!mic)return;const cur=micCur();
   L.forEach(l=>{const s=mic.res[l],el=document.querySelector(`[data-mic="${l}"]`);if(!el)return;
@@ -1265,7 +941,7 @@ function drawMic(){if(!mic)return;const cur=micCur();
 function micKey(e,k){if(!mic||!document.getElementById("micctl"))return false;
   if(e.code==="Space"||k==="r"){e.preventDefault();if(!micCur())micDone();else if(rec)rec.stop();else listen(false);return true}
   return k==="j"||k==="k"}
-document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.micOpt!==undefined){say.mic=e.target.checked;micOff="";store.set("talenrij-say",say);stopRec();mic=null;render()}});
+document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.micOpt!==undefined){say.ans=e.target.checked?"say":"type";micOff="";store.set("talenrij-say",say);stopRec();mic=null;render()}});
 
 // helpers
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
@@ -1336,14 +1012,14 @@ function renderPicker(){
   else hint+=`Fourth language available: ${stevigCount()} words are solid.`;
   document.getElementById("hint").textContent=hint;
   document.getElementById("rowbtn").innerHTML=`<b>${group.name}</b><span class="ls">${L.map(l=>`<span style="${cvar(l)}">${LANGS[l].name}</span>`).join("")}</span><span class="chev" aria-hidden="true">▾</span>`;
-  document.querySelectorAll(".group").forEach(b=>b.onclick=()=>{group=GROUPS.find(g=>g.key===b.dataset.g);L=langs();savePrefs();reset()});
+  document.querySelectorAll(".group").forEach(b=>b.onclick=()=>useGroup(GROUPS.find(g=>g.key===b.dataset.g)));
   document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const l=b.dataset.l;if(L.includes(l))return;
     L=[...L.slice(1),l];prefs.sel[group.key]=L;savePrefs();reset()});
 }
 document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{if(b.disabled)return;N=+b.dataset.n;L=langs();savePrefs();reset()});
 
 function renderThemes(){
-  const all=allWords(), cell=(key,name,ws)=>{const st=ws.filter(isStevig).length,seen=ws.filter(w=>S()[w.key]).length;
+  const all=allWords(), cell=(key,name,ws)=>{const st=ws.filter(isStevig).length,seen=ws.filter(seenRow).length;
     return `<button class="theme${ws.length&&st===ws.length?" done":""}" data-t="${key}" aria-pressed="${themeKey()===key}"><b>${name}</b><small>${seen} / ${ws.length} seen · ${st} solid</small><span class="mini"><i style="width:${ws.length?st/ws.length*100:0}%"></i></span></button>`};
   document.getElementById("themes").innerHTML=cell("all","All themes",all)+THEMES.map(t=>{const ws=all.filter(w=>w.theme===t.key);return ws.length?cell(t.key,t.name,ws):""}).join("");
   document.querySelectorAll(".theme").forEach(b=>b.onclick=()=>{prefs.theme[group.key]=b.dataset.t;savePrefs();reset()});
@@ -1384,7 +1060,7 @@ function renderToday(){
   if(sess&&sess.phase==="quiz")return renderSessQuiz();
   if(sess&&sess.phase==="done")return renderSessDone();
   const m=document.getElementById("main");
-  m.innerHTML=`<div class="stage today">
+  m.innerHTML=`${hudHTML()}<div class="stage today">
     <div class="today-top"><div><div class="eyebrow">Today in your row</div><div class="ask" style="margin-top:4px">${L.map(l=>LANGS[l].name).join(" · ")}</div></div>
       <div class="note">${stevigCount()} of ${allWords().length} words solid${themeKey()!=="all"?` · ${themeName(themeKey())}: ${unseen().length} of ${words().length} never seen`:` · ${unseen().length} never seen`}</div></div>
     <div class="zin">
@@ -1392,8 +1068,13 @@ function renderToday(){
       <input type="range" id="zin" min="0" max="100" step="1" value="${prefs.zin}" aria-describedby="zinName">
       <div class="ticks" id="ticks"></div>
     </div>
+    <div class="ansmode"><span class="zin-label">How do you answer?</span>
+      <div class="seg" role="group" aria-label="How do you answer">${[["type","Type it"],...(SR?[["say","Say it"]]:[]),["check","Tap what I knew"]].map(([k,t])=>`<button data-ans="${k}" aria-pressed="${say.ans===k}">${t}</button>`).join("")}</div>
+      <p class="note">${say.ans==="type"?"You see the English word and type it in each language. New words are shown first, then asked later in the session.":say.ans==="say"?"You see the words and say each one; the microphone checks it per language.":"You see the words and tap per language what you already knew."}</p></div>
     <div id="planOut"></div>
   </div>`;
+  hudBind();
+  document.querySelectorAll("[data-ans]").forEach(b=>b.onclick=()=>{say.ans=b.dataset.ans;micOff="";store.set("talenrij-say",say);renderToday()});
   const z=document.getElementById("zin");
   z.addEventListener("input",()=>{prefs.zin=+z.value;savePrefs();updatePlan()});
   updatePlan();
@@ -1418,40 +1099,101 @@ function updatePlan(){
   const st=document.getElementById("start");if(st)st.onclick=startSession;
 }
 function startSession(){
-  const p=plan();
-  const queue=shuffle(dueList()).map(w=>({w,isNew:false})).concat(unseen().slice(0,p.newToday).map(w=>({w,isNew:true})));
-  sess={queue,pos:0,revealed:false,lapsed:new Set(),phase:queue.length?"cards":(p.quizN?"quiz":"done"),
+  const p=plan(), learnFirst=say.ans!=="say";
+  const queue=shuffle(dueList()).map(w=>({w,isNew:false})).concat(unseen().slice(0,p.newToday).map(w=>({w,isNew:true,learn:learnFirst})));
+  sess={queue,pos:0,revealed:false,lapsed:new Set(),phase:queue.length?"cards":(p.quizN?"quiz":"done"),ans:null,lr:{},lw:{},
     quizLeft:p.quizN,quizTotal:p.quizN,quizOk:0,close:p.close,good:0,bad:0,newCount:p.newToday,revCount:p.due,q:null};
   renderToday();
 }
+// ---- active recall: type each word from the English prompt
+const NONLAT=new Set(["ru","zh","ja","ko"]);
+const stripRo=(l,x)=>l==="ro"?x.replace(/^a /,""):x;
+function typeTargets(w,l){const t=[w[l].w];if(w[l].r)t.push(...w[l].r.split(" · "));
+  return t.flatMap(x=>x.split(/[\/,;]/)).map(x=>x.replace(/\(.*?\)/g,"").trim()).filter(Boolean)}
+const squash=(l,x)=>stripRo(l,clean(x)).replace(/ /g,"");
+const rawNorm=(l,x)=>stripRo(l,x.normalize("NFC").toLowerCase().replace(/[.!?¿¡'’"]/g,"").replace(/\s+/g," ").trim()).replace(/ /g,"");
+// ok = exact, acc = right but accents differ, near = one small typo, bad = wrong or empty
+function checkTyped(w,l,v){v=(v||"").trim();if(!v)return "bad";const ts=typeTargets(w,l),sv=squash(l,v);if(!sv)return "bad";
+  if(ts.some(t=>rawNorm(l,t)===rawNorm(l,v)))return "ok";
+  if(ts.some(t=>squash(l,t)===sv))return NONLAT.has(l)?"ok":"acc";
+  if(ts.some(t=>{const q=squash(l,t);return q.length>=4&&lev(sv,q)<=(q.length>=8?2:1)}))return "near";
+  return "bad"}
+const TMARK={ok:"✓ Right",acc:"✓ Right · mind the accents",near:"≈ Almost · counts as right",bad:"✗ Not yet"};
+const right=r=>r!=="bad";
+function typeCardHTML(w,a,badge){const done=!!a.res;
+  return `${badge}<div class="prompt">${w.en}</div>
+    <p class="note type-help">${done?"Tap a language to change how it counts.":`Type each word. ${L.some(l=>NONLAT.has(l))?"Cyrillic, Chinese, Japanese and Korean also accept Latin letters (voda, xuexiao, gakko, hakgyo). ":""}Accents are optional.`}</p>
+    <div class="lanes">${L.map((l,i)=>{const r=done?a.res[l]:null;
+      return `<div class="lane tlane${done?" "+(right(r)?"ok":"bad"):""}" style="${cvar(l)}"><div class="lab">${LANGS[l].name}</div>
+      ${done?`<button class="tjudge" data-tj="${l}" aria-label="Change how ${LANGS[l].name} counts"><span class="tres ${right(r)?"ok":"bad"}">${TMARK[r]}</span>${a.vals[l]?`<span class="tyou">You: ${esc(a.vals[l])}</span>`:""}</button>
+        <div class="w">${w[l].w}${spk(w[l].w,l)}</div>${w[l].r?`<div class="r">${w[l].r}</div>`:""}`
+      :`<input class="tin" data-l="${l}" data-i="${i}" lang="${LANGS[l].tts}" value="${esc(a.vals[l]||"")}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="${i<L.length-1?"next":"done"}" placeholder="in ${LANGS[l].name}" aria-label="${w.en} in ${LANGS[l].name}">`}</div>`}).join("")}</div>
+    ${done?sayBar(w):""}${done&&tips(w)?`<div class="tip" style="margin:0">${tips(w)}</div>`:""}`}
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+function typeCheck(){const it=sess.queue[sess.pos],a=sess.ans;if(!a||a.res)return;
+  document.querySelectorAll(".tin").forEach(i=>a.vals[i.dataset.l]=i.value);
+  a.res=Object.fromEntries(L.map(l=>[l,checkTyped(it.w,l,a.vals[l])]));
+  const all=L.every(l=>right(a.res[l]));buzz(all?[12]:[8,40,8]);
+  renderSessCard();markVoices();if(say.auto)speakRow(it.w);
+  document.getElementById("next")?.focus({preventScroll:true})}
+function typeNext(){const a=sess.ans;if(!a||!a.res)return;grade(null,Object.fromEntries(L.map(l=>[l,right(a.res[l])])))}
+// ---- tap mode: after showing the words, mark per language what you knew
+function judgeNext(){const a=sess.ans;grade(null,Object.fromEntries(L.map(l=>[l,a.per[l]!==false])))}
 function renderSessCard(){
-  const it=sess.queue[sess.pos], total=sess.queue.length;
+  const it=sess.queue[sess.pos], total=sess.queue.length, w=it.w;
+  const badge=it.learn?{cls:"new",txt:"New · have a look"}:it.isNew?{cls:"new",txt:it.test?"New · now from memory":"New"}:it.again?{cls:"again",txt:"Once more"}:{cls:"rev",txt:"Review"};
+  const badgeHTML=`<div><span class="tag ${badge.cls}">${badge.txt}</span>${themeKey()==="all"?`<span class="tag theme-tag">${themeName(w.theme)}</span>`:""}</div>`;
+  const typing=!it.learn&&say.ans==="type";
+  if(typing&&!sess.ans)sess.ans={vals:{},res:null};
+  if(!typing&&!it.learn&&sess.revealed&&!micActive()&&!sess.ans)sess.ans={per:{}};
+  let body,acts;
+  if(it.learn){body=cardHTML(w,true,null).replace(/^/,badgeHTML);
+    acts=`<button class="btn primary" id="learned">Got it, test me later<kbd>space</kbd></button>`}
+  else if(typing){body=typeCardHTML(w,sess.ans,badgeHTML);
+    acts=sess.ans.res?`<button class="btn primary" id="next">Next<kbd>enter</kbd></button>`:`<button class="btn primary" id="tcheck">Check<kbd>enter</kbd></button><button class="btn" id="tdunno">I don't know</button>`}
+  else{body=cardHTML(w,sess.revealed,badge);
+    acts=sess.revealed?(micActive()?`<div class="micctl" id="micctl"></div>`:`<button class="btn primary" id="jnext">Next<kbd>J</kbd></button><button class="btn bad" id="jnone">None of them<kbd>K</kbd></button>`)
+      :`<button class="btn primary" id="show">Show the ${L.length} words<kbd>space</kbd></button>`}
   document.getElementById("main").innerHTML=`<div class="stage">
     <div class="progress"><div style="width:${sess.pos/total*100}%"></div></div>
-    <div class="meta"><span>Card ${sess.pos+1} of ${total}${sess.quizLeft?` · then ${sess.quizLeft} tell-apart questions`:""}</span><span>${sess.good} right · ${sess.bad} not yet</span></div>
-    ${cardHTML(it.w,sess.revealed,it.isNew?{cls:"new",txt:"New"}:sess.lapsed.has(it.w.key)?{cls:"again",txt:"Once more"}:{cls:"rev",txt:"Review"})}
-    <div class="actions">${sess.revealed?(micActive()?`<div class="micctl" id="micctl"></div>`:`<button class="btn good" id="yes">Knew it<kbd>J</kbd></button><button class="btn bad" id="no">Not yet<kbd>K</kbd></button>`)
-      :`<button class="btn primary" id="show">Show the ${L.length} words<kbd>space</kbd></button>`}
-      <button class="btn" id="stop">Stop</button></div></div>`;
-  if(sess.revealed&&micActive())micMount(it.w,grade);
-  else if(sess.revealed){document.getElementById("yes").onclick=()=>grade(true);document.getElementById("no").onclick=()=>grade(false)}
-  else document.getElementById("show").onclick=sessReveal;
-  document.getElementById("stop").onclick=()=>{sess=null;render()};
+    <div class="meta"><span>Card ${sess.pos+1} of ${total}${sess.quizLeft?` · then ${sess.quizLeft} tell-apart questions`:""}</span><span class="meta-r">${hudMini()}<span>${sess.good} right · ${sess.bad} not yet</span></span></div>
+    ${body}
+    ${!typing&&!it.learn&&sess.revealed&&!micActive()?`<p class="note">Tap a language you did not know, then Next.</p>`:""}
+    <div class="actions">${acts}<button class="btn" id="stop">Stop</button></div></div>`;
+  const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
+  if(it.learn){on("learned",sessLearned);markVoices();if(say.auto&&!it.spoken){it.spoken=true;speakRow(w)}}
+  else if(typing){on("tcheck",typeCheck);on("tdunno",()=>{document.querySelectorAll(".tin").forEach(i=>i.value="");typeCheck()});on("next",typeNext);
+    document.querySelectorAll(".tjudge").forEach(b=>b.onclick=()=>{const l=b.dataset.tj,a=sess.ans;a.res[l]=right(a.res[l])?"bad":"ok";renderSessCard();markVoices()});
+    const ins=[...document.querySelectorAll(".tin")];
+    ins.forEach((i,k)=>i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const nx=ins.slice(k+1).find(x=>!x.value)||(k<ins.length-1&&!ins.every(x=>x.value)?ins[k+1]:null);nx?nx.focus():typeCheck()}});
+    if(ins.length)ins[0].focus({preventScroll:true})}
+  else if(sess.revealed&&micActive())micMount(w,grade);
+  else if(sess.revealed){
+    L.forEach(l=>{const lane=document.querySelectorAll(".lanes .lane")[L.indexOf(l)];if(!lane)return;
+      const b=document.createElement("button");b.className="judge";b.dataset.j=l;const set=()=>{const k=sess.ans.per[l]!==false;b.textContent=k?"✓ Knew it":"✗ Not yet";b.classList.toggle("no",!k);b.setAttribute("aria-pressed",String(!k));lane.classList.toggle("jno",!k)};
+      set();b.onclick=()=>{sess.ans.per[l]=sess.ans.per[l]===false;set()};lane.appendChild(b)});
+    on("jnext",judgeNext);on("jnone",()=>{L.forEach(l=>sess.ans.per[l]=false);judgeNext()})}
+  else on("show",sessReveal);
+  on("stop",()=>{sess=null;render()});
 }
+function sessLearned(){const it=sess.queue[sess.pos];if(!it||!it.learn)return;stopSay();markStudied(it.w.key);
+  sess.queue.push({w:it.w,isNew:true,test:true});sess.pos++;sess.revealed=false;sess.ans=null;renderToday()}
 function sessReveal(){if(!sess||sess.phase!=="cards"||sess.revealed)return;sess.revealed=true;renderSessCard();markVoices();if(say.auto)speakRow(sess.queue[sess.pos].w)}
-function grade(ok){stopSay();
-  const it=sess.queue[sess.pos], nl=it.w.key, c=S()[nl], lg=dayLog();markStudied(nl);
+// per = {language: true / false / null (not graded)}; without per, ok counts for the whole row
+function grade(ok,per){stopSay();
+  const it=sess.queue[sess.pos], w=it.w, lg=dayLog();markStudied(w.key);
+  if(!per)per=Object.fromEntries(L.map(l=>[l,!!ok]));
   if(!it.counted){it.counted=true;it.isNew?lg.newDone++:lg.revDone++}
-  if(ok){sess.good++;
-    if(sess.lapsed.has(nl))S()[nl]={b:1,due:DAY()+1};
-    else{const b=Math.min((c?c.b:0)+1,6);S()[nl]={b,due:DAY()+INT[b]}}}
-  else{sess.bad++;S()[nl]={b:1,due:DAY()+1};sess.lapsed.add(nl);sess.queue.push(it)}
-  saveSrs();updStats();
-  sess.pos++;sess.revealed=false;
+  gradeLangs(w,per,sess.lapsed);
+  L.forEach(l=>{if(per[l]===true)sess.lr[l]=(sess.lr[l]||0)+1;else if(per[l]===false)sess.lw[l]=(sess.lw[l]||0)+1});
+  if(L.every(l=>per[l]!==false))sess.good++;
+  else{sess.bad++;sess.queue.push({w,isNew:it.isNew,counted:true,again:true})}
+  saveSrs();updStats();goalTick();
+  sess.pos++;sess.revealed=false;sess.ans=null;
   if(sess.pos>=sess.queue.length)sess.phase=sess.quizLeft?"quiz":"done";
   renderToday();
 }
-function newSessQ(){const pool=allWords().filter(w=>S()[w.key]);const src=pool.length?pool:allWords();
+function newSessQ(){const pool=allWords().filter(seenRow);const src=pool.length?pool:allWords();
   const w=src[Math.random()*src.length|0], pair=sess.close[Math.random()*sess.close.length|0];
   sess.q={w,target:pair[Math.random()*2|0],order:shuffle(L),done:false}}
 function renderSessQuiz(){
@@ -1468,7 +1210,7 @@ function renderSessQuiz(){
 function sessPick(l){if(sess.q.done)return;sess.q.done=true;sess.q.picked=l;if(l===sess.q.target)sess.quizOk++;speak(sess.q.w[sess.q.target].w,sess.q.target);renderSessQuiz()}
 function sessNext(){sess.quizLeft--;sess.q=null;if(sess.quizLeft<=0)sess.phase="done";renderToday()}
 function renderSessDone(){
-  const tomorrow=allWords().filter(w=>{const c=S()[w.key];return c&&c.due<=DAY()+1}).length;
+  const tomorrow=allWords().filter(w=>seenRow(w)&&cardDue(w)<=DAY()+1).length;
   document.getElementById("main").innerHTML=`<div class="stage">
     <div class="prompt">Session done</div>
     <div class="tiles">
@@ -1476,6 +1218,7 @@ function renderSessDone(){
       <div class="tile"><b>${sess.revCount}</b><span>reviewed</span><small>${sess.good} right · ${sess.bad} not yet</small></div>
       <div class="tile"><b>${tomorrow}</b><span>back tomorrow</span><small>reviews lined up</small></div>
     </div>
+    ${Object.keys(sess.lr).length||Object.keys(sess.lw).length?`<div class="hud-langs done-langs">${L.map(l=>{const r=sess.lr[l]||0,x=sess.lw[l]||0;return `<div class="hl" style="--c:var(--${l})"><span>${LANGS[l].name}</span><i><b style="width:${r+x?r/(r+x)*100:0}%"></b></i><em>${r}/${r+x}</em></div>`}).join("")}</div><p class="note">Right first time per language. Each language now has its own schedule.</p>`:""}
     ${sess.quizTotal?`<p class="note">Tell-apart questions: ${sess.quizOk} of ${sess.quizTotal} right.</p>`:""}
     <div class="actions"><button class="btn primary" id="back">Back to today's plan</button><button class="btn" id="toLoop">▶ Replay today's words on loop</button></div></div>`;
   document.getElementById("back").onclick=()=>{sess=null;render()};
@@ -1645,7 +1388,7 @@ function renderFlash(){
   document.getElementById("onlynew").onchange=e=>{onlyNew=e.target.checked;buildDeck();renderFlash()};
 }
 function reveal(){if(revealed||mode!=="flash")return;revealed=true;renderFlash();markVoices();if(say.auto)speakRow(deck[di])}
-function answer(ok){stopSay();const w=deck[di];markStudied(w.key);ok?session.good++:session.bad++;if(!ok)deck.push(w);di++;revealed=false;renderFlash()}
+function answer(ok){stopSay();const w=deck[di];markStudied(w.key);goalTick();ok?session.good++:session.bad++;if(!ok)deck.push(w);di++;revealed=false;renderFlash()}
 
 // ---------- RAAD DE TAAL
 let qz=null,score={streak:0,best:store.get("talenrij-best",0),ok:0,n:0};
@@ -1666,6 +1409,9 @@ function pick(l){if(qz.done)return;qz.done=true;qz.picked=l;score.n++;
 
 // ---------- shell
 function render(){const m=document.getElementById("main");m.style.setProperty("--n",L.length);m.className="n"+L.length;
+  if(!DATA[group.data]){const busy=!!dataWait[group.data];stopSay();
+    m.innerHTML=`<div class="stage"><p class="note" role="status">${busy?`Loading the ${group.name} words…`:"The words for this group could not be loaded. Check your internet connection and try again."}</p>${busy?"":`<div class="actions"><button class="btn primary" id="retryData">Try again</button></div>`}</div>`;
+    const r=document.getElementById("retryData");if(r)r.onclick=()=>useGroup(group,true);return}
   renderPicker();renderThemes();updStats();stopSay();({today:renderToday,list:renderList,flash:renderFlash,quiz:renderQuiz,loop:renderLoop})[mode]();markVoices()}
 function reset(){buildDeck();qz=null;sess=null;score.streak=0;render()}
 document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{if(b.dataset.mode!=="loop")loopStop();mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.mode===mode));clearTimeout(autoT);render()});
@@ -1673,13 +1419,16 @@ document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||(e.target
   const k=e.key.toLowerCase();
   if(mode==="today"){
     if(!sess){if(e.code==="Space"&&document.getElementById("start")){e.preventDefault();startSession()}return}
-    if(sess.phase==="cards"){if(sess.revealed&&micKey(e,k))return;if(e.code==="Space"){e.preventDefault();sessReveal()}else if(sess.revealed&&k==="p")speakRow(sess.queue[sess.pos].w);else if(sess.revealed&&k==="j")grade(true);else if(sess.revealed&&k==="k")grade(false)}
+    if(sess.phase==="cards"){const it=sess.queue[sess.pos];
+      if(it.learn){if(e.code==="Space"||e.key==="Enter"){e.preventDefault();sessLearned()}else if(k==="p")speakRow(it.w);return}
+      if(say.ans==="type"){if(sess.ans&&sess.ans.res){if(e.code==="Space"||e.key==="Enter"){e.preventDefault();typeNext()}else if(k==="p")speakRow(it.w)}else if(e.key==="Enter"){e.preventDefault();typeCheck()}return}
+      if(sess.revealed&&micKey(e,k))return;if(e.code==="Space"&&!sess.revealed){e.preventDefault();sessReveal()}else if(sess.revealed&&k==="p")speakRow(it.w);else if(sess.revealed&&(k==="j"||e.code==="Space")){e.preventDefault();judgeNext()}else if(sess.revealed&&k==="k"){L.forEach(l=>sess.ans.per[l]=false);judgeNext()}}
     else if(sess.phase==="quiz"&&sess.q){const d=+e.key;if(!sess.q.done&&d>=1&&d<=L.length)sessPick(sess.q.order[d-1]);else if(sess.q.done&&e.code==="Space"){e.preventDefault();sessNext()}}
   }
   if(mode==="flash"){if(revealed&&micKey(e,k))return;if(e.code==="Space"){e.preventDefault();reveal()}else if(revealed&&k==="p")speakRow(deck[di]);else if(revealed&&k==="j")answer(true);else if(revealed&&k==="k")answer(false)}
   if(mode==="loop"&&e.code==="Space"&&document.getElementById("lpGo")){e.preventDefault();lp.on?loopStop():loopStart()}
   if(mode==="quiz"&&qz){const d=+e.key;if(!qz.done&&d>=1&&d<=L.length)pick(qz.order[d-1]);else if(qz.done&&e.code==="Space"){e.preventDefault();newQ();renderQuiz()}}});
-reset();
+useGroup(group,true);
 
 // ---------- app shell: row toggle, backup, install, offline, onboarding
 const rowbtn=document.getElementById("rowbtn"),picker=document.getElementById("picker");
@@ -1762,7 +1511,7 @@ function onboarding(){
   const el=document.createElement("div");el.className="onb";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Welcome to Talenrij");
   document.body.appendChild(el);
   const steps=standalone()?2:3;let step=0;
-  const finish=()=>{try{localStorage.setItem("talenrij-onboarded","true")}catch(e){}savePrefs();el.remove();reset()};
+  const finish=()=>{try{localStorage.setItem("talenrij-onboarded","true")}catch(e){}savePrefs();el.remove();useGroup(group)};
   const bar=()=>`<div class="onb-steps">${Array.from({length:steps},(_,i)=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div>`;
   const demo=["es","it","pt"].map(l=>`<div class="lane" style="${cvar(l)}"><div class="lab">${LANGS[l].name}</div><div class="w">${{es:"noche",it:"notte",pt:"noite"}[l]}</div></div>`).join("");
   const draw=()=>{
@@ -1777,7 +1526,7 @@ function onboarding(){
     if(step===2)el.innerHTML=`<div class="onb-in">${bar()}<h2>Keep it on your home screen</h2><p>Talenrij works offline once installed, so you can practise on the train or on a plane.</p>
       <div class="howto">${isIOS?`<b>iPhone or iPad</b><span>Tap Share in Safari, then Add to Home Screen.</span>`:`<b>Android or computer</b><span>Tap Install below, or use your browser menu and choose Install app or Add to Home screen.</span>`}</div>
       <div class="actions"><button class="btn onb-install" ${installEvt?"":"hidden"}>Install</button><button class="btn primary" data-go>Start learning</button></div></div>`;
-    el.querySelectorAll(".group").forEach(b=>b.onclick=()=>{group=GROUPS.find(g=>g.key===b.dataset.g);L=langs();el.querySelectorAll(".group").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+    el.querySelectorAll(".group").forEach(b=>b.onclick=()=>{group=GROUPS.find(g=>g.key===b.dataset.g);loadData(group.data).catch(()=>{});el.querySelectorAll(".group").forEach(x=>x.setAttribute("aria-pressed",x===b))});
     const inst=el.querySelector(".onb-install");if(inst)inst.onclick=async()=>{await doInstall();finish()};
     el.querySelector("[data-go]").onclick=()=>{step++;step>=steps?finish():draw();el.scrollTop=0};
     el.querySelector("[data-go]").focus()};
