@@ -269,6 +269,88 @@ body{margin:0;-webkit-tap-highlight-color:transparent}
 .lp-word{font:800 clamp(2rem,8vw,3.4rem)/1.1 var(--f-display);letter-spacing:-.01em;overflow-wrap:anywhere}
 .lp-now:not(.on) .lp-word{opacity:.35}.lp-rest{opacity:.35}
 .lp-set{display:flex;flex-direction:column;gap:14px}.lp-set .eyebrow{display:block;margin-bottom:6px}
+/* active recall: typing lanes + per-language judging */
+.tin{width:100%;margin-top:6px;font:600 1.2rem var(--fw,var(--f-display));padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
+.tin:focus{border-color:var(--c);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.tin::placeholder{color:var(--muted);font-weight:400;font-size:.95rem}
+.tlane.bad,.lane.jno{background:color-mix(in srgb,var(--bad) 8%,transparent);border-radius:0 0 10px 10px;padding-inline:10px;padding-bottom:8px}
+.tjudge{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;margin:4px 0 2px;border-radius:8px}
+.tjudge:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tres{font:700 .8rem var(--f-body)}.tres.ok{color:var(--good)}.tres.bad{color:var(--bad)}
+.tyou{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.type-help{margin:0}
+.judge{margin-top:8px;font:700 .8rem var(--f-body);padding:6px 12px;border-radius:999px;border:1.5px solid var(--good);color:var(--good);background:transparent;cursor:pointer}
+.judge.no{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.lane.jno .w{opacity:.55}
+.ansmode{display:flex;flex-direction:column;gap:8px}
+.meta-r{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+
+/* HUD: daily goal + streak, always dark and neon whatever the theme */
+.hud{--cy:#2af6ff;--mg:#ff3df2;--vi:#7a5cff;position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:20px;color:#e8f3ff;
+  background:radial-gradient(120% 140% at 0% 0%,#14234a 0%,#0a1024 50%,#04060d 100%);
+  border:1px solid rgba(42,246,255,.28);box-shadow:inset 0 0 0 1px rgba(255,61,242,.06),0 14px 44px rgba(42,140,255,.18);
+  display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.hud::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;
+  background:linear-gradient(rgba(42,246,255,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(42,246,255,.07) 1px,transparent 1px) 0 0/24px 24px;
+  -webkit-mask:radial-gradient(90% 90% at 20% 30%,#000 30%,transparent 100%);mask:radial-gradient(90% 90% at 20% 30%,#000 30%,transparent 100%)}
+.hud::after{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;z-index:-1;background:linear-gradient(180deg,transparent,rgba(42,246,255,.09),transparent);animation:hudscan 6s linear infinite}
+@keyframes hudscan{to{top:120%}}
+.hud-ring{position:relative;width:132px;height:132px;filter:drop-shadow(0 0 14px rgba(122,92,255,.55))}
+.rtrk{fill:none;stroke:rgba(255,255,255,.09);stroke-width:9}
+.rbar{fill:none;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.hud-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.hud-c b{font:800 2.4rem var(--f-display);font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(42,246,255,.7)}
+.hud-c span{font:600 .85rem ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#9fb6d9;margin-top:2px}
+.hud-c small,.hud-k,.hud-best,.hud-set,.hc em,.hl span,.hl em,.burst-k,.burst-u{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.14em}
+.hud-c small{font-size:.6rem;color:var(--cy);margin-top:6px}
+.hud-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+.hud-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.hud-streak{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.hud-k{font-size:.66rem;color:var(--cy);align-self:center}
+.hud-streak b{font:800 2.6rem/1 var(--f-display);font-variant-numeric:tabular-nums;background:linear-gradient(90deg,var(--cy),var(--vi) 55%,var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(255,61,242,.45))}
+.hud-u{color:#9fb6d9;font-weight:700}
+.hud-best{font-size:.62rem;color:#ffb3f6;border:1px solid rgba(255,61,242,.45);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.hud-week{display:flex;gap:6px}
+.hc{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;max-width:38px}
+.hc i{width:100%;height:10px;border-radius:3px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);transform:skewX(-18deg)}
+.hc.on i{background:linear-gradient(90deg,var(--cy),var(--mg));border-color:transparent;box-shadow:0 0 10px rgba(42,246,255,.6)}
+.hc.now i{outline:1px solid rgba(42,246,255,.7);outline-offset:2px}
+.hc em{font-style:normal;font-size:.6rem;color:#7d93b8}
+.hud-msg{margin:0;font-size:.92rem;color:#cfe0f7}
+.hud-langs{display:flex;flex-direction:column;gap:6px}
+.hl{display:grid;grid-template-columns:minmax(70px,auto) 1fr auto;align-items:center;gap:10px}
+.hl span{font-size:.62rem;color:#9fb6d9}
+.hl i{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.hl i b{display:block;height:100%;border-radius:99px;background:var(--c);box-shadow:0 0 10px var(--c)}
+.hl em{font-style:normal;font-size:.7rem;color:#e8f3ff;font-variant-numeric:tabular-nums}
+.hud-set{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:.62rem;color:#7d93b8}
+.hud-set select{font:700 .8rem ui-monospace,Menlo,monospace;background:#0b1430;color:var(--cy);border:1px solid rgba(42,246,255,.4);border-radius:8px;padding:3px 6px;margin:0 4px}
+.hud-tg{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.hud-tg input{accent-color:var(--mg)}
+.done-langs{background:#070b18;border-radius:14px;padding:12px 14px;border:1px solid rgba(42,246,255,.2)}
+.hud-mini{display:inline-flex;align-items:center;gap:6px;font:700 .75rem ui-monospace,Menlo,monospace;color:var(--ink);font-variant-numeric:tabular-nums}
+.hud-mini .rtrk,.hud-mini .rbar{stroke-width:4}.hud-mini.hit{color:var(--good)}
+@media (max-width:560px){.hud{grid-template-columns:1fr;justify-items:center;text-align:center}.hud-main{width:100%}.hud-top{justify-content:center;flex-direction:column;align-items:center}.hud-streak{justify-content:center}.hud-week{justify-content:center}.hud-set{justify-content:center}.hl{text-align:left}}
+
+/* halfway ping + goal/streak celebration */
+#ping{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-30px);opacity:0;z-index:80;pointer-events:none;
+  font:700 .8rem ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#e8f3ff;background:#0a1024;border:1px solid rgba(42,246,255,.6);border-radius:999px;padding:8px 16px;box-shadow:0 0 22px rgba(42,246,255,.45);transition:opacity .25s,transform .25s}
+#ping.on{opacity:1;transform:translate(-50%,0)}
+.burst{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(20,35,74,.88),rgba(2,4,10,.94));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:bin .3s ease-out}
+.burst.out{opacity:0;transition:opacity .25s}
+@keyframes bin{from{opacity:0}}
+.burst-core{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:#e8f3ff;padding:24px;max-width:340px}
+.rings{position:absolute;left:50%;top:44%;width:0;height:0;pointer-events:none;z-index:-1}
+.rings i{position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;border:2px solid #2af6ff;box-shadow:0 0 24px #2af6ff,inset 0 0 24px rgba(255,61,242,.6);opacity:0;animation:ring 1.8s cubic-bezier(.2,.8,.2,1) infinite}
+.rings i:nth-child(2){animation-delay:.3s;border-color:#7a5cff}.rings i:nth-child(3){animation-delay:.6s;border-color:#ff3df2}
+@keyframes ring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+.burst-k{font-size:.7rem;color:#2af6ff}
+.burst-num{font:800 6rem/1 var(--f-display);font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#2af6ff,#7a5cff 55%,#ff3df2);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,61,242,.6));animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.4)}}
+.burst.big .burst-num{font-size:7.5rem}
+.burst-u{font-size:.8rem;color:#9fb6d9}
+.burst-core p{margin:8px 0 12px;color:#cfe0f7}
+.burst-btn{font:700 .9rem ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#04060d;background:linear-gradient(90deg,#2af6ff,#ff3df2);border:0;border-radius:999px;padding:12px 26px;cursor:pointer;box-shadow:0 0 24px rgba(42,246,255,.5)}
+@media (prefers-reduced-motion:reduce){.hud::after,.rings i,.burst-num{animation:none}.rings{display:none}}
 </style>
 </head>
 <body>
@@ -1126,6 +1208,12 @@ let daylog=store.get("talenrij-day",{});   // daylog[groep] = {day, newDone, rev
 (function migrate(){const old=store.get("talenrij-known2",null);if(!old||store.get("talenrij-migrated",false))return;
   for(const g in old){srs[g]=srs[g]||{};for(const nl of old[g])if(!srs[g][nl])srs[g][nl]={b:2,due:DAY()+3}}
   store.set("talenrij-srs",srs);store.set("talenrij-migrated",true)})();
+// v2: progress per language, srs[groep][begrip] = {l:{es:{b,due},…}}. Old entries {b,due} were graded for the whole row,
+// so they move to the languages that were in that group's row. Runs on every load, so restored old backups convert too.
+(function migrateLangs(){let ch=false;
+  for(const g in srs){const gr=GROUPS.find(x=>x.key===g),row=(prefs.sel&&prefs.sel[g])||(gr&&gr.def)||[];
+    for(const k in srs[g]){const c=srs[g][k];if(c&&!c.l){const l={};row.forEach(x=>l[x]={b:c.b||1,due:c.due||DAY()});srs[g][k]={l};ch=true}}}
+  if(ch)store.set("talenrij-srs",srs)})();
 let group=GROUPS.find(g=>g.key===prefs.group)||GROUPS[1];
 let N=prefs.n===4?4:3, mode="today";
 const savePrefs=()=>{prefs.group=group.key;prefs.n=N;store.set("talenrij-prefs",prefs)};
@@ -1138,12 +1226,80 @@ const words=()=>{const t=themeKey();return t==="all"?allWords():allWords().filte
 const INT=[0,1,3,7,14,30,60], STEVIG=3;
 const S=()=>srs[group.key]||(srs[group.key]={});
 const saveSrs=()=>{store.set("talenrij-srs",srs);store.set("talenrij-day",daylog)};
-const isStevig=w=>{const c=S()[w.key];return !!c&&c.b>=STEVIG};
-const stevigCount=()=>allWords().filter(isStevig).length;
+// every language of a word has its own box; a word is "solid" only when it is solid in every language of the row
+const st=(w,l)=>{const c=S()[w.key];return c&&c.l?c.l[l]||null:null};
+const seenRow=w=>L.some(l=>st(w,l));
+const cardDue=w=>Math.min(...L.map(l=>{const x=st(w,l);return x?x.due:DAY()}));
+const solidIn=(w,l)=>{const x=st(w,l);return !!x&&x.b>=STEVIG};
+const solidAll=(w,ls)=>ls.length>0&&ls.every(l=>solidIn(w,l));
+const isStevig=w=>solidAll(w,L);
+const stevigCount=ls=>allWords().filter(w=>solidAll(w,ls||L)).length;
+const langSolid=l=>allWords().filter(w=>solidIn(w,l)).length;
 const threshold=()=>Math.min(100,Math.ceil(allWords().length*0.8));
-const unlocked4=()=>stevigCount()>=threshold();
-const dueList=()=>allWords().filter(w=>{const c=S()[w.key];return c&&c.due<=DAY()});
-const unseen=()=>words().filter(w=>!S()[w.key]);
+// once unlocked, the fourth language stays unlocked (adding it lowers the per-row solid count)
+const unlocked4=()=>{prefs.u4=prefs.u4||{};if(prefs.u4[group.key])return true;
+  const base=(prefs.sel[group.key]||group.def).filter(l=>group.pool.includes(l)).slice(0,3);
+  if(stevigCount(base)>=threshold()){prefs.u4[group.key]=true;store.set("talenrij-prefs",prefs);return true}return false};
+const dueList=()=>allWords().filter(w=>seenRow(w)&&cardDue(w)<=DAY());
+const unseen=()=>words().filter(w=>!seenRow(w));
+// grade each language on its own: right moves it up a box (only when it was due), wrong sends it back to box 1
+function gradeLangs(w,per,lapsed){const c=S()[w.key]||(S()[w.key]={l:{}}),d=DAY();c.l=c.l||{};
+  for(const l of L){const r=per[l];if(r==null)continue;const x=c.l[l],lk=w.key+"|"+l;
+    if(r){if(lapsed.has(lk))c.l[l]={b:1,due:d+1};else if(x&&x.due>d)continue;else{const b=Math.min((x?x.b:0)+1,6);c.l[l]={b,due:d+INT[b]}}}
+    else{c.l[l]={b:1,due:d+1};lapsed.add(lk)}}}
+
+// ---------- daily goal + streak (counted over all groups), with vibration on progress
+let goal=Object.assign({target:20,days:{},best:0,vib:true},store.get("talenrij-goal",{}));
+const saveGoal=()=>store.set("talenrij-goal",goal);
+const gDay=d=>goal.days[d]||{n:0,hit:false};
+function streakNow(){const d=DAY();let s=0,x=gDay(d).hit?d:d-1;while(gDay(x).hit){s++;x--}return s}
+const canVib=()=>typeof navigator.vibrate==="function";
+function buzz(p){if(goal.vib&&canVib())try{navigator.vibrate(p)}catch(e){}}
+const MILESTONES=[3,7,14,21,30,50,75,100,150,200,250,300,365];
+function goalTick(){const d=DAY(),t=goal.days[d]||(goal.days[d]={n:0,hit:false}),before=t.n,half=Math.ceil(goal.target/2);t.n++;
+  let ev=null;
+  if(!t.hit&&t.n>=goal.target){t.hit=true;const s=streakNow();if(s>goal.best)goal.best=s;ev={milestone:MILESTONES.includes(s),streak:s,n:t.n}}
+  else if(!t.hit&&before<half&&t.n>=half){buzz([22]);hudPing(`Halfway · ${t.n} / ${goal.target}`)}
+  for(const k in goal.days)if(+k<d-400)delete goal.days[k];
+  saveGoal();if(ev)celebrate(ev)}
+function hudPing(t){let el=document.getElementById("ping");if(!el){el=document.createElement("div");el.id="ping";el.setAttribute("role","status");document.body.appendChild(el)}
+  el.textContent=t;el.classList.remove("on");void el.offsetWidth;el.classList.add("on");clearTimeout(hudPing.t);hudPing.t=setTimeout(()=>el.classList.remove("on"),2400)}
+function celebrate(ev){
+  buzz(ev.milestone?[70,50,70,50,70,50,320]:[40,60,40,60,180]);
+  document.getElementById("burst")?.remove();
+  const el=document.createElement("div");el.id="burst";el.className="burst"+(ev.milestone?" big":"");el.setAttribute("role","dialog");el.setAttribute("aria-label","Daily goal reached");
+  const first=ev.streak===1;
+  el.innerHTML=`<div class="burst-core"><div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="burst-k">${ev.milestone?"Streak milestone":"Daily goal reached"}</div>
+    <div class="burst-num">${ev.streak}</div><div class="burst-u">${ev.streak===1?"day streak":"day streak"}</div>
+    <p>${first?`Goal of ${goal.target} cards done. Come back tomorrow to grow your streak.`:ev.milestone?`${ev.streak} days in a row. That is how words stick.`:`Goal of ${goal.target} cards done. Your streak is safe until midnight.`}</p>
+    <button class="burst-btn">Continue</button></div>`;
+  document.body.appendChild(el);
+  const close=()=>{el.classList.add("out");setTimeout(()=>el.remove(),250)};
+  el.querySelector(".burst-btn").onclick=close;el.onclick=e=>{if(e.target===el)close()};
+  el.querySelector(".burst-btn").focus({preventScroll:true});setTimeout(()=>el.isConnected&&close(),ev.milestone?6000:4200)}
+function ringSVG(pct,size,id){const R=size/2-6,C=2*Math.PI*R,c=size/2;
+  return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2af6ff"/><stop offset=".55" stop-color="#7a5cff"/><stop offset="1" stop-color="#ff3df2"/></linearGradient></defs>
+    <circle cx="${c}" cy="${c}" r="${R}" class="rtrk"/><circle cx="${c}" cy="${c}" r="${R}" class="rbar" stroke="url(#${id})" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pct)).toFixed(1)}" transform="rotate(-90 ${c} ${c})"/></svg>`}
+function hudHTML(){const d=DAY(),t=gDay(d),pct=Math.min(1,t.n/goal.target),s=streakNow(),left=Math.max(0,goal.target-t.n);
+  const cells=[6,5,4,3,2,1,0].map(i=>{const x=d-i,h=gDay(x).hit,dt=new Date((x)*864e5);
+    return `<span class="hc${h?" on":""}${i===0?" now":""}" title="${dt.toLocaleDateString("en",{weekday:"long",timeZone:"UTC"})}${h?": goal reached":""}"><i></i><em>${dt.toLocaleDateString("en",{weekday:"narrow",timeZone:"UTC"})}</em></span>`}).join("");
+  const msg=t.hit?`Goal reached. Streak secured until midnight.`:s?`${left} more ${left===1?"card":"cards"} to keep your ${s}-day streak alive.`:`${left} ${left===1?"card":"cards"} to start a streak.`;
+  const tot=allWords().length;
+  return `<section class="hud" aria-label="Daily goal and streak">
+    <div class="hud-ring">${ringSVG(pct,132,"hudg")}<div class="hud-c"><b>${t.n}</b><span>/ ${goal.target}</span><small>today</small></div></div>
+    <div class="hud-main">
+      <div class="hud-top"><div class="hud-streak"><span class="hud-k">Streak</span><b>${s}</b><span class="hud-u">${s===1?"day":"days"}</span></div>${goal.best?`<span class="hud-best">Best ${goal.best}</span>`:""}</div>
+      <div class="hud-week" aria-label="Last 7 days">${cells}</div>
+      <p class="hud-msg">${msg}</p>
+      <div class="hud-langs" aria-label="Solid words per language">${L.map(l=>{const n=langSolid(l);return `<div class="hl" style="--c:var(--${l})"><span>${LANGS[l].name}</span><i><b style="width:${tot?n/tot*100:0}%"></b></i><em>${n}</em></div>`}).join("")}</div>
+      <div class="hud-set"><label>Goal <select id="goalSel">${[10,20,30,50,80].map(n=>`<option value="${n}"${n===goal.target?" selected":""}>${n}</option>`).join("")}</select> cards a day</label>
+        ${canVib()?`<label class="hud-tg"><input type="checkbox" id="vibChk"${goal.vib?" checked":""}> Vibrate on progress</label>`:""}</div>
+    </div></section>`}
+function hudBind(){const g=document.getElementById("goalSel");if(g)g.onchange=()=>{goal.target=+g.value;const t=goal.days[DAY()];if(t&&!t.hit&&t.n>=goal.target){t.hit=true}saveGoal();renderToday()};
+  const v=document.getElementById("vibChk");if(v)v.onchange=()=>{goal.vib=v.checked;saveGoal();if(v.checked)buzz([30])}}
+const hudMini=()=>{const t=gDay(DAY());return `<span class="hud-mini${t.hit?" hit":""}" title="Daily goal">${ringSVG(Math.min(1,t.n/goal.target),22,"hmg")}${t.n}/${goal.target}${streakNow()?` · ${streakNow()}d`:""}</span>`};
+
 function dayLog(){const l=daylog[group.key];if(!l||l.day!==DAY())daylog[group.key]={day:DAY(),newDone:0,revDone:0};return daylog[group.key]}
 
 function langs(){const n=Math.min(N===4&&unlocked4()?4:3,group.pool.length);
@@ -1191,7 +1347,7 @@ function speakRow(w){if(!w)return;stopSay();const tok=sayTok,q=L.filter(hasVoice
   const next=()=>{if(tok!==sayTok)return;const l=q.shift();if(!l)return;utter(w[l].w,l,tok,next)};next()}
 const spk=(w,l)=>`<button class="speak${hasVoice(l)?"":" novoice"}" aria-label="Say in ${LANGS[l].name}" title="${hasVoice(l)?"Pronounce":`No ${LANGS[l].name} voice on this device`}" data-say="${encodeURIComponent(w)}" data-lang="${l}">▶</button>`;
 const spkAll=(w,key)=>`<button class="speak-all" data-all="${encodeURIComponent(w.key)}" title="Hear all ${L.length} languages in turn">▶ Hear all${key?"<kbd>P</kbd>":""}</button>`;
-const sayBar=w=>`<div class="saybar">${spkAll(w,true)}<label class="chk"><input type="checkbox" data-say-opt="slow" ${say.slow?"checked":""}> Slow</label><label class="chk"><input type="checkbox" data-say-opt="auto" ${say.auto?"checked":""}> Play the row when a card turns</label>${SR?`<label class="chk"><input type="checkbox" data-mic-opt ${say.mic?"checked":""}> Check my pronunciation with the microphone</label>`:""}<p class="note" data-missing>${missingText()}</p>${micNote()}</div>`;
+const sayBar=w=>`<div class="saybar">${spkAll(w,true)}<label class="chk"><input type="checkbox" data-say-opt="slow" ${say.slow?"checked":""}> Slow</label><label class="chk"><input type="checkbox" data-say-opt="auto" ${say.auto?"checked":""}> Play the row when a card turns</label>${SR?`<label class="chk"><input type="checkbox" data-mic-opt ${say.ans==="say"?"checked":""}> Check my pronunciation with the microphone</label>`:""}<p class="note" data-missing>${missingText()}</p>${micNote()}</div>`;
 const wordByKey=k=>allWords().find(w=>w.key===k);
 document.addEventListener("change",e=>{const o=e.target.dataset&&e.target.dataset.sayOpt;if(o){say[o]=e.target.checked;store.set("talenrij-say",say)}});
 document.addEventListener("click",e=>{const a=e.target.closest(".speak-all");if(a){e.stopPropagation();speakRow(wordByKey(decodeURIComponent(a.dataset.all)));return}
@@ -1199,9 +1355,9 @@ document.addEventListener("click",e=>{const a=e.target.closest(".speak-all");if(
 
 // pronunciation check: the microphone listens per language in row order and the browser's speech recognition decides right or wrong
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(say.mic===undefined)say.mic=true;
+if(!["type","say","check"].includes(say.ans))say.ans="type";   // how you answer in Today: type, say (microphone) or tap
 let mic=null,rec=null,micOff="";   // micOff: reason the check is unavailable this visit (blocked, offline)
-const micActive=()=>!!SR&&say.mic&&!micOff;
+const micActive=()=>!!SR&&say.ans==="say"&&!micOff;
 const micNote=()=>!SR?`<p class="note">The pronunciation check with the microphone works in Chrome, Edge and Safari.</p>`:micOff?`<p class="note">${micOff}</p>`:say.mic?`<p class="note">The check uses your browser's speech recognition, which needs internet in Chrome and Edge. It hears whether the word comes across, not every detail of your accent.</p>`:"";
 const clean=s=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
 const CJ=new Set(["zh","ja","ko"]);
@@ -1244,7 +1400,8 @@ function listen(auto){
   rec=r;st.st="listen";st.heard="";m.msg="";drawMic();
   try{r.start()}catch(e){rec=null;st.st="wait";m.msg="Tap the button to start recording.";drawMic()}}
 function micDone(){if(!mic||micCur())return;const ok=!mic.miss&&!L.some(l=>mic.res[l].st==="skip"&&!mic.res[l].na);
-  const next=mic.next;stopRec();mic=null;next(ok)}
+  const per=Object.fromEntries(L.map(l=>{const r=mic.res[l];return [l,r.na?null:r.st==="ok"&&!r.tries]}));
+  const next=mic.next;stopRec();mic=null;next(ok,per)}
 function micSkip(){const l=micCur();if(!l)return;stopRec();mic.res[l].st="skip";mic.miss=true;mic.msg="";drawMic();if(micCur())setTimeout(()=>mic&&!rec&&listen(true),300)}
 function drawMic(){if(!mic)return;const cur=micCur();
   L.forEach(l=>{const s=mic.res[l],el=document.querySelector(`[data-mic="${l}"]`);if(!el)return;
@@ -1265,7 +1422,7 @@ function drawMic(){if(!mic)return;const cur=micCur();
 function micKey(e,k){if(!mic||!document.getElementById("micctl"))return false;
   if(e.code==="Space"||k==="r"){e.preventDefault();if(!micCur())micDone();else if(rec)rec.stop();else listen(false);return true}
   return k==="j"||k==="k"}
-document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.micOpt!==undefined){say.mic=e.target.checked;micOff="";store.set("talenrij-say",say);stopRec();mic=null;render()}});
+document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.micOpt!==undefined){say.ans=e.target.checked?"say":"type";micOff="";store.set("talenrij-say",say);stopRec();mic=null;render()}});
 
 // helpers
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
@@ -1343,7 +1500,7 @@ function renderPicker(){
 document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{if(b.disabled)return;N=+b.dataset.n;L=langs();savePrefs();reset()});
 
 function renderThemes(){
-  const all=allWords(), cell=(key,name,ws)=>{const st=ws.filter(isStevig).length,seen=ws.filter(w=>S()[w.key]).length;
+  const all=allWords(), cell=(key,name,ws)=>{const st=ws.filter(isStevig).length,seen=ws.filter(seenRow).length;
     return `<button class="theme${ws.length&&st===ws.length?" done":""}" data-t="${key}" aria-pressed="${themeKey()===key}"><b>${name}</b><small>${seen} / ${ws.length} seen · ${st} solid</small><span class="mini"><i style="width:${ws.length?st/ws.length*100:0}%"></i></span></button>`};
   document.getElementById("themes").innerHTML=cell("all","All themes",all)+THEMES.map(t=>{const ws=all.filter(w=>w.theme===t.key);return ws.length?cell(t.key,t.name,ws):""}).join("");
   document.querySelectorAll(".theme").forEach(b=>b.onclick=()=>{prefs.theme[group.key]=b.dataset.t;savePrefs();reset()});
@@ -1384,7 +1541,7 @@ function renderToday(){
   if(sess&&sess.phase==="quiz")return renderSessQuiz();
   if(sess&&sess.phase==="done")return renderSessDone();
   const m=document.getElementById("main");
-  m.innerHTML=`<div class="stage today">
+  m.innerHTML=`${hudHTML()}<div class="stage today">
     <div class="today-top"><div><div class="eyebrow">Today in your row</div><div class="ask" style="margin-top:4px">${L.map(l=>LANGS[l].name).join(" · ")}</div></div>
       <div class="note">${stevigCount()} of ${allWords().length} words solid${themeKey()!=="all"?` · ${themeName(themeKey())}: ${unseen().length} of ${words().length} never seen`:` · ${unseen().length} never seen`}</div></div>
     <div class="zin">
@@ -1392,8 +1549,13 @@ function renderToday(){
       <input type="range" id="zin" min="0" max="100" step="1" value="${prefs.zin}" aria-describedby="zinName">
       <div class="ticks" id="ticks"></div>
     </div>
+    <div class="ansmode"><span class="zin-label">How do you answer?</span>
+      <div class="seg" role="group" aria-label="How do you answer">${[["type","Type it"],...(SR?[["say","Say it"]]:[]),["check","Tap what I knew"]].map(([k,t])=>`<button data-ans="${k}" aria-pressed="${say.ans===k}">${t}</button>`).join("")}</div>
+      <p class="note">${say.ans==="type"?"You see the English word and type it in each language. New words are shown first, then asked later in the session.":say.ans==="say"?"You see the words and say each one; the microphone checks it per language.":"You see the words and tap per language what you already knew."}</p></div>
     <div id="planOut"></div>
   </div>`;
+  hudBind();
+  document.querySelectorAll("[data-ans]").forEach(b=>b.onclick=()=>{say.ans=b.dataset.ans;micOff="";store.set("talenrij-say",say);renderToday()});
   const z=document.getElementById("zin");
   z.addEventListener("input",()=>{prefs.zin=+z.value;savePrefs();updatePlan()});
   updatePlan();
@@ -1418,40 +1580,101 @@ function updatePlan(){
   const st=document.getElementById("start");if(st)st.onclick=startSession;
 }
 function startSession(){
-  const p=plan();
-  const queue=shuffle(dueList()).map(w=>({w,isNew:false})).concat(unseen().slice(0,p.newToday).map(w=>({w,isNew:true})));
-  sess={queue,pos:0,revealed:false,lapsed:new Set(),phase:queue.length?"cards":(p.quizN?"quiz":"done"),
+  const p=plan(), learnFirst=say.ans!=="say";
+  const queue=shuffle(dueList()).map(w=>({w,isNew:false})).concat(unseen().slice(0,p.newToday).map(w=>({w,isNew:true,learn:learnFirst})));
+  sess={queue,pos:0,revealed:false,lapsed:new Set(),phase:queue.length?"cards":(p.quizN?"quiz":"done"),ans:null,lr:{},lw:{},
     quizLeft:p.quizN,quizTotal:p.quizN,quizOk:0,close:p.close,good:0,bad:0,newCount:p.newToday,revCount:p.due,q:null};
   renderToday();
 }
+// ---- active recall: type each word from the English prompt
+const NONLAT=new Set(["ru","zh","ja","ko"]);
+const stripRo=(l,x)=>l==="ro"?x.replace(/^a /,""):x;
+function typeTargets(w,l){const t=[w[l].w];if(w[l].r)t.push(...w[l].r.split(" · "));
+  return t.flatMap(x=>x.split(/[\/,;]/)).map(x=>x.replace(/\(.*?\)/g,"").trim()).filter(Boolean)}
+const squash=(l,x)=>stripRo(l,clean(x)).replace(/ /g,"");
+const rawNorm=(l,x)=>stripRo(l,x.normalize("NFC").toLowerCase().replace(/[.!?¿¡'’"]/g,"").replace(/\s+/g," ").trim()).replace(/ /g,"");
+// ok = exact, acc = right but accents differ, near = one small typo, bad = wrong or empty
+function checkTyped(w,l,v){v=(v||"").trim();if(!v)return "bad";const ts=typeTargets(w,l),sv=squash(l,v);if(!sv)return "bad";
+  if(ts.some(t=>rawNorm(l,t)===rawNorm(l,v)))return "ok";
+  if(ts.some(t=>squash(l,t)===sv))return NONLAT.has(l)?"ok":"acc";
+  if(ts.some(t=>{const q=squash(l,t);return q.length>=4&&lev(sv,q)<=(q.length>=8?2:1)}))return "near";
+  return "bad"}
+const TMARK={ok:"✓ Right",acc:"✓ Right · mind the accents",near:"≈ Almost · counts as right",bad:"✗ Not yet"};
+const right=r=>r!=="bad";
+function typeCardHTML(w,a,badge){const done=!!a.res;
+  return `${badge}<div class="prompt">${w.en}</div>
+    <p class="note type-help">${done?"Tap a language to change how it counts.":`Type each word. ${L.some(l=>NONLAT.has(l))?"Cyrillic, Chinese, Japanese and Korean also accept Latin letters (voda, xuexiao, gakko, hakgyo). ":""}Accents are optional.`}</p>
+    <div class="lanes">${L.map((l,i)=>{const r=done?a.res[l]:null;
+      return `<div class="lane tlane${done?" "+(right(r)?"ok":"bad"):""}" style="${cvar(l)}"><div class="lab">${LANGS[l].name}</div>
+      ${done?`<button class="tjudge" data-tj="${l}" aria-label="Change how ${LANGS[l].name} counts"><span class="tres ${right(r)?"ok":"bad"}">${TMARK[r]}</span>${a.vals[l]?`<span class="tyou">You: ${esc(a.vals[l])}</span>`:""}</button>
+        <div class="w">${w[l].w}${spk(w[l].w,l)}</div>${w[l].r?`<div class="r">${w[l].r}</div>`:""}`
+      :`<input class="tin" data-l="${l}" data-i="${i}" lang="${LANGS[l].tts}" value="${esc(a.vals[l]||"")}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="${i<L.length-1?"next":"done"}" placeholder="in ${LANGS[l].name}" aria-label="${w.en} in ${LANGS[l].name}">`}</div>`}).join("")}</div>
+    ${done?sayBar(w):""}${done&&tips(w)?`<div class="tip" style="margin:0">${tips(w)}</div>`:""}`}
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+function typeCheck(){const it=sess.queue[sess.pos],a=sess.ans;if(!a||a.res)return;
+  document.querySelectorAll(".tin").forEach(i=>a.vals[i.dataset.l]=i.value);
+  a.res=Object.fromEntries(L.map(l=>[l,checkTyped(it.w,l,a.vals[l])]));
+  const all=L.every(l=>right(a.res[l]));buzz(all?[12]:[8,40,8]);
+  renderSessCard();markVoices();if(say.auto)speakRow(it.w);
+  document.getElementById("next")?.focus({preventScroll:true})}
+function typeNext(){const a=sess.ans;if(!a||!a.res)return;grade(null,Object.fromEntries(L.map(l=>[l,right(a.res[l])])))}
+// ---- tap mode: after showing the words, mark per language what you knew
+function judgeNext(){const a=sess.ans;grade(null,Object.fromEntries(L.map(l=>[l,a.per[l]!==false])))}
 function renderSessCard(){
-  const it=sess.queue[sess.pos], total=sess.queue.length;
+  const it=sess.queue[sess.pos], total=sess.queue.length, w=it.w;
+  const badge=it.learn?{cls:"new",txt:"New · have a look"}:it.isNew?{cls:"new",txt:it.test?"New · now from memory":"New"}:it.again?{cls:"again",txt:"Once more"}:{cls:"rev",txt:"Review"};
+  const badgeHTML=`<div><span class="tag ${badge.cls}">${badge.txt}</span>${themeKey()==="all"?`<span class="tag theme-tag">${themeName(w.theme)}</span>`:""}</div>`;
+  const typing=!it.learn&&say.ans==="type";
+  if(typing&&!sess.ans)sess.ans={vals:{},res:null};
+  if(!typing&&!it.learn&&sess.revealed&&!micActive()&&!sess.ans)sess.ans={per:{}};
+  let body,acts;
+  if(it.learn){body=cardHTML(w,true,null).replace(/^/,badgeHTML);
+    acts=`<button class="btn primary" id="learned">Got it, test me later<kbd>space</kbd></button>`}
+  else if(typing){body=typeCardHTML(w,sess.ans,badgeHTML);
+    acts=sess.ans.res?`<button class="btn primary" id="next">Next<kbd>enter</kbd></button>`:`<button class="btn primary" id="tcheck">Check<kbd>enter</kbd></button><button class="btn" id="tdunno">I don't know</button>`}
+  else{body=cardHTML(w,sess.revealed,badge);
+    acts=sess.revealed?(micActive()?`<div class="micctl" id="micctl"></div>`:`<button class="btn primary" id="jnext">Next<kbd>J</kbd></button><button class="btn bad" id="jnone">None of them<kbd>K</kbd></button>`)
+      :`<button class="btn primary" id="show">Show the ${L.length} words<kbd>space</kbd></button>`}
   document.getElementById("main").innerHTML=`<div class="stage">
     <div class="progress"><div style="width:${sess.pos/total*100}%"></div></div>
-    <div class="meta"><span>Card ${sess.pos+1} of ${total}${sess.quizLeft?` · then ${sess.quizLeft} tell-apart questions`:""}</span><span>${sess.good} right · ${sess.bad} not yet</span></div>
-    ${cardHTML(it.w,sess.revealed,it.isNew?{cls:"new",txt:"New"}:sess.lapsed.has(it.w.key)?{cls:"again",txt:"Once more"}:{cls:"rev",txt:"Review"})}
-    <div class="actions">${sess.revealed?(micActive()?`<div class="micctl" id="micctl"></div>`:`<button class="btn good" id="yes">Knew it<kbd>J</kbd></button><button class="btn bad" id="no">Not yet<kbd>K</kbd></button>`)
-      :`<button class="btn primary" id="show">Show the ${L.length} words<kbd>space</kbd></button>`}
-      <button class="btn" id="stop">Stop</button></div></div>`;
-  if(sess.revealed&&micActive())micMount(it.w,grade);
-  else if(sess.revealed){document.getElementById("yes").onclick=()=>grade(true);document.getElementById("no").onclick=()=>grade(false)}
-  else document.getElementById("show").onclick=sessReveal;
-  document.getElementById("stop").onclick=()=>{sess=null;render()};
+    <div class="meta"><span>Card ${sess.pos+1} of ${total}${sess.quizLeft?` · then ${sess.quizLeft} tell-apart questions`:""}</span><span class="meta-r">${hudMini()}<span>${sess.good} right · ${sess.bad} not yet</span></span></div>
+    ${body}
+    ${!typing&&!it.learn&&sess.revealed&&!micActive()?`<p class="note">Tap a language you did not know, then Next.</p>`:""}
+    <div class="actions">${acts}<button class="btn" id="stop">Stop</button></div></div>`;
+  const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
+  if(it.learn){on("learned",sessLearned);markVoices();if(say.auto&&!it.spoken){it.spoken=true;speakRow(w)}}
+  else if(typing){on("tcheck",typeCheck);on("tdunno",()=>{document.querySelectorAll(".tin").forEach(i=>i.value="");typeCheck()});on("next",typeNext);
+    document.querySelectorAll(".tjudge").forEach(b=>b.onclick=()=>{const l=b.dataset.tj,a=sess.ans;a.res[l]=right(a.res[l])?"bad":"ok";renderSessCard();markVoices()});
+    const ins=[...document.querySelectorAll(".tin")];
+    ins.forEach((i,k)=>i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const nx=ins.slice(k+1).find(x=>!x.value)||(k<ins.length-1&&!ins.every(x=>x.value)?ins[k+1]:null);nx?nx.focus():typeCheck()}});
+    if(ins.length)ins[0].focus({preventScroll:true})}
+  else if(sess.revealed&&micActive())micMount(w,grade);
+  else if(sess.revealed){
+    L.forEach(l=>{const lane=document.querySelectorAll(".lanes .lane")[L.indexOf(l)];if(!lane)return;
+      const b=document.createElement("button");b.className="judge";b.dataset.j=l;const set=()=>{const k=sess.ans.per[l]!==false;b.textContent=k?"✓ Knew it":"✗ Not yet";b.classList.toggle("no",!k);b.setAttribute("aria-pressed",String(!k));lane.classList.toggle("jno",!k)};
+      set();b.onclick=()=>{sess.ans.per[l]=sess.ans.per[l]===false;set()};lane.appendChild(b)});
+    on("jnext",judgeNext);on("jnone",()=>{L.forEach(l=>sess.ans.per[l]=false);judgeNext()})}
+  else on("show",sessReveal);
+  on("stop",()=>{sess=null;render()});
 }
+function sessLearned(){const it=sess.queue[sess.pos];if(!it||!it.learn)return;stopSay();markStudied(it.w.key);
+  sess.queue.push({w:it.w,isNew:true,test:true});sess.pos++;sess.revealed=false;sess.ans=null;renderToday()}
 function sessReveal(){if(!sess||sess.phase!=="cards"||sess.revealed)return;sess.revealed=true;renderSessCard();markVoices();if(say.auto)speakRow(sess.queue[sess.pos].w)}
-function grade(ok){stopSay();
-  const it=sess.queue[sess.pos], nl=it.w.key, c=S()[nl], lg=dayLog();markStudied(nl);
+// per = {language: true / false / null (not graded)}; without per, ok counts for the whole row
+function grade(ok,per){stopSay();
+  const it=sess.queue[sess.pos], w=it.w, lg=dayLog();markStudied(w.key);
+  if(!per)per=Object.fromEntries(L.map(l=>[l,!!ok]));
   if(!it.counted){it.counted=true;it.isNew?lg.newDone++:lg.revDone++}
-  if(ok){sess.good++;
-    if(sess.lapsed.has(nl))S()[nl]={b:1,due:DAY()+1};
-    else{const b=Math.min((c?c.b:0)+1,6);S()[nl]={b,due:DAY()+INT[b]}}}
-  else{sess.bad++;S()[nl]={b:1,due:DAY()+1};sess.lapsed.add(nl);sess.queue.push(it)}
-  saveSrs();updStats();
-  sess.pos++;sess.revealed=false;
+  gradeLangs(w,per,sess.lapsed);
+  L.forEach(l=>{if(per[l]===true)sess.lr[l]=(sess.lr[l]||0)+1;else if(per[l]===false)sess.lw[l]=(sess.lw[l]||0)+1});
+  if(L.every(l=>per[l]!==false))sess.good++;
+  else{sess.bad++;sess.queue.push({w,isNew:it.isNew,counted:true,again:true})}
+  saveSrs();updStats();goalTick();
+  sess.pos++;sess.revealed=false;sess.ans=null;
   if(sess.pos>=sess.queue.length)sess.phase=sess.quizLeft?"quiz":"done";
   renderToday();
 }
-function newSessQ(){const pool=allWords().filter(w=>S()[w.key]);const src=pool.length?pool:allWords();
+function newSessQ(){const pool=allWords().filter(seenRow);const src=pool.length?pool:allWords();
   const w=src[Math.random()*src.length|0], pair=sess.close[Math.random()*sess.close.length|0];
   sess.q={w,target:pair[Math.random()*2|0],order:shuffle(L),done:false}}
 function renderSessQuiz(){
@@ -1468,7 +1691,7 @@ function renderSessQuiz(){
 function sessPick(l){if(sess.q.done)return;sess.q.done=true;sess.q.picked=l;if(l===sess.q.target)sess.quizOk++;speak(sess.q.w[sess.q.target].w,sess.q.target);renderSessQuiz()}
 function sessNext(){sess.quizLeft--;sess.q=null;if(sess.quizLeft<=0)sess.phase="done";renderToday()}
 function renderSessDone(){
-  const tomorrow=allWords().filter(w=>{const c=S()[w.key];return c&&c.due<=DAY()+1}).length;
+  const tomorrow=allWords().filter(w=>seenRow(w)&&cardDue(w)<=DAY()+1).length;
   document.getElementById("main").innerHTML=`<div class="stage">
     <div class="prompt">Session done</div>
     <div class="tiles">
@@ -1476,6 +1699,7 @@ function renderSessDone(){
       <div class="tile"><b>${sess.revCount}</b><span>reviewed</span><small>${sess.good} right · ${sess.bad} not yet</small></div>
       <div class="tile"><b>${tomorrow}</b><span>back tomorrow</span><small>reviews lined up</small></div>
     </div>
+    ${Object.keys(sess.lr).length||Object.keys(sess.lw).length?`<div class="hud-langs done-langs">${L.map(l=>{const r=sess.lr[l]||0,x=sess.lw[l]||0;return `<div class="hl" style="--c:var(--${l})"><span>${LANGS[l].name}</span><i><b style="width:${r+x?r/(r+x)*100:0}%"></b></i><em>${r}/${r+x}</em></div>`}).join("")}</div><p class="note">Right first time per language. Each language now has its own schedule.</p>`:""}
     ${sess.quizTotal?`<p class="note">Tell-apart questions: ${sess.quizOk} of ${sess.quizTotal} right.</p>`:""}
     <div class="actions"><button class="btn primary" id="back">Back to today's plan</button><button class="btn" id="toLoop">▶ Replay today's words on loop</button></div></div>`;
   document.getElementById("back").onclick=()=>{sess=null;render()};
@@ -1645,7 +1869,7 @@ function renderFlash(){
   document.getElementById("onlynew").onchange=e=>{onlyNew=e.target.checked;buildDeck();renderFlash()};
 }
 function reveal(){if(revealed||mode!=="flash")return;revealed=true;renderFlash();markVoices();if(say.auto)speakRow(deck[di])}
-function answer(ok){stopSay();const w=deck[di];markStudied(w.key);ok?session.good++:session.bad++;if(!ok)deck.push(w);di++;revealed=false;renderFlash()}
+function answer(ok){stopSay();const w=deck[di];markStudied(w.key);goalTick();ok?session.good++:session.bad++;if(!ok)deck.push(w);di++;revealed=false;renderFlash()}
 
 // ---------- RAAD DE TAAL
 let qz=null,score={streak:0,best:store.get("talenrij-best",0),ok:0,n:0};
@@ -1673,7 +1897,10 @@ document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||(e.target
   const k=e.key.toLowerCase();
   if(mode==="today"){
     if(!sess){if(e.code==="Space"&&document.getElementById("start")){e.preventDefault();startSession()}return}
-    if(sess.phase==="cards"){if(sess.revealed&&micKey(e,k))return;if(e.code==="Space"){e.preventDefault();sessReveal()}else if(sess.revealed&&k==="p")speakRow(sess.queue[sess.pos].w);else if(sess.revealed&&k==="j")grade(true);else if(sess.revealed&&k==="k")grade(false)}
+    if(sess.phase==="cards"){const it=sess.queue[sess.pos];
+      if(it.learn){if(e.code==="Space"||e.key==="Enter"){e.preventDefault();sessLearned()}else if(k==="p")speakRow(it.w);return}
+      if(say.ans==="type"){if(sess.ans&&sess.ans.res){if(e.code==="Space"||e.key==="Enter"){e.preventDefault();typeNext()}else if(k==="p")speakRow(it.w)}else if(e.key==="Enter"){e.preventDefault();typeCheck()}return}
+      if(sess.revealed&&micKey(e,k))return;if(e.code==="Space"&&!sess.revealed){e.preventDefault();sessReveal()}else if(sess.revealed&&k==="p")speakRow(it.w);else if(sess.revealed&&(k==="j"||e.code==="Space")){e.preventDefault();judgeNext()}else if(sess.revealed&&k==="k"){L.forEach(l=>sess.ans.per[l]=false);judgeNext()}}
     else if(sess.phase==="quiz"&&sess.q){const d=+e.key;if(!sess.q.done&&d>=1&&d<=L.length)sessPick(sess.q.order[d-1]);else if(sess.q.done&&e.code==="Space"){e.preventDefault();sessNext()}}
   }
   if(mode==="flash"){if(revealed&&micKey(e,k))return;if(e.code==="Space"){e.preventDefault();reveal()}else if(revealed&&k==="p")speakRow(deck[di]);else if(revealed&&k==="j")answer(true);else if(revealed&&k==="k")answer(false)}
