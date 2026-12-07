@@ -410,6 +410,19 @@ input[type=range]{width:100%;accent-color:var(--ink);height:28px}
 .sec span{font:400 .82rem var(--f-body);color:var(--muted);font-variant-numeric:tabular-nums}
 .sec+.row{border-top-color:var(--ink)}
 .tag.theme-tag{color:var(--muted);border-style:dashed;margin-left:6px}
+/* sound patterns */
+.pat{border:1.5px dashed var(--line);border-radius:12px;padding:6px 10px;margin-top:4px;color:var(--ink)}
+.pat summary{cursor:pointer;font-weight:700;list-style-position:inside}
+.ptag{font:700 .66rem var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.pbody{display:flex;flex-direction:column;gap:8px;padding:8px 0 4px}.pbody p,.patcard p{margin:0;color:var(--muted)}
+.phead{font-size:.8rem;color:var(--muted)}.phead b{color:var(--c)}
+.pex{display:flex;flex-wrap:wrap;gap:6px 8px}.pbody .linkbtn{align-self:flex-start}
+.pe{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:5px;border:1.5px solid var(--line);border-radius:10px;padding:4px 9px;font-size:.9rem;background:var(--surface)}
+.pe.cur{border-color:var(--ink)}.pe i{font-style:normal;color:var(--muted)}.pe .pm{color:var(--muted);font-size:.8rem}
+.pw{font-weight:700}.pw[style]{color:var(--c);font-family:var(--fw,inherit)}.pw small{font-weight:400;color:var(--muted)}
+.pats{display:flex;flex-direction:column;gap:14px}
+.patcard{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:4px clamp(14px,3vw,24px) 18px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
+.patcard.focus{border-color:var(--ink)}
 /* ---------- app shell: mobile tab bar, row summary, onboarding, footer */
 body{margin:0;-webkit-tap-highlight-color:transparent}
 .rowbtn,.tabbar{display:none}
@@ -434,7 +447,7 @@ body{margin:0;-webkit-tap-highlight-color:transparent}
   .rowbtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
   .picker{display:none}.picker.open{display:flex}
   .bar{display:none}
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1.5px solid var(--line);padding:6px max(6px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-right,0px))}
+  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1.5px solid var(--line);padding:6px max(6px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-right,0px))}
   .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;color:var(--muted);font:700 .7rem var(--f-body);padding:6px 2px;border-radius:12px;cursor:pointer;min-height:52px}
   .tabbar svg{width:24px;height:24px}
   .tabbar button[aria-pressed="true"]{color:var(--ink);background:var(--bg)}
@@ -595,6 +608,7 @@ body{margin:0;-webkit-tap-highlight-color:transparent}
       <button data-mode="flash" aria-pressed="false">Free flashcards</button>
       <button data-mode="quiz" aria-pressed="false">Guess the language</button>
       <button data-mode="list" aria-pressed="false">Word list</button>
+      <button data-mode="patterns" aria-pressed="false">Sound patterns</button>
       <button data-mode="loop" aria-pressed="false">Replay loop</button>
     </div>
   </div>
@@ -621,6 +635,7 @@ body{margin:0;-webkit-tap-highlight-color:transparent}
   <button data-mode="flash" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="14" height="18" rx="3"/><path d="M3 7v11a3 3 0 0 0 3 3"/></svg><span>Flashcards</span></button>
   <button data-mode="quiz" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.01"/></svg><span>Guess</span></button>
   <button data-mode="list" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Words</span></button>
+  <button data-mode="patterns" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h6M14 7h6M4 17h6M14 17h6"/><path d="M10 7l4 10M14 7l-4 10"/></svg><span>Patterns</span></button>
   <button data-mode="loop" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg><span>Loop</span></button>
 </nav>
 
@@ -959,7 +974,45 @@ function tips(w){const out=[];
   if(w.root&&w.root!=="—")out.push(`<span>Shared characters <span class="root">${w.root}</span></span>`);
   (w.tip||"").split("¦").filter(Boolean).forEach(seg=>{const m=seg.match(/^([a-z]{2}(?:,[a-z]{2})*):(.*)$/);
     if(!m)out.push(`<span>${seg}</span>`);else if(m[1].split(",").some(l=>L.includes(l)))out.push(`<span>${m[2]}</span>`)});
+  rowPats().filter(p=>p.ex.includes(w.key)).forEach(p=>out.push(patHint(p,w)));
   return out.join("")}
+
+// ---------- sound patterns (data/patterns.json): rules that turn a word in one language into its relative in another
+// Per family: {id, l: languages the rule is about, vs?: comparison languages (first one in the row wins, "en" = the English meaning), t: title, x: explanation, ex: word keys}
+let PATS=null;
+function loadPats(){return fetch("data/patterns.json").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+  .then(d=>{PATS=d;if(mode==="patterns")render()}).catch(()=>{})}
+function rowPats(){if(!PATS||!DATA[group.data])return[];const byKey={};allWords().forEach(w=>byKey[w.key]=w);
+  return (PATS[group.data]||[]).filter(p=>p.l.some(l=>L.includes(l))).map(p=>({...p,ws:p.ex.map(k=>byKey[k]).filter(Boolean)})).filter(p=>p.ws.length>=2)}
+const patLangs=p=>p.l.filter(l=>L.includes(l));
+const patVs=p=>p.vs?(p.vs.find(l=>l==="en"||L.includes(l))||p.vs[0]):null;
+const patName=l=>l==="en"?"English":LANGS[l].name;
+const patWord=(w,l)=>l==="en"?`<span class="pw">${w.en}</span>`:`<span class="pw" style="${cvar(l)}">${w[l].w}${w[l].r?` <small>${w[l].r}</small>`:""}</span>`;
+function patEx(p,w,cur){const vs=patVs(p);
+  return `<span class="pe${cur?" cur":""}">${vs?patWord(w,vs)+`<i aria-hidden="true">→</i>`:`<span class="pm">${w.en}</span>`}${patLangs(p).map(l=>patWord(w,l)).join(`<i aria-hidden="true">·</i>`)}</span>`}
+function patHead(p){const vs=patVs(p);
+  return `${patLangs(p).map(l=>`<b style="${cvar(l)}">${LANGS[l].name}</b>`).join(", ")}${vs?` <span>vs ${patName(vs)}${vs!=="en"&&!L.includes(vs)?" (not in your row)":""}</span>`:""}`}
+function patHint(p,w){const others=p.ws.filter(x=>x!==w).slice(0,4);
+  return `<details class="pat"><summary><span class="ptag">Pattern</span> ${p.t}</summary>
+    <div class="pbody"><div class="phead">${patHead(p)}</div><p>${p.x}</p><div class="pex">${patEx(p,w,true)}${others.map(x=>patEx(p,x)).join("")}</div>
+    <button class="linkbtn" data-pat="${p.id}">All ${p.ws.length} words with this pattern</button></div></details>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pat]");if(!b)return;patFocus=b.dataset.pat;
+  document.querySelector('.tabbar [data-mode="patterns"]').click()});
+let patFocus="";
+function renderPatterns(){const m=document.getElementById("main"),ps=rowPats();
+  if(!PATS){m.innerHTML=`<div class="stage"><p class="note" role="status">Loading the sound patterns…</p></div>`;loadPats();return}
+  m.innerHTML=`<div class="pats"><p class="note">Related languages change sounds in regular ways. Learn a pattern once and you can guess many words from a word you already know.</p>
+    ${ps.length?ps.map(p=>{const seen=p.ws.filter(seenRow).length;return `<section class="patcard" id="pat-${p.id}">
+      <div class="sec"><h2>${p.t}</h2><span>${seen} / ${p.ws.length} seen</span></div>
+      <div class="phead">${patHead(p)}</div><p>${p.x}</p>
+      <div class="pex">${p.ws.map(w=>patEx(p,w)).join("")}</div>
+      <div><button class="btn" data-practise="${p.id}">Practise these ${p.ws.length} words</button></div></section>`}).join("")
+    :`<p class="note">There are no sound patterns for the languages in this row yet. Try another language in the row.</p>`}</div>`;
+  m.querySelectorAll("[data-practise]").forEach(b=>b.onclick=()=>{const p=ps.find(x=>x.id===b.dataset.practise);
+    deck=shuffle(p.ws);di=0;revealed=false;session={good:0,bad:0};onlyNew=false;
+    mode="flash";document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.mode===mode));render();
+    toast(`Practising: ${p.t}`)});
+  if(patFocus){const el=document.getElementById("pat-"+patFocus);patFocus="";if(el){el.classList.add("focus");el.scrollIntoView({block:"start"})}}}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 const closePairs=()=>{const out=[];for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(dist(L[i],L[j])[0]===1)out.push([L[i],L[j]]);return out};
 const pairName=p=>`${LANGS[p[0]].name}–${LANGS[p[1]].name}`;
@@ -1412,7 +1465,7 @@ function render(){const m=document.getElementById("main");m.style.setProperty("-
   if(!DATA[group.data]){const busy=!!dataWait[group.data];stopSay();
     m.innerHTML=`<div class="stage"><p class="note" role="status">${busy?`Loading the ${group.name} words…`:"The words for this group could not be loaded. Check your internet connection and try again."}</p>${busy?"":`<div class="actions"><button class="btn primary" id="retryData">Try again</button></div>`}</div>`;
     const r=document.getElementById("retryData");if(r)r.onclick=()=>useGroup(group,true);return}
-  renderPicker();renderThemes();updStats();stopSay();({today:renderToday,list:renderList,flash:renderFlash,quiz:renderQuiz,loop:renderLoop})[mode]();markVoices()}
+  renderPicker();renderThemes();updStats();stopSay();({today:renderToday,list:renderList,flash:renderFlash,quiz:renderQuiz,loop:renderLoop,patterns:renderPatterns})[mode]();markVoices()}
 function reset(){buildDeck();qz=null;sess=null;score.streak=0;render()}
 document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{if(b.dataset.mode!=="loop")loopStop();mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.mode===mode));clearTimeout(autoT);render()});
 document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||(e.target.tagName==="BUTTON"&&(e.code==="Space"||e.key==="Enter")))return;
@@ -1428,7 +1481,7 @@ document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||(e.target
   if(mode==="flash"){if(revealed&&micKey(e,k))return;if(e.code==="Space"){e.preventDefault();reveal()}else if(revealed&&k==="p")speakRow(deck[di]);else if(revealed&&k==="j")answer(true);else if(revealed&&k==="k")answer(false)}
   if(mode==="loop"&&e.code==="Space"&&document.getElementById("lpGo")){e.preventDefault();lp.on?loopStop():loopStart()}
   if(mode==="quiz"&&qz){const d=+e.key;if(!qz.done&&d>=1&&d<=L.length)pick(qz.order[d-1]);else if(qz.done&&e.code==="Space"){e.preventDefault();newQ();renderQuiz()}}});
-useGroup(group,true);
+useGroup(group,true);loadPats();
 
 // ---------- app shell: row toggle, backup, install, offline, onboarding
 const rowbtn=document.getElementById("rowbtn"),picker=document.getElementById("picker");
