@@ -537,6 +537,29 @@ body{margin:0;-webkit-tap-highlight-color:transparent}
 .hud-mini .rtrk,.hud-mini .rbar{stroke-width:4}.hud-mini.hit{color:var(--good)}
 @media (max-width:560px){.hud{grid-template-columns:1fr;justify-items:center;text-align:center}.hud-main{width:100%}.hud-top{justify-content:center;flex-direction:column;align-items:center}.hud-streak{justify-content:center}.hud-week{justify-content:center}.hud-set{justify-content:center}.hl{text-align:left}}
 
+/* daily memory challenge */
+.chal{position:relative;overflow:hidden;border-radius:18px;padding:18px 20px;color:#e8f3ff;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;
+  background:linear-gradient(120deg,#1a0d33 0%,#0a1024 55%,#04121a 100%);border:1px solid rgba(255,61,242,.35);box-shadow:0 10px 34px rgba(255,61,242,.14)}
+.chal-txt{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 260px}
+.chal-k{font:700 .66rem ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#ff9cf5}
+.chal-h{font:800 1.3rem/1.15 var(--f-display)}
+.chal-p{margin:0;font-size:.9rem;color:#cfe0f7}
+.chal-steps{display:flex;gap:6px;margin-top:4px}
+.chal-steps i{height:5px;flex:1;max-width:46px;border-radius:99px;background:rgba(255,255,255,.12)}
+.chal-steps i.on{background:linear-gradient(90deg,#2af6ff,#ff3df2);box-shadow:0 0 8px rgba(255,61,242,.6)}
+.chal .actions{gap:8px}
+.chal .btn{border-color:rgba(232,243,255,.6);color:#e8f3ff}
+.chal .btn.primary{background:linear-gradient(90deg,#2af6ff,#ff3df2);border:0;color:#04060d}
+.chal-res{display:flex;flex-wrap:wrap;gap:6px}
+.chal-res span{font-size:.85rem;padding:2px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
+.chal-res span.ok{border-color:#6CC795;color:#9fe6bd}.chal-res span.bad{border-color:#F0805F;color:#ffb39e}
+.chal-big .prompt{font-size:clamp(2.6rem,11vw,5.2rem);text-align:center}
+.chal-big .lanes{gap:18px}
+.chal-big .lane{text-align:center;min-height:auto}
+.chal-big .lane .w{font-size:clamp(2.2rem,8.5vw,3.8rem);font-family:var(--fw,var(--f-display));font-weight:800;line-height:1.1;overflow-wrap:anywhere}
+.chal-big .lane .r{font-size:1.05rem}
+.chal-big .eyebrow,.chal-stage .eyebrow{text-align:center}
+.chal-stage .eyebrow{color:var(--fr)}
 /* halfway ping + goal/streak celebration */
 #ping{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-30px);opacity:0;z-index:80;pointer-events:none;
   font:700 .8rem ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#e8f3ff;background:#0a1024;border:1px solid rgba(42,246,255,.6);border-radius:999px;padding:8px 16px;box-shadow:0 0 22px rgba(42,246,255,.45);transition:opacity .25s,transform .25s}
@@ -1053,14 +1076,116 @@ function quizHTML(q,hintTxt){const {w,target,order,done,picked}=q;
       <div class="lab">${done?LANGS[l].name:"&nbsp;"}</div><div class="w">${w[l].w}</div>${w[l].r?`<div class="r">${w[l].r}</div>`:""}<div class="note" style="margin-top:6px">key ${i+1}</div></button>`).join("")}</div>
     ${done?`<div class="tip" style="margin:0">${tips(w)||"Watch the sounds and spelling that belong to each language."}</div>`:`<p class="note">${hintTxt}</p>`}`}
 
+// ---------- DAILY CHALLENGE: see one word big, do a short Talenrij exercise, then recall it from memory
+// ch.days[day][group] = {key, ph: new|armed|ready|done, res}. armed = memorised, ready = an exercise is done since.
+let ch=Object.assign({days:{},best:0},store.get("talenrij-chal",{}));
+let cv=null;   // open challenge screen: {phase: show|round|recall|result, q, left, ok, ans}
+const CH_ROUND=5;
+const saveCh=()=>store.set("talenrij-chal",ch);
+function hashStr(x){let h=2166136261;for(const c of x){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function chToday(){const d=DAY(),day=ch.days[d]||(ch.days[d]={});let c=day[group.key];
+  if(!c||!allWords().some(w=>w.key===c.key)){const all=allWords();if(!all.length)return null;
+    const pool=all.filter(w=>!isStevig(w)),src=pool.length?pool:all;
+    c=day[group.key]={key:src[hashStr(d+"|"+group.key)%src.length].key,ph:"new"};
+    for(const k in ch.days)if(+k<d-120)delete ch.days[k];saveCh()}
+  return c}
+const chWord=c=>allWords().find(w=>w.key===c.key);
+// a day counts for the challenge streak when the word was recalled in at least one language
+const chWon=d=>Object.values(ch.days[d]||{}).some(c=>c.ph==="done"&&Object.values(c.res||{}).some(Boolean));
+function chStreak(){const d=DAY();let s=0,x=chWon(d)?d:d-1;while(chWon(x)){s++;x--}return s}
+// called when a regular session ends: that counts as the exercise between seeing and recalling
+function chExerciseDone(){const c=chToday();if(c&&c.ph==="armed"){c.ph="ready";saveCh()}}
+function chCardHTML(){const c=chToday();if(!c)return "";const w=chWord(c);if(!w)return "";
+  const step=({new:0,armed:1,ready:2,done:3})[c.ph],s=chStreak();
+  let h,p,acts;
+  if(c.ph==="new"){h="Remember one word";p="You get one word big on screen. Then a short Talenrij exercise, then you recall it from memory.";
+    acts=`<button class="btn primary" id="chGo">Show today's word</button>`}
+  else if(c.ph==="armed"){h="Hold on to that word";p=`It is hidden now. Do a quick round of ${CH_ROUND} questions, or a whole session, and then recall it.`;
+    acts=`<button class="btn primary" id="chRound">Quick round · ${CH_ROUND} questions</button>`}
+  else if(c.ph==="ready"){h="Do you still know it?";p=`Today's word meant <b>${esc(w.en)}</b>. Type it in your ${L.length} languages.`;
+    acts=`<button class="btn primary" id="chRecall">Recall it now</button>`}
+  else{const r=c.res||{},n=Object.values(r).filter(Boolean).length,t=Object.keys(r).length;
+    h=n===t?`Remembered in all ${t} languages`:`Remembered ${n} of ${t}`;
+    p=`${esc(w.en)}: ${Object.keys(r).filter(l=>LANGS[l]&&w[l]).map(l=>`<b>${esc(w[l].w)}</b>`).join(" · ")}. A new word comes tomorrow.`;
+    acts=""}
+  return `<section class="chal" aria-label="Daily challenge"><div class="chal-txt">
+    <span class="chal-k">Daily challenge${s?` · ${s}-day challenge streak`:""}</span>
+    <div class="chal-h">${h}</div><p class="chal-p">${p}</p>
+    <div class="chal-steps" aria-label="Step ${Math.min(step+1,3)} of 3">${[0,1,2].map(i=>`<i class="${i<step?"on":""}"></i>`).join("")}</div></div>
+    ${acts?`<div class="actions">${acts}</div>`:""}</section>`}
+function chBind(){const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
+  on("chGo",()=>{cv={phase:"show"};renderToday()});
+  on("chRound",chStartRound);
+  on("chRecall",()=>{cv={phase:"recall",ans:{vals:{},res:null}};renderToday()})}
+function chMemorised(){const c=chToday();stopSay();if(c.ph==="new"){c.ph="armed";saveCh()}chStartRound()}
+function chStartRound(){cv={phase:"round",left:CH_ROUND,ok:0,q:null};renderToday()}
+function chNewQ(){const c=chToday(),seen=allWords().filter(w=>w.key!==c.key&&seenRow(w)),all=allWords().filter(w=>w.key!==c.key);
+  const src=seen.length>=4?seen:all,w=src[Math.random()*src.length|0];
+  cv.q={w,target:L[Math.random()*L.length|0],order:shuffle(L),done:false}}
+function chPick(l){const q=cv.q;if(!q||q.done)return;q.done=true;q.picked=l;if(l===q.target)cv.ok++;speak(q.w[q.target].w,q.target);renderToday()}
+function chNext(){cv.left--;cv.q=null;if(cv.left<=0){const c=chToday();if(c.ph==="armed"){c.ph="ready";saveCh()}cv={phase:"recall",ans:{vals:{},res:null}}}renderToday()}
+function chCheck(){const c=chToday(),w=chWord(c),a=cv.ans;if(a.res)return;
+  document.querySelectorAll(".tin").forEach(i=>a.vals[i.dataset.l]=i.value);
+  a.res=Object.fromEntries(L.map(l=>[l,checkTyped(w,l,a.vals[l])]));
+  buzz(L.every(l=>right(a.res[l]))?[12]:[8,40,8]);renderToday();markVoices();if(say.auto)speakRow(w)}
+function chFinish(){const c=chToday(),w=chWord(c),a=cv.ans;if(!a||!a.res)return;
+  const per=Object.fromEntries(L.map(l=>[l,right(a.res[l])]));
+  if(c.ph!=="done"){c.ph="done";c.res=per;const s=chStreak();if(s>ch.best)ch.best=s;saveCh();
+    // the challenge word also feeds the normal schedule, and counts as one card for the daily goal
+    markStudied(w.key);gradeLangs(w,per,new Set());saveSrs();updStats();goalTick();if(L.every(l=>per[l])){buzz([40,60,40]);hudPing("Daily challenge done")}}
+  cv={phase:"result"};renderToday()}
+function renderChal(){const c=chToday(),w=c&&chWord(c),m=document.getElementById("main");
+  if(!w){cv=null;return renderToday()}
+  const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
+  if(cv.phase==="show"){
+    m.innerHTML=`<div class="stage chal-stage chal-big"><div class="eyebrow">Daily challenge · remember this word</div>
+      <div class="prompt">${esc(w.en)}</div>
+      <div class="lanes">${L.map(l=>`<div class="lane" style="${cvar(l)}"><div class="lab">${LANGS[l].name}</div><div class="w">${w[l].w}${spk(w[l].w,l)}</div>${w[l].r?`<div class="r">${w[l].r}</div>`:""}</div>`).join("")}</div>
+      <p class="note" style="text-align:center">Take your time. Once you go on, the word is hidden until you recall it after the exercise.</p>
+      <div class="actions" style="justify-content:center"><button class="btn primary" id="chGot">I've got it<kbd>space</kbd></button><button class="btn" id="chLater">Later</button></div></div>`;
+    on("chGot",chMemorised);on("chLater",()=>{cv=null;renderToday()});markVoices();
+    if(say.auto&&!cv.spoken){cv.spoken=true;speakRow(w)}return}
+  if(cv.phase==="round"){if(!cv.q)chNewQ();const n=CH_ROUND-cv.left+1;
+    m.innerHTML=`<div class="stage chal-stage"><div class="eyebrow">Daily challenge · Talenrij round</div>
+      <div class="progress"><div style="width:${(n-1)/CH_ROUND*100}%"></div></div>
+      <div class="meta"><span>Question ${n} of ${CH_ROUND} · then recall today's word</span><span>${cv.ok} right</span></div>
+      ${quizHTML(cv.q,"Pick the right language. Keep today's word in your head meanwhile.")}
+      <div class="actions">${cv.q.done?`<button class="btn primary" id="chNext">${cv.left>1?"Next":"Recall the word"}<kbd>space</kbd></button>`:""}<button class="btn" id="chStop">Stop</button></div></div>`;
+    document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>chPick(b.dataset.l));
+    on("chNext",chNext);on("chStop",()=>{cv=null;renderToday()});return}
+  if(cv.phase==="recall"){const a=cv.ans,done=!!a.res;
+    const badge=`<div class="eyebrow">Daily challenge · from memory</div>`;
+    m.innerHTML=`<div class="stage chal-stage">${typeCardHTML(w,a,badge)}
+      <div class="actions">${done?`<button class="btn primary" id="chDone">See result<kbd>enter</kbd></button>`:`<button class="btn primary" id="chCheck">Check<kbd>enter</kbd></button><button class="btn" id="chDunno">I don't know</button>`}</div></div>`;
+    on("chCheck",chCheck);on("chDone",chFinish);on("chDunno",()=>{document.querySelectorAll(".tin").forEach(i=>i.value="");chCheck()});
+    document.querySelectorAll(".tjudge").forEach(b=>b.onclick=()=>{const l=b.dataset.tj;a.res[l]=right(a.res[l])?"bad":"ok";renderToday();markVoices()});
+    const ins=[...document.querySelectorAll(".tin")];
+    ins.forEach((i,k)=>i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const nx=ins.slice(k+1).find(x=>!x.value);nx?nx.focus():chCheck()}});
+    if(ins.length)ins[0].focus({preventScroll:true});else document.getElementById("chDone")?.focus({preventScroll:true});return}
+  const r=c.res||{},n=Object.values(r).filter(Boolean).length,t=Object.keys(r).length,s=chStreak();
+  m.innerHTML=`<div class="stage chal-stage"><div class="eyebrow">Daily challenge</div>
+    <div class="prompt">${n===t?"Remembered!":n?"Partly remembered":"Not this time"}</div>
+    <div class="tiles"><div class="tile"><b>${n}/${t}</b><span>languages recalled</span><small>${esc(w.en)}</small></div>
+      <div class="tile"><b>${s}</b><span>challenge streak</span><small>${ch.best>s?`best ${ch.best}`:"days in a row with at least one language right"}</small></div>
+      <div class="tile"><b>1</b><span>word added</span><small>it now comes back in your reviews</small></div></div>
+    <p class="note">${n===t?"Great memory. A new word comes tomorrow.":"The languages you missed come back tomorrow as a review. A new challenge word comes tomorrow too."}</p>
+    <div class="actions"><button class="btn primary" id="chBack">Back to today's plan</button></div></div>`;
+  on("chBack",()=>{cv=null;renderToday()})}
+function chKey(e,k){if(!cv)return false;
+  if(cv.phase==="show"&&(e.code==="Space"||e.key==="Enter")){e.preventDefault();chMemorised()}
+  else if(cv.phase==="round"&&cv.q){const d=+e.key;if(!cv.q.done&&d>=1&&d<=L.length)chPick(cv.q.order[d-1]);else if(cv.q.done&&(e.code==="Space"||e.key==="Enter")){e.preventDefault();chNext()}}
+  else if(cv.phase==="recall"&&cv.ans.res&&(e.code==="Space"||e.key==="Enter")){e.preventDefault();chFinish()}
+  return true}
+
 // ---------- VANDAAG
 let sess=null;
 function renderToday(){
+  if(cv&&!sess)return renderChal();
   if(sess&&sess.phase==="cards")return renderSessCard();
   if(sess&&sess.phase==="quiz")return renderSessQuiz();
   if(sess&&sess.phase==="done")return renderSessDone();
   const m=document.getElementById("main");
-  m.innerHTML=`${hudHTML()}<div class="stage today">
+  m.innerHTML=`${hudHTML()}${chCardHTML()}<div class="stage today">
     <div class="today-top"><div><div class="eyebrow">Today in your row</div><div class="ask" style="margin-top:4px">${L.map(l=>LANGS[l].name).join(" · ")}</div></div>
       <div class="note">${stevigCount()} of ${allWords().length} words solid${themeKey()!=="all"?` · ${themeName(themeKey())}: ${unseen().length} of ${words().length} never seen`:` · ${unseen().length} never seen`}</div></div>
     <div class="zin">
@@ -1073,7 +1198,7 @@ function renderToday(){
       <p class="note">${say.ans==="type"?"You see the English word and type it in each language. New words are shown first, then asked later in the session.":say.ans==="say"?"You see the words and say each one; the microphone checks it per language.":"You see the words and tap per language what you already knew."}</p></div>
     <div id="planOut"></div>
   </div>`;
-  hudBind();
+  hudBind();chBind();
   document.querySelectorAll("[data-ans]").forEach(b=>b.onclick=()=>{say.ans=b.dataset.ans;micOff="";store.set("talenrij-say",say);renderToday()});
   const z=document.getElementById("zin");
   z.addEventListener("input",()=>{prefs.zin=+z.value;savePrefs();updatePlan()});
@@ -1210,6 +1335,7 @@ function renderSessQuiz(){
 function sessPick(l){if(sess.q.done)return;sess.q.done=true;sess.q.picked=l;if(l===sess.q.target)sess.quizOk++;speak(sess.q.w[sess.q.target].w,sess.q.target);renderSessQuiz()}
 function sessNext(){sess.quizLeft--;sess.q=null;if(sess.quizLeft<=0)sess.phase="done";renderToday()}
 function renderSessDone(){
+  chExerciseDone();const cc=chToday(),chReady=cc&&cc.ph==="ready";
   const tomorrow=allWords().filter(w=>seenRow(w)&&cardDue(w)<=DAY()+1).length;
   document.getElementById("main").innerHTML=`<div class="stage">
     <div class="prompt">Session done</div>
@@ -1220,8 +1346,10 @@ function renderSessDone(){
     </div>
     ${Object.keys(sess.lr).length||Object.keys(sess.lw).length?`<div class="hud-langs done-langs">${L.map(l=>{const r=sess.lr[l]||0,x=sess.lw[l]||0;return `<div class="hl" style="--c:var(--${l})"><span>${LANGS[l].name}</span><i><b style="width:${r+x?r/(r+x)*100:0}%"></b></i><em>${r}/${r+x}</em></div>`}).join("")}</div><p class="note">Right first time per language. Each language now has its own schedule.</p>`:""}
     ${sess.quizTotal?`<p class="note">Tell-apart questions: ${sess.quizOk} of ${sess.quizTotal} right.</p>`:""}
-    <div class="actions"><button class="btn primary" id="back">Back to today's plan</button><button class="btn" id="toLoop">▶ Replay today's words on loop</button></div></div>`;
+    ${chReady?`<div class="chal"><div class="chal-txt"><span class="chal-k">Daily challenge</span><div class="chal-h">Do you still know today's word?</div><p class="chal-p">You did your exercise. Now recall the word you memorised.</p></div><div class="actions"><button class="btn primary" id="chRecall2">Recall it now</button></div></div>`:""}
+    <div class="actions"><button class="btn${chReady?"":" primary"}" id="back">Back to today's plan</button><button class="btn" id="toLoop">▶ Replay today's words on loop</button></div></div>`;
   document.getElementById("back").onclick=()=>{sess=null;render()};
+  const r2=document.getElementById("chRecall2");if(r2)r2.onclick=()=>{sess=null;cv={phase:"recall",ans:{vals:{},res:null}};renderToday()};
   document.getElementById("toLoop").onclick=()=>{sess=null;lo.src="today";saveLo();document.querySelector('.tabbar [data-mode="loop"]').click()};
 }
 
@@ -1413,11 +1541,12 @@ function render(){const m=document.getElementById("main");m.style.setProperty("-
     m.innerHTML=`<div class="stage"><p class="note" role="status">${busy?`Loading the ${group.name} words…`:"The words for this group could not be loaded. Check your internet connection and try again."}</p>${busy?"":`<div class="actions"><button class="btn primary" id="retryData">Try again</button></div>`}</div>`;
     const r=document.getElementById("retryData");if(r)r.onclick=()=>useGroup(group,true);return}
   renderPicker();renderThemes();updStats();stopSay();({today:renderToday,list:renderList,flash:renderFlash,quiz:renderQuiz,loop:renderLoop})[mode]();markVoices()}
-function reset(){buildDeck();qz=null;sess=null;score.streak=0;render()}
+function reset(){buildDeck();qz=null;sess=null;cv=null;score.streak=0;render()}
 document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{if(b.dataset.mode!=="loop")loopStop();mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.mode===mode));clearTimeout(autoT);render()});
 document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||(e.target.tagName==="BUTTON"&&(e.code==="Space"||e.key==="Enter")))return;
   const k=e.key.toLowerCase();
   if(mode==="today"){
+    if(!sess&&chKey(e,k))return;
     if(!sess){if(e.code==="Space"&&document.getElementById("start")){e.preventDefault();startSession()}return}
     if(sess.phase==="cards"){const it=sess.queue[sess.pos];
       if(it.learn){if(e.code==="Space"||e.key==="Enter"){e.preventDefault();sessLearned()}else if(k==="p")speakRow(it.w);return}
