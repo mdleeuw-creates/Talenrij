@@ -580,6 +580,49 @@ body{margin:0;-webkit-tap-highlight-color:transparent}
 .burst-core p{margin:8px 0 12px;color:#cfe0f7}
 .burst-btn{font:700 .9rem ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#04060d;background:linear-gradient(90deg,#2af6ff,#ff3df2);border:0;border-radius:999px;padding:12px 26px;cursor:pointer;box-shadow:0 0 24px rgba(42,246,255,.5)}
 @media (prefers-reduced-motion:reduce){.hud::after,.rings i,.burst-num{animation:none}.rings{display:none}}
+/* progress view */
+.tiles4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:640px){.tiles4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.slangs{display:flex;flex-direction:column;gap:12px}
+.sl{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center}
+.sl-n{font-weight:700;border-left:4px solid var(--c);padding-left:8px}
+.sl-v{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.sl-v b{color:var(--ink)}
+.sbar{display:flex;gap:2px;height:14px}
+.sbar i,.slegend i{display:block;border-radius:4px;min-width:4px}
+.s0{background:var(--line)}.s1{background:color-mix(in srgb,var(--c,var(--ink)) 35%,var(--surface))}.s2{background:color-mix(in srgb,var(--c,var(--ink)) 70%,var(--surface))}.s3{background:var(--c,var(--ink))}
+.slegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem}.slegend span{display:inline-flex;align-items:center;gap:6px}.slegend i{width:14px;height:10px}.slegend small{color:var(--muted)}
+@media (max-width:560px){.sl{grid-template-columns:1fr auto}.sbar{grid-column:1/-1;grid-row:2}}
+.abars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;height:120px;align-items:end}
+.ab{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;gap:4px}
+.ab i{display:block;background:var(--muted);border-radius:4px 4px 0 0;opacity:.55}
+.ab.hit i{background:var(--ink);opacity:1}.ab em{font-style:normal;font-size:.7rem;color:var(--muted);text-align:center}.ab.now em{color:var(--ink);font-weight:700}
+.cell.weak .lab{color:var(--bad)}
+/* match the pairs */
+.games{display:flex;flex-direction:column;gap:14px}
+.mtsel{font-size:.85rem;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mtsel select{font:600 .9rem var(--f-body);padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.mtgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mtcol{display:flex;flex-direction:column;gap:8px;min-width:0}.mtcol>.lab{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mtile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:56px;padding:10px 14px;border:1.5px solid var(--line);border-left:4px solid var(--c,var(--ink));border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;min-width:0}
+.mtile .w{font-size:1.15rem}
+.mtile.sel{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.mtile.bad{border-color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad);animation:shake .3s}
+.mtile.done{opacity:.35;cursor:default;border-color:var(--good)}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.mtile.bad{animation:none}}
+.mtend{text-align:center}.mtend .prompt{margin:0}
+.noipa .ipa{display:none}
+.ipa{font:400 .85rem/1.3 "Charis SIL","Doulos SIL","Gentium Plus","Segoe UI","Noto Sans",system-ui,sans-serif;color:var(--muted);letter-spacing:.01em;overflow-wrap:anywhere}
+/* example sentences */
+.ex{border-top:1.5px solid var(--line);padding-top:10px}
+.ex summary{cursor:pointer;font:700 .72rem var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.ex-en{margin:8px 0 6px;font-style:italic;color:var(--ink)}
+.exl{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:baseline;padding:4px 0}
+.exl .lab{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.exs{min-width:0;color:var(--ink)}.exw{font-family:var(--fw,inherit)}.exs b{color:var(--c)}
+.exs .speak{margin-left:6px;vertical-align:middle}
+.row .tip .ex{border:0;padding:0}
+@media (max-width:560px){.exl{grid-template-columns:1fr;gap:0}}
 </style>
 </head>
 <body>
@@ -616,7 +659,7 @@ body{margin:0;-webkit-tap-highlight-color:transparent}
     <div class="seg" role="group" aria-label="Mode">
       <button data-mode="today" aria-pressed="true">Today</button>
       <button data-mode="flash" aria-pressed="false">Free flashcards</button>
-      <button data-mode="quiz" aria-pressed="false">Guess the language</button>
+      <button data-mode="quiz" aria-pressed="false">Games</button>
       <button data-mode="list" aria-pressed="false">Word list</button>
       <button data-mode="loop" aria-pressed="false">Replay loop</button>
     </div>
@@ -642,7 +685,7 @@ body{margin:0;-webkit-tap-highlight-color:transparent}
 <nav class="tabbar" aria-label="Mode">
   <button data-mode="today" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Today</span></button>
   <button data-mode="flash" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="14" height="18" rx="3"/><path d="M3 7v11a3 3 0 0 0 3 3"/></svg><span>Flashcards</span></button>
-  <button data-mode="quiz" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.01"/></svg><span>Guess</span></button>
+  <button data-mode="quiz" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.01"/></svg><span>Games</span></button>
   <button data-mode="list" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Words</span></button>
   <button data-mode="loop" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg><span>Loop</span></button>
 </nav>
@@ -674,7 +717,8 @@ const LANGS={
 };
 /* Tips: segments split by ¦. "xx,yy:tekst" shows only when one of those languages is in the row. */
 // Word lists live in data/<family>.json (one file per language family; later one per word pack) and load when a group needs them.
-// Fields per word: key (Dutch, never rename), en, tip, one {w, r?} per language, root (CJK). The theme comes from THEMES below.
+// Fields per word: key (Dutch, never rename), en, tip, ex (English example sentence), root (CJK) and one {w, r?, i, s, sr?} per language:
+// w = word, r = reading, i = IPA (broad), s = example sentence, sr = reading of the sentence (Russian, Chinese, Japanese, Korean). The theme comes from THEMES below.
 const DATA={},dataWait={};
 function loadData(k){if(DATA[k])return Promise.resolve(DATA[k]);
   return dataWait[k]||(dataWait[k]=fetch(`data/${k}.json`).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
@@ -778,10 +822,11 @@ const unlocked4=()=>{prefs.u4=prefs.u4||{};if(prefs.u4[group.key])return true;
 const dueList=()=>allWords().filter(w=>seenRow(w)&&cardDue(w)<=DAY());
 const unseen=()=>words().filter(w=>!seenRow(w));
 // grade each language on its own: right moves it up a box (only when it was due), wrong sends it back to box 1
+// m = times answered wrong, n = times answered (for the weak-words overview; older entries simply lack them)
 function gradeLangs(w,per,lapsed){const c=S()[w.key]||(S()[w.key]={l:{}}),d=DAY();c.l=c.l||{};
-  for(const l of L){const r=per[l];if(r==null)continue;const x=c.l[l],lk=w.key+"|"+l;
-    if(r){if(lapsed.has(lk))c.l[l]={b:1,due:d+1};else if(x&&x.due>d)continue;else{const b=Math.min((x?x.b:0)+1,6);c.l[l]={b,due:d+INT[b]}}}
-    else{c.l[l]={b:1,due:d+1};lapsed.add(lk)}}}
+  for(const l of L){const r=per[l];if(r==null)continue;const x=c.l[l],lk=w.key+"|"+l,k={m:(x&&x.m)||0,n:((x&&x.n)||0)+1};if(x&&x.lm)k.lm=x.lm;
+    if(r){if(lapsed.has(lk))c.l[l]={b:1,due:d+1,...k};else if(x&&x.due>d){x.n=k.n;continue}else{const b=Math.min((x?x.b:0)+1,6);c.l[l]={b,due:d+INT[b],...k}}}
+    else{c.l[l]={b:1,due:d+1,...k,m:k.m+1,lm:d};lapsed.add(lk)}}}
 
 // ---------- daily goal + streak (counted over all groups), with vibration on progress
 let goal=Object.assign({target:20,days:{},best:0,vib:true},store.get("talenrij-goal",{}));
@@ -889,9 +934,19 @@ function speakRow(w){if(!w)return;stopSay();const tok=sayTok,q=L.filter(hasVoice
   const next=()=>{if(tok!==sayTok)return;const l=q.shift();if(!l)return;utter(w[l].w,l,tok,next)};next()}
 const spk=(w,l)=>`<button class="speak${hasVoice(l)?"":" novoice"}" aria-label="Say in ${LANGS[l].name}" title="${hasVoice(l)?"Pronounce":`No ${LANGS[l].name} voice on this device`}" data-say="${encodeURIComponent(w)}" data-lang="${l}">▶</button>`;
 const spkAll=(w,key)=>`<button class="speak-all" data-all="${encodeURIComponent(w.key)}" title="Hear all ${L.length} languages in turn">▶ Hear all${key?"<kbd>P</kbd>":""}</button>`;
-const sayBar=w=>`<div class="saybar">${spkAll(w,true)}<label class="chk"><input type="checkbox" data-say-opt="slow" ${say.slow?"checked":""}> Slow</label><label class="chk"><input type="checkbox" data-say-opt="auto" ${say.auto?"checked":""}> Play the row when a card turns</label>${SR?`<label class="chk"><input type="checkbox" data-mic-opt ${say.ans==="say"?"checked":""}> Check my pronunciation with the microphone</label>`:""}<p class="note" data-missing>${missingText()}</p>${micNote()}</div>`;
+// Example sentence per word: w.ex (English) and w[l].s per language, w[l].sr = reading for non-Latin scripts
+function exMark(sen,w,l){const forms=[w[l].w,...w[l].w.split(/[\/,;]| · /)].map(x=>x.replace(/\(.*?\)/g,"").replace(/^a /,"").trim()).filter(x=>x.length>1);
+  const low=sen.toLowerCase();for(const f of forms){const i=low.indexOf(f.toLowerCase());if(i>=0)return esc(sen.slice(0,i))+"<b>"+esc(sen.slice(i,i+f.length))+"</b>"+esc(sen.slice(i+f.length))}return esc(sen)}
+function exHTML(w,closed){const ls=L.filter(l=>w[l]&&w[l].s);if(!w.ex||!ls.length)return "";
+  return `<details class="ex"${closed?"":" open"}><summary>Example</summary><p class="ex-en">${esc(w.ex)}</p>
+    ${ls.map(l=>`<div class="exl" style="${cvar(l)}"><span class="lab">${LANGS[l].name}</span><div class="exs"><span class="exw">${exMark(w[l].s,w,l)}</span>${spk(w[l].s,l)}${w[l].sr?`<div class="r">${esc(w[l].sr)}</div>`:""}</div></div>`).join("")}</details>`}
+// IPA per word (field i in the word lists, broad transcription): shown under the word unless switched off
+const ipaOn=()=>say.ipa!==false;
+const ipa=(w,l)=>w[l]&&w[l].i?`<div class="ipa" lang="und-fonipa" title="Pronunciation (IPA)">/${w[l].i}/</div>`:"";
+const sayBar=w=>`<div class="saybar">${spkAll(w,true)}<label class="chk"><input type="checkbox" data-say-opt="slow" ${say.slow?"checked":""}> Slow</label><label class="chk"><input type="checkbox" data-say-opt="ipa" ${ipaOn()?"checked":""}> Show IPA</label><label class="chk"><input type="checkbox" data-say-opt="auto" ${say.auto?"checked":""}> Play the row when a card turns</label>${SR?`<label class="chk"><input type="checkbox" data-mic-opt ${say.ans==="say"?"checked":""}> Check my pronunciation with the microphone</label>`:""}<p class="note" data-missing>${missingText()}</p>${micNote()}</div>`;
 const wordByKey=k=>allWords().find(w=>w.key===k);
-document.addEventListener("change",e=>{const o=e.target.dataset&&e.target.dataset.sayOpt;if(o){say[o]=e.target.checked;store.set("talenrij-say",say)}});
+document.addEventListener("change",e=>{const o=e.target.dataset&&e.target.dataset.sayOpt;if(o){say[o]=e.target.checked;store.set("talenrij-say",say);if(o==="ipa")document.body.classList.toggle("noipa",!ipaOn())}});
+document.body.classList.toggle("noipa",!ipaOn());
 document.addEventListener("click",e=>{const a=e.target.closest(".speak-all");if(a){e.stopPropagation();speakRow(wordByKey(decodeURIComponent(a.dataset.all)));return}
   const b=e.target.closest(".speak");if(b){e.stopPropagation();speak(decodeURIComponent(b.dataset.say),b.dataset.lang)}});
 
@@ -1066,8 +1121,8 @@ function cardHTML(w,revealed,badge){const t=revealed?tips(w):"";
   return `${badge?`<div><span class="tag ${badge.cls}">${badge.txt}</span>${themeKey()==="all"?`<span class="tag theme-tag">${themeName(w.theme)}</span>`:""}</div>`:""}
     <div class="prompt">${w.en}</div>
     <div class="lanes">${L.map(l=>`<div class="lane" style="${cvar(l)}"><div class="lab">${LANGS[l].name}</div>
-      <div class="w ${revealed?"":"hidden-w"}">${w[l].w}${revealed?spk(w[l].w,l):""}</div>${revealed&&w[l].r?`<div class="r">${w[l].r}</div>`:""}${revealed&&micActive()?`<div class="mic-res" data-mic="${l}"></div>`:""}</div>`).join("")}</div>
-    ${revealed?sayBar(w):""}
+      <div class="w ${revealed?"":"hidden-w"}">${w[l].w}${revealed?spk(w[l].w,l):""}</div>${revealed&&w[l].r?`<div class="r">${w[l].r}</div>`:""}${revealed?ipa(w,l):""}${revealed&&micActive()?`<div class="mic-res" data-mic="${l}"></div>`:""}</div>`).join("")}</div>
+    ${revealed?exHTML(w):""}${revealed?sayBar(w):""}
     ${t?`<div class="tip" style="margin:0">${t}</div>`:""}`}
 function quizHTML(q,hintTxt){const {w,target,order,done,picked}=q;
   return `<div class="prompt">${w.en}</div>
@@ -1251,9 +1306,9 @@ function typeCardHTML(w,a,badge){const done=!!a.res;
     <div class="lanes">${L.map((l,i)=>{const r=done?a.res[l]:null;
       return `<div class="lane tlane${done?" "+(right(r)?"ok":"bad"):""}" style="${cvar(l)}"><div class="lab">${LANGS[l].name}</div>
       ${done?`<button class="tjudge" data-tj="${l}" aria-label="Change how ${LANGS[l].name} counts"><span class="tres ${right(r)?"ok":"bad"}">${TMARK[r]}</span>${a.vals[l]?`<span class="tyou">You: ${esc(a.vals[l])}</span>`:""}</button>
-        <div class="w">${w[l].w}${spk(w[l].w,l)}</div>${w[l].r?`<div class="r">${w[l].r}</div>`:""}`
+        <div class="w">${w[l].w}${spk(w[l].w,l)}</div>${w[l].r?`<div class="r">${w[l].r}</div>`:""}${ipa(w,l)}`
       :`<input class="tin" data-l="${l}" data-i="${i}" lang="${LANGS[l].tts}" value="${esc(a.vals[l]||"")}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="${i<L.length-1?"next":"done"}" placeholder="in ${LANGS[l].name}" aria-label="${w.en} in ${LANGS[l].name}">`}</div>`}).join("")}</div>
-    ${done?sayBar(w):""}${done&&tips(w)?`<div class="tip" style="margin:0">${tips(w)}</div>`:""}`}
+    ${done?exHTML(w)+sayBar(w):""}${done&&tips(w)?`<div class="tip" style="margin:0">${tips(w)}</div>`:""}`}
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 function typeCheck(){const it=sess.queue[sess.pos],a=sess.ans;if(!a||a.res)return;
   document.querySelectorAll(".tin").forEach(i=>a.vals[i.dataset.l]=i.value);
@@ -1476,19 +1531,70 @@ function renderLoop(){
 }
 
 // ---------- WOORDENRIJ
+let listView="words";   // words = word list, stats = progress and weak words
+const lvSeg=()=>`<div class="seg" style="align-self:flex-start" role="group" aria-label="View">${[["words","Word list"],["stats","Progress"]].map(([k,t])=>`<button data-lv="${k}" aria-pressed="${listView===k}">${t}</button>`).join("")}</div>`;
+function lvBind(){document.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{listView=b.dataset.lv;stopSay();renderList();markVoices()})}
 function renderList(){
+  if(listView==="stats")return renderStats();
   const m=document.getElementById("main");
-  m.innerHTML=`<div style="display:flex;flex-direction:column;gap:14px"><input type="search" id="q" placeholder="Search all languages, e.g. 'night' or 'gakkō'" aria-label="Search"><div id="rows"></div></div>`;
+  m.innerHTML=`<div style="display:flex;flex-direction:column;gap:14px">${lvSeg()}<input type="search" id="q" placeholder="Search all languages, e.g. 'night' or 'gakkō'" aria-label="Search"><div id="rows"></div></div>`;
   const draw=()=>{const q=norm(document.getElementById("q").value.trim());
     const rows=words().filter(w=>!q||norm([w.en,...L.map(l=>w[l].w+" "+(w[l].r||""))].join(" ")).includes(q));
     const rowHTML=w=>{const k=kinship(w),t=tips(w);return `<div class="row">
       <div class="nl">${w.en}${isStevig(w)?` <span class="stevig" title="Solid">✓</span>`:""}${meter(k)}<small>${kinLabel[k]}</small>${spkAll(w)}</div>
-      ${L.map(l=>`<div class="cell" style="${cvar(l)}"><div class="lab">${LANGS[l].name}</div><div class="w">${w[l].w}${spk(w[l].w,l)}</div>${w[l].r?`<div class="r">${w[l].r}</div>`:""}</div>`).join("")}
-      ${t?`<div class="tip">${t}</div>`:""}</div>`};
+      ${L.map(l=>`<div class="cell" style="${cvar(l)}"><div class="lab">${LANGS[l].name}</div><div class="w">${w[l].w}${spk(w[l].w,l)}</div>${w[l].r?`<div class="r">${w[l].r}</div>`:""}${ipa(w,l)}</div>`).join("")}
+      ${t?`<div class="tip">${t}</div>`:""}${w.ex?`<div class="tip">${exHTML(w,true)}</div>`:""}</div>`};
     const secs=themeKey()==="all"?THEMES.map(th=>({th,ws:rows.filter(w=>w.theme===th.key)})).filter(x=>x.ws.length):[{ws:rows}];
     document.getElementById("rows").innerHTML=secs.map(({th,ws})=>(th?`<div class="sec"><h2>${th.name}</h2><span>${ws.filter(isStevig).length} / ${ws.length} solid</span></div>`:"")+ws.map(rowHTML).join("")).join("")||`<p class="note">No words found.</p>`};
-  document.getElementById("q").addEventListener("input",()=>{draw();markVoices()});draw();
+  document.getElementById("q").addEventListener("input",()=>{draw();markVoices()});draw();lvBind();
 }
+
+// ---------- PROGRESS: where each language stands, recent activity and the words you keep missing
+const STAGES=[["New","not seen yet",x=>!x],["Learning","box 1–2",x=>x&&x.b<STEVIG],["Solid","box 3–4, a week or more",x=>x&&x.b>=STEVIG&&x.b<5],["Mastered","box 5–6, a month or more",x=>x&&x.b>=5]];
+// a word is weak in a language when you got it wrong at least once and it is not solid there yet
+const weakLangs=w=>L.filter(l=>{const x=st(w,l);return x&&x.m>0&&x.b<STEVIG});
+function weakList(){return allWords().map(w=>{const ls=weakLangs(w);let m=0,b=0,lm=0;
+  ls.forEach(l=>{const x=st(w,l);m+=x.m;b+=x.b;lm=Math.max(lm,x.lm||0)});return {w,ls,m,b,lm}})
+  .filter(o=>o.ls.length).sort((a,b)=>b.m-a.m||b.lm-a.lm||a.b-b.b)}
+function accOf(ls){let n=0,m=0;allWords().forEach(w=>ls.forEach(l=>{const x=st(w,l);if(x&&x.n){n+=x.n;m+=Math.min(x.m||0,x.n)}}));return n?Math.round((n-m)/n*100):null}
+function renderStats(){const m=document.getElementById("main"),ws=allWords(),tot=ws.length,d=DAY();
+  const seen=ws.filter(seenRow).length,acc=accOf(L),weak=weakList();
+  const langRows=L.map(l=>{const cnt=STAGES.map(([,,f])=>ws.filter(w=>f(st(w,l))).length),a=accOf([l]);
+    return `<div class="sl" style="${cvar(l)}"><span class="sl-n">${LANGS[l].name}</span>
+      <div class="sbar" role="img" aria-label="${LANGS[l].name}: ${STAGES.map(([t],i)=>`${cnt[i]} ${t.toLowerCase()}`).join(", ")}">${cnt.map((c,i)=>c?`<i class="s${i}" style="flex:${c}" title="${STAGES[i][0]}: ${c} of ${tot} words"></i>`:"").join("")}</div>
+      <span class="sl-v"><b>${cnt[2]+cnt[3]}</b> solid · ${a==null?"no answers yet":a+"% right"}</span></div>`}).join("");
+  const days=[...Array(14)].map((_,i)=>d-13+i),max=Math.max(goal.target,...days.map(x=>gDay(x).n)),cards=days.reduce((a,x)=>a+gDay(x).n,0),hits=days.filter(x=>gDay(x).hit).length;
+  const bars=days.map(x=>{const t=gDay(x),dt=new Date(x*864e5),lab=dt.toLocaleDateString("en",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+    return `<div class="ab${t.hit?" hit":""}${x===d?" now":""}" title="${lab}: ${t.n} ${t.n===1?"card":"cards"}${t.hit?", goal reached":""}"><i style="height:${t.n?Math.max(4,t.n/max*100):0}%"></i><em>${dt.toLocaleDateString("en",{weekday:"narrow",timeZone:"UTC"})}</em></div>`}).join("");
+  const weakRow=o=>`<div class="row"><div class="nl">${o.w.en}<small>${o.m} ${o.m===1?"miss":"misses"}</small></div>
+    ${L.map(l=>{const x=st(o.w,l),bad=o.ls.includes(l);return `<div class="cell${bad?" weak":""}" style="${cvar(l)}"><div class="lab">${LANGS[l].name}${bad?` · ✗ ${x.m}`:""}</div><div class="w">${o.w[l].w}${spk(o.w[l].w,l)}</div>${o.w[l].r?`<div class="r">${o.w[l].r}</div>`:""}</div>`}).join("")}</div>`;
+  m.innerHTML=`<div style="display:flex;flex-direction:column;gap:14px">${lvSeg()}
+    <div class="tiles tiles4">
+      <div class="tile"><b>${stevigCount()}</b><span>solid in all ${L.length}</span><small>of ${tot} words in ${group.name}</small></div>
+      <div class="tile"><b>${seen}</b><span>seen</span><small>${tot-seen} still new</small></div>
+      <div class="tile"><b>${dueList().length}</b><span>reviews due</span><small>today</small></div>
+      <div class="tile"><b>${acc==null?"–":acc+"%"}</b><span>right</span><small>of all answers in your row</small></div>
+    </div>
+    <div class="sec"><h2>Per language</h2><span>${tot} words each</span></div>
+    <div class="slangs">${langRows}</div>
+    <div class="slegend">${STAGES.map(([t,x],i)=>`<span><i class="s${i}"></i>${t} <small>${x}</small></span>`).join("")}</div>
+    <div class="sec"><h2>Last 14 days</h2><span>${cards} cards · goal reached on ${hits} ${hits===1?"day":"days"}</span></div>
+    <div class="abars" role="img" aria-label="Cards per day over the last 14 days: ${days.map(x=>gDay(x).n).join(", ")}">${bars}</div>
+    <p class="note">Counted over all language groups. The ring on Today shows your goal of ${goal.target} cards a day.</p>
+    <div class="sec"><h2>Weak words</h2><span>${weak.length} ${weak.length===1?"word":"words"}</span></div>
+    ${weak.length?`<p class="note">Words you got wrong and that are not solid yet, most missed first. The crossed languages are the ones to work on.</p>
+      <div class="actions" style="margin:0"><button class="btn primary" id="weakGo">Practise ${Math.min(weak.length,20)} weak ${Math.min(weak.length,20)===1?"word":"words"}</button></div>
+      <div>${weak.slice(0,30).map(weakRow).join("")}</div>${weak.length>30?`<p class="note">And ${weak.length-30} more.</p>`:""}`
+    :`<p class="note">${seen?"Nothing weak right now. Words you get wrong show up here until they are solid.":"Start today's session first. Words you get wrong show up here."}</p>`}
+  </div>`;
+  lvBind();
+  const g=document.getElementById("weakGo");if(g)g.onclick=()=>startWeak(weak.slice(0,20).map(o=>o.w));
+}
+// a review session with only these words: wrong answers go back to box 1, right ones count once they are due
+function startWeak(list){if(!list.length)return;
+  sess={queue:shuffle(list).map(w=>({w,isNew:false,counted:true})),pos:0,revealed:false,lapsed:new Set(),phase:"cards",ans:null,lr:{},lw:{},
+    quizLeft:0,quizTotal:0,quizOk:0,close:[],good:0,bad:0,newCount:0,revCount:list.length,q:null};
+  cv=null;mode="today";document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.mode===mode));render()}
 
 // ---------- VRIJ FLITSEN (telt niet mee in het dagplan)
 let deck=[],di=0,revealed=false,auto=false,autoT=null,onlyNew=false,session={good:0,bad:0};
@@ -1521,13 +1627,18 @@ function answer(ok){stopSay();const w=deck[di];markStudied(w.key);goalTick();ok?
 // ---------- RAAD DE TAAL
 let qz=null,score={streak:0,best:store.get("talenrij-best",0),ok:0,n:0};
 function newQ(){const ws=words();const w=ws[Math.random()*ws.length|0];qz={w,target:L[Math.random()*L.length|0],order:shuffle(L),done:false}}
+let gameView="guess";   // guess = Guess the language, match = Match the pairs
+const gvSeg=()=>`<div class="seg" style="align-self:flex-start" role="group" aria-label="Game">${[["guess","Guess the language"],["match","Match the pairs"]].map(([k,t])=>`<button data-gv="${k}" aria-pressed="${gameView===k}">${t}</button>`).join("")}</div>`;
+function gvBind(){document.querySelectorAll("[data-gv]").forEach(b=>b.onclick=()=>{gameView=b.dataset.gv;stopSay();renderQuiz()})}
 function renderQuiz(){
+  if(gameView==="match")return renderMatch();
   if(!qz)newQ();
-  document.getElementById("main").innerHTML=`<div class="stage">
+  document.getElementById("main").innerHTML=`<div class="games">${gvSeg()}<div class="stage">
     <div class="meta"><span>Streak ${score.streak} · best ${score.best}</span><span>${score.ok} / ${score.n} right</span></div>
     ${quizHTML(qz,`Clues: ${L.map(l=>LANGS[l].hint).join("; ")}.`)}
     ${qz.done?`<div class="actions"><button class="btn primary" id="next">Next<kbd>space</kbd></button></div>`:""}
-  </div>`;
+  </div></div>`;
+  gvBind();
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(b.dataset.l));
   if(qz.done)document.getElementById("next").onclick=()=>{newQ();renderQuiz()};
 }
@@ -1535,13 +1646,54 @@ function pick(l){if(qz.done)return;qz.done=true;qz.picked=l;score.n++;
   if(l===qz.target){score.ok++;score.streak++;if(score.streak>score.best){score.best=score.streak;store.set("talenrij-best",score.best)}}else score.streak=0;
   speak(qz.w[qz.target].w,qz.target);renderQuiz()}
 
+// ---------- MATCH THE PAIRS: tap a word on the left, then its partner on the right
+// Sides: "en" (the English meaning) or a language of the row. "mix" picks a new pairing every round.
+const MATCH_N=6;
+let mt=null,mtPair="mix",mtBest=store.get("talenrij-match",{});   // mtBest[group] = {t: best seconds, rounds}
+const mtPairs=()=>[...L.map(l=>["en",l]),...closePairsAll()];
+function closePairsAll(){const out=[];for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)out.push([L[i],L[j]]);return out}
+const sideName=x=>x==="en"?"English":LANGS[x].name;
+const sideText=(w,x)=>x==="en"?{t:w.en}:{t:w[x].w,r:w[x].r||""};
+function newMatch(){const ps=mtPairs(),pr=mtPair==="mix"?ps[Math.random()*ps.length|0]:(ps.find(p=>p.join("-")===mtPair)||ps[0]);
+  const seen=shuffle(words().filter(seenRow)),rest=shuffle(words().filter(w=>!seenRow(w))),pick=[],usedA=new Set(),usedB=new Set();
+  for(const w of [...seen,...rest]){if(pick.length>=MATCH_N)break;const a=clean(sideText(w,pr[0]).t),b=clean(sideText(w,pr[1]).t);
+    if(usedA.has(a)||usedB.has(b))continue;usedA.add(a);usedB.add(b);pick.push(w)}
+  mt={pr,ws:pick,left:shuffle(pick),right:shuffle(pick),sel:null,done:new Set(),bad:null,miss:0,t0:0,t1:0}}
+function matchTap(side,key){if(!mt||mt.done.has(key)||mt.t1)return;if(!mt.t0)mt.t0=Date.now();
+  if(!mt.sel||mt.sel.side===side){mt.sel={side,key};mt.bad=null;
+    const x=mt.pr[side==="a"?0:1];if(x!=="en"){const w=mt.ws.find(w=>w.key===key);speak(w[x].w,x)}return drawMatch()}
+  const other=mt.sel;mt.sel=null;
+  if(other.key===key){mt.done.add(key);buzz([12]);const w=mt.ws.find(w=>w.key===key),mine=mt.pr[side==="a"?0:1],x=mine!=="en"?mine:mt.pr[side==="a"?1:0];
+    speak(w[x].w,x);
+    if(mt.done.size===mt.ws.length)matchEnd()}
+  else{mt.miss++;mt.bad={a:side==="a"?key:other.key,b:side==="b"?key:other.key};buzz([8,40,8])}
+  drawMatch()}
+function matchEnd(){mt.t1=Date.now();const sec=Math.round((mt.t1-mt.t0)/100)/10,b=mtBest[group.key]||{t:0,rounds:0};
+  mt.rec=!b.t||sec<b.t;if(mt.rec)b.t=sec;b.rounds++;mtBest[group.key]=b;store.set("talenrij-match",mtBest);
+  mt.ws.forEach(w=>markStudied(w.key));goalTick();chExerciseDone()}
+function renderMatch(){if(!mt||!mt.ws.length)newMatch();
+  document.getElementById("main").innerHTML=`<div class="games">${gvSeg()}<div class="stage" id="mtStage"></div></div>`;
+  gvBind();drawMatch()}
+function drawMatch(){const el=document.getElementById("mtStage");if(!el)return;const [A,B]=mt.pr,best=(mtBest[group.key]||{}).t;
+  const tile=(side,w)=>{const x=side==="a"?A:B,tx=sideText(w,x),done=mt.done.has(w.key),sel=mt.sel&&mt.sel.side===side&&mt.sel.key===w.key,bad=mt.bad&&mt.bad[side]===w.key;
+    return `<button class="mtile${done?" done":""}${sel?" sel":""}${bad?" bad":""}" data-side="${side}" data-k="${encodeURIComponent(w.key)}" style="${x==="en"?"":cvar(x)}" ${done?"disabled":""} aria-pressed="${sel}"><span class="w">${esc(tx.t)}</span>${tx.r?`<span class="r">${esc(tx.r)}</span>`:""}</button>`};
+  const over=!!mt.t1,sec=over?Math.round((mt.t1-mt.t0)/100)/10:0;
+  el.innerHTML=`<div class="meta"><span>Match ${sideName(A)} with ${sideName(B)}</span><span>${mt.done.size} / ${mt.ws.length} pairs · ${mt.miss} ${mt.miss===1?"mistake":"mistakes"}${best?` · best ${best} s`:""}</span></div>
+    <label class="mtsel">Pairs <select id="mtPair"><option value="mix"${mtPair==="mix"?" selected":""}>Mixed, a new pairing every round</option>${mtPairs().map(p=>`<option value="${p.join("-")}"${mtPair===p.join("-")?" selected":""}>${sideName(p[0])} – ${sideName(p[1])}</option>`).join("")}</select></label>
+    ${over?`<div class="mtend"><div class="prompt">${sec} s</div><p class="note">${mt.rec?"New best time for this group. ":""}${mt.miss?`${mt.miss} ${mt.miss===1?"mistake":"mistakes"}.`:"No mistakes."} Counts as one card towards your daily goal.</p></div>`:""}
+    <div class="mtgrid"><div class="mtcol"><div class="lab">${sideName(A)}</div>${mt.left.map(w=>tile("a",w)).join("")}</div><div class="mtcol"><div class="lab">${sideName(B)}</div>${mt.right.map(w=>tile("b",w)).join("")}</div></div>
+    ${over?`<div class="actions"><button class="btn primary" id="mtAgain">New round<kbd>space</kbd></button></div>`:`<p class="note">Tap a word on one side, then the word that means the same on the other side.${A!=="en"?" Related words often look alike; watch for false friends.":""}</p>`}`;
+  el.querySelectorAll(".mtile").forEach(b=>b.onclick=()=>matchTap(b.dataset.side,decodeURIComponent(b.dataset.k)));
+  const ps=document.getElementById("mtPair");ps.onchange=()=>{mtPair=ps.value;newMatch();drawMatch()};
+  const ag=document.getElementById("mtAgain");if(ag){ag.onclick=()=>{newMatch();drawMatch()};ag.focus({preventScroll:true})}}
+
 // ---------- shell
 function render(){const m=document.getElementById("main");m.style.setProperty("--n",L.length);m.className="n"+L.length;
   if(!DATA[group.data]){const busy=!!dataWait[group.data];stopSay();
     m.innerHTML=`<div class="stage"><p class="note" role="status">${busy?`Loading the ${group.name} words…`:"The words for this group could not be loaded. Check your internet connection and try again."}</p>${busy?"":`<div class="actions"><button class="btn primary" id="retryData">Try again</button></div>`}</div>`;
     const r=document.getElementById("retryData");if(r)r.onclick=()=>useGroup(group,true);return}
   renderPicker();renderThemes();updStats();stopSay();({today:renderToday,list:renderList,flash:renderFlash,quiz:renderQuiz,loop:renderLoop})[mode]();markVoices()}
-function reset(){buildDeck();qz=null;sess=null;cv=null;score.streak=0;render()}
+function reset(){buildDeck();qz=null;mt=null;sess=null;cv=null;score.streak=0;render()}
 document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{if(b.dataset.mode!=="loop")loopStop();mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.mode===mode));clearTimeout(autoT);render()});
 document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||(e.target.tagName==="BUTTON"&&(e.code==="Space"||e.key==="Enter")))return;
   const k=e.key.toLowerCase();
@@ -1556,6 +1708,7 @@ document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"||(e.target
   }
   if(mode==="flash"){if(revealed&&micKey(e,k))return;if(e.code==="Space"){e.preventDefault();reveal()}else if(revealed&&k==="p")speakRow(deck[di]);else if(revealed&&k==="j")answer(true);else if(revealed&&k==="k")answer(false)}
   if(mode==="loop"&&e.code==="Space"&&document.getElementById("lpGo")){e.preventDefault();lp.on?loopStop():loopStart()}
+  if(mode==="quiz"&&gameView==="match"){if(mt&&mt.t1&&e.code==="Space"){e.preventDefault();newMatch();drawMatch()}return}
   if(mode==="quiz"&&qz){const d=+e.key;if(!qz.done&&d>=1&&d<=L.length)pick(qz.order[d-1]);else if(qz.done&&e.code==="Space"){e.preventDefault();newQ();renderQuiz()}}});
 useGroup(group,true);
 
