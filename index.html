@@ -611,6 +611,8 @@ body{margin:0;-webkit-tap-highlight-color:transparent}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @media (prefers-reduced-motion:reduce){.mtile.bad{animation:none}}
 .mtend{text-align:center}.mtend .prompt{margin:0}
+.noipa .ipa{display:none}
+.ipa{font:400 .85rem/1.3 "Charis SIL","Doulos SIL","Gentium Plus","Segoe UI","Noto Sans",system-ui,sans-serif;color:var(--muted);letter-spacing:.01em;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -921,9 +923,13 @@ function speakRow(w){if(!w)return;stopSay();const tok=sayTok,q=L.filter(hasVoice
   const next=()=>{if(tok!==sayTok)return;const l=q.shift();if(!l)return;utter(w[l].w,l,tok,next)};next()}
 const spk=(w,l)=>`<button class="speak${hasVoice(l)?"":" novoice"}" aria-label="Say in ${LANGS[l].name}" title="${hasVoice(l)?"Pronounce":`No ${LANGS[l].name} voice on this device`}" data-say="${encodeURIComponent(w)}" data-lang="${l}">▶</button>`;
 const spkAll=(w,key)=>`<button class="speak-all" data-all="${encodeURIComponent(w.key)}" title="Hear all ${L.length} languages in turn">▶ Hear all${key?"<kbd>P</kbd>":""}</button>`;
-const sayBar=w=>`<div class="saybar">${spkAll(w,true)}<label class="chk"><input type="checkbox" data-say-opt="slow" ${say.slow?"checked":""}> Slow</label><label class="chk"><input type="checkbox" data-say-opt="auto" ${say.auto?"checked":""}> Play the row when a card turns</label>${SR?`<label class="chk"><input type="checkbox" data-mic-opt ${say.ans==="say"?"checked":""}> Check my pronunciation with the microphone</label>`:""}<p class="note" data-missing>${missingText()}</p>${micNote()}</div>`;
+// IPA per word (field i in the word lists, broad transcription): shown under the word unless switched off
+const ipaOn=()=>say.ipa!==false;
+const ipa=(w,l)=>w[l]&&w[l].i?`<div class="ipa" lang="und-fonipa" title="Pronunciation (IPA)">/${w[l].i}/</div>`:"";
+const sayBar=w=>`<div class="saybar">${spkAll(w,true)}<label class="chk"><input type="checkbox" data-say-opt="slow" ${say.slow?"checked":""}> Slow</label><label class="chk"><input type="checkbox" data-say-opt="ipa" ${ipaOn()?"checked":""}> Show IPA</label><label class="chk"><input type="checkbox" data-say-opt="auto" ${say.auto?"checked":""}> Play the row when a card turns</label>${SR?`<label class="chk"><input type="checkbox" data-mic-opt ${say.ans==="say"?"checked":""}> Check my pronunciation with the microphone</label>`:""}<p class="note" data-missing>${missingText()}</p>${micNote()}</div>`;
 const wordByKey=k=>allWords().find(w=>w.key===k);
-document.addEventListener("change",e=>{const o=e.target.dataset&&e.target.dataset.sayOpt;if(o){say[o]=e.target.checked;store.set("talenrij-say",say)}});
+document.addEventListener("change",e=>{const o=e.target.dataset&&e.target.dataset.sayOpt;if(o){say[o]=e.target.checked;store.set("talenrij-say",say);if(o==="ipa")document.body.classList.toggle("noipa",!ipaOn())}});
+document.body.classList.toggle("noipa",!ipaOn());
 document.addEventListener("click",e=>{const a=e.target.closest(".speak-all");if(a){e.stopPropagation();speakRow(wordByKey(decodeURIComponent(a.dataset.all)));return}
   const b=e.target.closest(".speak");if(b){e.stopPropagation();speak(decodeURIComponent(b.dataset.say),b.dataset.lang)}});
 
@@ -1098,7 +1104,7 @@ function cardHTML(w,revealed,badge){const t=revealed?tips(w):"";
   return `${badge?`<div><span class="tag ${badge.cls}">${badge.txt}</span>${themeKey()==="all"?`<span class="tag theme-tag">${themeName(w.theme)}</span>`:""}</div>`:""}
     <div class="prompt">${w.en}</div>
     <div class="lanes">${L.map(l=>`<div class="lane" style="${cvar(l)}"><div class="lab">${LANGS[l].name}</div>
-      <div class="w ${revealed?"":"hidden-w"}">${w[l].w}${revealed?spk(w[l].w,l):""}</div>${revealed&&w[l].r?`<div class="r">${w[l].r}</div>`:""}${revealed&&micActive()?`<div class="mic-res" data-mic="${l}"></div>`:""}</div>`).join("")}</div>
+      <div class="w ${revealed?"":"hidden-w"}">${w[l].w}${revealed?spk(w[l].w,l):""}</div>${revealed&&w[l].r?`<div class="r">${w[l].r}</div>`:""}${revealed?ipa(w,l):""}${revealed&&micActive()?`<div class="mic-res" data-mic="${l}"></div>`:""}</div>`).join("")}</div>
     ${revealed?sayBar(w):""}
     ${t?`<div class="tip" style="margin:0">${t}</div>`:""}`}
 function quizHTML(q,hintTxt){const {w,target,order,done,picked}=q;
@@ -1283,7 +1289,7 @@ function typeCardHTML(w,a,badge){const done=!!a.res;
     <div class="lanes">${L.map((l,i)=>{const r=done?a.res[l]:null;
       return `<div class="lane tlane${done?" "+(right(r)?"ok":"bad"):""}" style="${cvar(l)}"><div class="lab">${LANGS[l].name}</div>
       ${done?`<button class="tjudge" data-tj="${l}" aria-label="Change how ${LANGS[l].name} counts"><span class="tres ${right(r)?"ok":"bad"}">${TMARK[r]}</span>${a.vals[l]?`<span class="tyou">You: ${esc(a.vals[l])}</span>`:""}</button>
-        <div class="w">${w[l].w}${spk(w[l].w,l)}</div>${w[l].r?`<div class="r">${w[l].r}</div>`:""}`
+        <div class="w">${w[l].w}${spk(w[l].w,l)}</div>${w[l].r?`<div class="r">${w[l].r}</div>`:""}${ipa(w,l)}`
       :`<input class="tin" data-l="${l}" data-i="${i}" lang="${LANGS[l].tts}" value="${esc(a.vals[l]||"")}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="${i<L.length-1?"next":"done"}" placeholder="in ${LANGS[l].name}" aria-label="${w.en} in ${LANGS[l].name}">`}</div>`}).join("")}</div>
     ${done?sayBar(w):""}${done&&tips(w)?`<div class="tip" style="margin:0">${tips(w)}</div>`:""}`}
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
@@ -1519,7 +1525,7 @@ function renderList(){
     const rows=words().filter(w=>!q||norm([w.en,...L.map(l=>w[l].w+" "+(w[l].r||""))].join(" ")).includes(q));
     const rowHTML=w=>{const k=kinship(w),t=tips(w);return `<div class="row">
       <div class="nl">${w.en}${isStevig(w)?` <span class="stevig" title="Solid">✓</span>`:""}${meter(k)}<small>${kinLabel[k]}</small>${spkAll(w)}</div>
-      ${L.map(l=>`<div class="cell" style="${cvar(l)}"><div class="lab">${LANGS[l].name}</div><div class="w">${w[l].w}${spk(w[l].w,l)}</div>${w[l].r?`<div class="r">${w[l].r}</div>`:""}</div>`).join("")}
+      ${L.map(l=>`<div class="cell" style="${cvar(l)}"><div class="lab">${LANGS[l].name}</div><div class="w">${w[l].w}${spk(w[l].w,l)}</div>${w[l].r?`<div class="r">${w[l].r}</div>`:""}${ipa(w,l)}</div>`).join("")}
       ${t?`<div class="tip">${t}</div>`:""}</div>`};
     const secs=themeKey()==="all"?THEMES.map(th=>({th,ws:rows.filter(w=>w.theme===th.key)})).filter(x=>x.ws.length):[{ws:rows}];
     document.getElementById("rows").innerHTML=secs.map(({th,ws})=>(th?`<div class="sec"><h2>${th.name}</h2><span>${ws.filter(isStevig).length} / ${ws.length} solid</span></div>`:"")+ws.map(rowHTML).join("")).join("")||`<p class="note">No words found.</p>`};
