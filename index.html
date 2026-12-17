@@ -717,7 +717,8 @@ const LANGS={
 };
 /* Tips: segments split by ¦. "xx,yy:tekst" shows only when one of those languages is in the row. */
 // Word lists live in data/<family>.json (one file per language family; later one per word pack) and load when a group needs them.
-// Fields per word: key (Dutch, never rename), en, tip, one {w, r?} per language, root (CJK). The theme comes from THEMES below.
+// Fields per word: key (Dutch, never rename), en, tip, ex (English example sentence), root (CJK) and one {w, r?, i, s, sr?} per language:
+// w = word, r = reading, i = IPA (broad), s = example sentence, sr = reading of the sentence (Russian, Chinese, Japanese, Korean). The theme comes from THEMES below.
 const DATA={},dataWait={};
 function loadData(k){if(DATA[k])return Promise.resolve(DATA[k]);
   return dataWait[k]||(dataWait[k]=fetch(`data/${k}.json`).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})

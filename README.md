@@ -7,3 +7,4 @@ Installable web app (PWA) that works offline. Live at https://mdleeuw-creates.gi
 - `index.html` – the whole app
 - `sw.js` – service worker for offline use (bump `VERSION` on every change)
 - `manifest.webmanifest`, `icons/` – install metadata
+- `data/<family>.json` – the word lists. Per word: `key`, `en`, `tip`, `ex` (English example sentence) and per language `w` (word), `r` (reading), `i` (IPA), `s` (example sentence), `sr` (reading of the sentence for Cyrillic, Chinese, Japanese and Korean)
